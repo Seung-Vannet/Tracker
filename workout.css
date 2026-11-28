@@ -260,55 +260,7 @@ header {
 }
 
 .exercise-tracker {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin-top: 16px;
-  padding-top: 16px;
-  border-top: 1px solid var(--line-soft);
-}
-
-.exercise-tracker__title {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--accent);
-  margin-bottom: 8px;
-}
-
-.exercise-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--line-soft);
-  transition: opacity 0.2s ease;
-}
-
-.exercise-row:last-child { border-bottom: none; }
-
-.exercise-row__label {
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: var(--ink);
-}
-
-.exercise-row__meta {
-  font-size: 0.78rem;
-  color: var(--ink-dim);
-  margin-top: 2px;
-}
-
-.exercise-row.is-complete .exercise-row__label {
-  text-decoration: line-through;
-  color: var(--ink-dim);
-}
-
-/* On desktop, show exercise-tracker; hide on mobile (mobile-only takes over) */
-@media (max-width: 720px) {
-  .exercise-tracker { display: none; }
+  display: none;
 }
 
 .exercise-check {

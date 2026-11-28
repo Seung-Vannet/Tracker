@@ -5,7 +5,7 @@
 // 2. Run supabase.sql in the Supabase SQL Editor
 // 3. Paste your Project URL and anon public key below:
 
-const SUPABASE_URL = 'https://eddaprevjzykrbjhfcua.supabase.co/rest/v1/';      // e.g. https://abcdefgh.supabase.co
+const SUPABASE_URL = 'https://eddaprevjzykrbjhfcua.supabase.co';      // e.g. https://abcdefgh.supabase.co
 const SUPABASE_ANON_KEY = 'sb_publishable_Bu8yY3dBzV94zT3xpxjHVA_jfs4TJQL'; // Project Settings -> API -> anon public
 
 function isSupabaseConfigured() {
@@ -21,7 +21,8 @@ async function sbFetch(path, options = {}) {
   if (!isSupabaseConfigured()) {
     throw new Error('SUPABASE_NOT_CONFIGURED');
   }
-  const url = `${SUPABASE_URL.replace(/\/+$/, '')}/rest/v1/${path}`;
+  const baseUrl = SUPABASE_URL.replace(/\/rest\/v1\/?$/, '').replace(/\/+$/, '');
+  const url = `${baseUrl}/rest/v1/${path}`;
   const headers = {
     apikey: SUPABASE_ANON_KEY,
     Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
