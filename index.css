@@ -1,0 +1,126 @@
+/* ============================================================
+   Seung Vannet — Personal Hub Stylesheet
+   Shared with career-roadmap aesthetic (dark/light tokens)
+   ============================================================ */
+
+:root { box-sizing: border-box; background: #000; }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; background: #000; }
+
+/* ── Tokens ── */
+.dark  { --bg: #000000; --card: #1d1d1f; --text: #f5f5f7; --mut: #a1a1a6; --line: #2c2c2e; --a: #2997ff; }
+.light { --bg: #f5f5f7; --card: #ffffff;  --text: #1d1d1f; --mut: #6e6e73; --line: #d2d2d7; --a: #0071e3; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.blk  { background: var(--bg); color: var(--text); }
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+h1, h2, h3 { margin: 0; letter-spacing: -0.03em; line-height: 1.1; }
+
+/* ── Nav ── */
+nav {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 52px; border-bottom: 1px solid var(--line); font-size: .82rem;
+}
+.logo { font-weight: 700; font-size: 1.05rem; text-decoration: none; color: var(--text); }
+.logo span { color: var(--a); }
+.nav-label { color: var(--mut); }
+
+/* ── Hero ── */
+.hero { text-align: center; padding: 72px 0 48px; }
+.kick { color: var(--a); font-weight: 600; font-size: 1rem; margin: 0 0 12px; }
+.hero h1 { font-size: clamp(2.4rem, 7vw, 4.5rem); font-weight: 700; }
+.sub { color: var(--mut); font-size: clamp(1rem, 2.2vw, 1.25rem); max-width: 34em; margin: 20px auto 0; }
+
+/* ── Tracker Grid ── */
+section#trackers { padding: 56px 0 72px; }
+
+.tracker-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+@media (min-width: 680px) {
+  .tracker-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ── Tracker Card ── */
+.tracker-card {
+  display: flex; flex-direction: column; gap: 10px;
+  background: var(--card);
+  border-radius: 24px;
+  padding: 28px 26px 24px;
+  text-decoration: none;
+  color: var(--text);
+  border: 1px solid transparent;
+  transition: border-color .2s, box-shadow .2s, transform .2s;
+}
+.tracker-card:hover {
+  border-color: var(--a);
+  box-shadow: 0 0 0 1px var(--a);
+  transform: translateY(-2px);
+}
+
+.card-top {
+  display: flex; justify-content: space-between; align-items: center;
+}
+.card-tag {
+  font-size: .75rem; font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--a);
+}
+.card-arrow { color: var(--mut); font-size: 1.1rem; transition: transform .2s; }
+.tracker-card:hover .card-arrow { transform: translateX(4px); }
+
+.card-title { font-size: 1.5rem; font-weight: 700; }
+
+.card-stage {
+  font-size: .95rem; font-weight: 600; color: var(--text);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* Progress bar (career roadmap card) */
+.card-progress-wrap { display: flex; align-items: center; gap: 10px; }
+.card-progress-bar {
+  flex: 1; height: 5px; background: var(--line); border-radius: 5px; overflow: hidden;
+}
+.card-progress-bar i {
+  display: block; height: 100%; background: var(--a);
+  border-radius: 5px; width: 0; transition: width .6s;
+}
+.card-progress-pct { font-size: .88rem; font-weight: 600; color: var(--a); min-width: 36px; }
+
+.card-meta { font-size: .85rem; color: var(--mut); }
+
+/* Exercise pills */
+.card-exercises { display: flex; flex-direction: column; gap: 4px; }
+.ex-pill {
+  display: flex; align-items: center; gap: 8px;
+  font-size: .84rem; color: var(--text); padding: 2px 0;
+}
+.ex-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--line); flex-shrink: 0;
+}
+.ex-pill.done .ex-dot { background: var(--a); }
+.ex-pill.done { color: var(--mut); text-decoration: line-through; }
+.ex-more { font-size: .8rem; color: var(--mut); padding-top: 2px; }
+.run-note { font-size: .84rem; color: var(--mut); margin: 0; line-height: 1.5; }
+
+.card-sub { font-size: .8rem; color: var(--mut); border-top: 1px solid var(--line); padding-top: 10px; margin-top: 2px; }
+
+/* ── Footer ── */
+footer {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 32px 0 40px; font-size: .82rem; color: var(--mut);
+  border-top: 1px solid var(--line);
+}

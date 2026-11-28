@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Workout Routine | Seung Vannet</title>
+    <meta name="theme-color" content="#050505" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="workout.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <a href="index.html" class="brand">SV<span>.</span></a>
+        <a href="index.html" class="back-link">← Back to Hub</a>
+      </header>
+
+      <section class="hero">
+        <p class="hero-eyebrow">Personal training dashboard</p>
+        <h1>My Hybrid Training Routine</h1>
+        <p>I hid the button yet you still found it. Well since you're here, feel free to checkout my training routine. I train 5 days a week, with a mix of running and weightlifting. This is my personal dashboard to track and review my workout sessions.</p>
+      </section>
+
+      <section class="info-grid">
+        <div class="info-card">
+          <div class="info-label">What day is it?</div>
+          <div class="info-value" id="today-date"></div>
+          <div class="info-subtext" id="today-day"></div>
+        </div>
+        <div class="info-card">
+          <div class="info-label">Gym subscription</div>
+          <div class="info-value" id="subscription-paid"></div>
+          <div class="info-subtext" id="subscription-countdown"></div>
+        </div>
+      </section>
+
+      <section class="dashboard-grid">
+        <div class="dashboard-card" id="rest-card" style="display:none">
+          <div class="dashboard-card__head">
+            <div class="dashboard-card__title">Rest timer</div>
+            <div class="dashboard-card__badge" id="rest-duration-label">2 min</div>
+          </div>
+          <div class="dashboard-card__value" id="rest-timer">02:00</div>
+          <div class="dashboard-card__actions">
+            <button class="btn btn-primary" id="rest-start">Start</button>
+            <button class="btn" id="rest-pause">Pause</button>
+            <button class="btn" id="rest-reset">Reset</button>
+          </div>
+          <div class="dashboard-card__meta" id="rest-status">Ready for your next set.</div>
+        </div>
+
+        <div class="dashboard-card">
+          <div class="dashboard-card__head">
+            <div class="dashboard-card__title">Gym duration</div>
+            <div class="dashboard-card__badge" id="stopwatch-status">Ready</div>
+          </div>
+          <div class="dashboard-card__value" id="stopwatch-display">00:00:00</div>
+          <div class="dashboard-card__actions">
+            <button class="btn btn-primary" id="stopwatch-toggle">Start</button>
+            <button class="btn" id="stopwatch-reset">Reset</button>
+          </div>
+          <div class="dashboard-card__meta" id="stopwatch-notes"></div>
+        </div>
+      </section>
+
+      <!-- Week sessions dashboard -->
+      <div class="week-card" id="week-card" style="display:none">
+        <div class="week-card__head">
+          <div class="dashboard-card__title">This week</div>
+          <div class="week-card__hint" id="week-total-label"></div>
+        </div>
+        <div class="week-grid" id="week-grid"></div>
+      </div>
+
+      <!-- Weekly overview nav -->
+      <section class="day-card">
+        <div class="day-head">
+          <div class="day-name">Weekly overview</div>
+          <div class="day-label">Workout Schedule</div>
+        </div>
+        <div class="overview-list" id="overview-list"></div>
+      </section>
+
+      <!-- Day cards rendered by JS -->
+      <div id="day-cards-container"></div>
+    </div>
+
+    <script src="supabase-config.js"></script>
+    <script>
+      const TODAY_ISO = localDateISO();
+
+      // ── State ──────────────────────────────────────────────────────────────
+      const workoutState = {
+        restRemaining: 120, restRunning: false,
+        restTargetAt: null, restTimerId: null,
+        stopwatchRunning: false, stopwatchStartedAt: null,
+        stopwatchElapsedMs: 0, stopwatchTimerId: null,
+      };
+      let apiData = null;
+
+      // ── Format helpers ─────────────────────────────────────────────────────
+      const pad = v => String(v).padStart(2,'0');
+      const fmtClock = s => { s=Math.max(0,s); return pad(Math.floor(s/60))+':'+pad(s%60); };
+      const fmtSW = ms => { const t=Math.max(0,Math.floor(ms/1000)); return pad(Math.floor(t/3600))+':'+pad(Math.floor(t%3600/60))+':'+pad(t%60); };
+      const fmtHours = ms => { const m=Math.round(ms/60000),h=Math.floor(m/60),mn=m%60; return h&&mn?`${h}h ${mn}m`:h?`${h}h`:`${mn}m`; };
+      const fmtTime = dt => new Date(dt).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+
+      // ── Subscription & date info ───────────────────────────────────────────
+      function updateStatusInfo(sub) {
+        const today = new Date();
+        document.getElementById('today-date').textContent = today.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+        document.getElementById('today-day').textContent  = today.toLocaleDateString('en-US',{weekday:'short'});
+        if (sub) {
+          document.getElementById('subscription-paid').textContent = `Paid ${new Date(sub.paid_date+'T00:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}`;
+          const exp = new Date(sub.expires_at+'T00:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+          const isMobile = window.matchMedia('(max-width:720px)').matches;
+          if (isMobile) {
+            document.getElementById('subscription-countdown').innerHTML =
+              `<span class="countdown-line">${sub.days_passed} days passed</span><span class="countdown-line">${sub.days_left} days left · Expires ${exp}</span>`;
+          } else {
+            document.getElementById('subscription-countdown').textContent =
+              `${sub.days_passed} days passed · ${sub.days_left} days left · Expires ${exp}`;
+          }
+        }
+      }
+
+      // ── Week dashboard ─────────────────────────────────────────────────────
+      function renderWeekDashboard(sessions) {
+        const weekCard = document.getElementById('week-card');
+        const grid = document.getElementById('week-grid');
+        if (!sessions || !sessions.length) { weekCard.style.display = 'none'; return; }
+        weekCard.style.display = '';
+
+        const now = new Date();
+        const dow = now.getDay(); // 0=Sun
+        const weekStart = new Date(now);
+        weekStart.setDate(now.getDate() - dow);
+        weekStart.setHours(0,0,0,0);
+
+        const days = Array.from({length:7},(_,i)=>{ const d=new Date(weekStart); d.setDate(weekStart.getDate()+i); return d; });
+        let totalMs = 0;
+        grid.innerHTML = days.map(day => {
+          const key = day.toISOString().slice(0,10);
+          const daySessions = sessions.filter(s=>s.session_date===key);
+          const ms = daySessions.reduce((a,s)=>a+(s.duration_ms||0),0);
+          totalMs += ms;
+          const noteText = daySessions.length ? daySessions.map(s=>`${fmtTime(s.started_at)} → ${fmtTime(s.ended_at)}`).join(' · ') : 'No session';
+          const isToday = day.toDateString()===new Date().toDateString();
+          return `<div class="week-day${isToday?' is-today':''}"><div class="week-day__label">${day.toLocaleDateString('en-US',{weekday:'short'})}</div><div class="week-day__hours">${ms>0?fmtHours(ms):'—'}</div><div class="week-day__notes">${noteText}</div></div>`;
+        }).join('');
+        document.getElementById('week-total-label').textContent = totalMs > 0 ? fmtHours(totalMs)+' total' : '';
+      }
+
+      // ── Overview links ─────────────────────────────────────────────────────
+      function buildOverview(schedule) {
+        const list = document.getElementById('overview-list');
+        list.innerHTML = schedule.map(d =>
+          `<a class="overview-item" href="#${d.slug}"><strong>${d.title.split('—')[0].trim()}</strong><span>${d.title.split('—').slice(1).join('—').trim()}</span></a>`
+        ).join('');
+        list.querySelectorAll('.overview-item').forEach(link => {
+          link.addEventListener('click', e => {
+            const href = link.getAttribute('href');
+            if (!href||!href.startsWith('#')) return;
+            const id = href.slice(1);
+            e.preventDefault();
+            history.pushState(null,'',href);
+            moveRestCard(id);
+            document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'});
+          });
+        });
+      }
+
+      // ── Day cards ──────────────────────────────────────────────────────────
+      function buildDayCards(schedule) {
+        const container = document.getElementById('day-cards-container');
+        container.innerHTML = '';
+        schedule.forEach(day => {
+          const hasExercises = day.exercises && day.exercises.length > 0;
+          let tableHtml = '';
+          let trackerHtml = '';
+          let mobileHtml = '';
+
+          if (hasExercises) {
+            tableHtml = `<table><thead><tr><th>Exercise</th><th>Target Area</th><th>Sets x Reps</th></tr></thead><tbody>
+              ${day.exercises.map(e=>`<tr><td>${e.name}</td><td>${e.target_area}</td><td>${e.sets_reps}</td></tr>`).join('')}
+            </tbody></table>`;
+
+            trackerHtml = `<div class="exercise-tracker"><div class="exercise-tracker__title">Done?</div>
+              ${day.exercises.map(e=>`
+                <div class="exercise-row">
+                  <div>
+                    <div class="exercise-row__label">${e.name}</div>
+                    <div class="exercise-row__meta">${e.sets_reps} · ${e.target_area}</div>
+                  </div>
+                  <input class="exercise-check" type="checkbox" data-eid="${e.id}"
+                    aria-label="Mark ${e.name} as done" ${e.is_done?'checked':''}>
+                </div>`).join('')}
+            </div>`;
+
+            mobileHtml = `<div class="mobile-only">
+              ${day.exercises.map(e=>`
+                <div class="mobile-item${e.is_done?' is-complete':''}">
+                  <div>
+                    <strong>${e.name}</strong>
+                    <span>Target: ${e.target_area} · ${e.sets_reps}</span>
+                  </div>
+                  <div class="mobile-item__check">
+                    <input class="exercise-check" type="checkbox" data-eid="${e.id}"
+                      aria-label="Mark ${e.name} as done" ${e.is_done?'checked':''}>
+                  </div>
+                </div>`).join('')}
+            </div>`;
+          } else if (day.note) {
+            tableHtml = `<p class="note">${day.note}</p>`;
+          }
+
+          const section = document.createElement('section');
+          section.className = 'day-card';
+          section.id = day.slug;
+          section.innerHTML = `
+            <div class="day-head">
+              <div class="day-name">${day.title}</div>
+              <div class="day-label">${day.time_label || (hasExercises ? 'Full session' : 'Rest')}</div>
+            </div>
+            <div class="day-meta">${day.meta}</div>
+            ${tableHtml}${trackerHtml}${mobileHtml}`;
+          container.appendChild(section);
+        });
+
+        // Checkbox events
+        container.querySelectorAll('.exercise-check').forEach(cb => {
+          cb.addEventListener('change', async function() {
+            const eid = this.getAttribute('data-eid');
+            const isDone = this.checked ? 1 : 0;
+            // Sync all checkboxes with same eid
+            container.querySelectorAll(`[data-eid="${eid}"]`).forEach(x => x.checked = this.checked);
+            // Update row state
+            this.closest('.exercise-row')?.classList.toggle('is-complete', this.checked);
+            this.closest('.mobile-item')?.classList.toggle('is-complete', this.checked);
+            // Update Supabase
+            try {
+              await logWorkoutExercise(eid, TODAY_ISO, isDone);
+            } catch (err) {
+              console.error(err);
+            }
+          });
+        });
+
+        // is-complete state on table rows
+        addTableCheckLines();
+      }
+
+      function addTableCheckLines() {
+        // Add gradient underline animation class to each table row,
+        // and sync is-complete from checkbox initial state.
+        document.querySelectorAll('.day-card table tbody tr').forEach((row, i) => {
+          row.classList.add('has-checkline');
+          // The table rows are in the same order as the exercise-tracker rows.
+          // Find the exercise-tracker section in the same day-card.
+          const card = row.closest('.day-card');
+          if (!card) return;
+          const checkboxes = card.querySelectorAll('.exercise-tracker .exercise-check');
+          const cb = checkboxes[i];
+          if (cb && cb.checked) row.classList.add('is-complete');
+          // Keep table row in sync when checkbox changes
+          if (cb) {
+            cb.addEventListener('change', () => row.classList.toggle('is-complete', cb.checked));
+          }
+        });
+      }
+
+      // ── Rest card ──────────────────────────────────────────────────────────
+      function moveRestCard(targetId) {
+        const restCard = document.getElementById('rest-card');
+        const target   = document.getElementById(targetId);
+        if (!target || !restCard) return;
+        restCard.style.display = 'block';
+        target.insertAdjacentElement('afterend', restCard);
+        restCard.classList.add('rest-card--inserted');
+      }
+      function syncRestCardWithHash() {
+        const h = window.location.hash.slice(1);
+        const rc = document.getElementById('rest-card');
+        if (h) moveRestCard(h);
+        else { rc.style.display='none'; rc.classList.remove('rest-card--inserted'); }
+      }
+      window.addEventListener('popstate', syncRestCardWithHash);
+
+      // ── Rest timer ─────────────────────────────────────────────────────────
+      function renderRestTimer() {
+        if (workoutState.restRunning && workoutState.restTargetAt) {
+          workoutState.restRemaining = Math.max(0, Math.ceil((workoutState.restTargetAt - Date.now())/1000));
+        }
+        document.getElementById('rest-timer').textContent = fmtClock(workoutState.restRemaining);
+        document.getElementById('rest-start').textContent = workoutState.restRunning ? 'Running' : 'Start';
+      }
+      function startRestTimer() {
+        if (workoutState.restRunning) return;
+        workoutState.restRunning = true;
+        workoutState.restTargetAt = Date.now() + workoutState.restRemaining * 1000;
+        document.getElementById('rest-status').textContent = 'Counting down…';
+        renderRestTimer();
+        if (workoutState.restTimerId) clearInterval(workoutState.restTimerId);
+        workoutState.restTimerId = setInterval(renderRestTimer, 100);
+      }
+      function pauseRestTimer() {
+        if (!workoutState.restRunning) return;
+        workoutState.restRunning = false; workoutState.restTargetAt = null;
+        clearInterval(workoutState.restTimerId); workoutState.restTimerId = null;
+        document.getElementById('rest-status').textContent = '';
+        renderRestTimer();
+      }
+      function resetRestTimer() {
+        workoutState.restRemaining = parseInt((apiData?.settings?.rest_duration_sec)||'120');
+        workoutState.restRunning = false; workoutState.restTargetAt = null;
+        clearInterval(workoutState.restTimerId); workoutState.restTimerId = null;
+        document.getElementById('rest-status').textContent = 'Reset for the next round.';
+        renderRestTimer();
+      }
+      document.getElementById('rest-start').addEventListener('click', startRestTimer);
+      document.getElementById('rest-pause').addEventListener('click', pauseRestTimer);
+      document.getElementById('rest-reset').addEventListener('click', resetRestTimer);
+
+      // ── Stopwatch ──────────────────────────────────────────────────────────
+      function startStopwatch() {
+        if (workoutState.stopwatchRunning) return;
+        workoutState.stopwatchRunning = true;
+        workoutState.stopwatchStartedAt = Date.now();
+        document.getElementById('stopwatch-status').textContent = 'Live';
+        document.getElementById('stopwatch-notes').textContent  = 'Session started — stop it when you leave.';
+        document.getElementById('stopwatch-toggle').textContent = 'Stop';
+        if (workoutState.stopwatchTimerId) clearInterval(workoutState.stopwatchTimerId);
+        workoutState.stopwatchTimerId = setInterval(() => {
+          const elapsed = workoutState.stopwatchElapsedMs + (Date.now()-workoutState.stopwatchStartedAt);
+          document.getElementById('stopwatch-display').textContent = fmtSW(elapsed);
+        }, 100);
+      }
+      async function stopStopwatch() {
+        if (!workoutState.stopwatchRunning) return;
+        clearInterval(workoutState.stopwatchTimerId); workoutState.stopwatchTimerId = null;
+        const elapsedMs = workoutState.stopwatchElapsedMs + (Date.now()-workoutState.stopwatchStartedAt);
+        workoutState.stopwatchElapsedMs = elapsedMs;
+        workoutState.stopwatchRunning = false;
+        const startedAt = new Date(Date.now()-elapsedMs).toISOString();
+        const endedAt   = new Date().toISOString();
+        document.getElementById('stopwatch-status').textContent = 'Saved';
+        document.getElementById('stopwatch-display').textContent = fmtSW(elapsedMs);
+        document.getElementById('stopwatch-notes').textContent   = `Session saved · ${fmtSW(elapsedMs)} total.`;
+        document.getElementById('stopwatch-toggle').textContent  = 'Start';
+        workoutState.stopwatchStartedAt = null;
+        // POST to Supabase
+        try {
+          await createWorkoutSession({
+            session_date: TODAY_ISO,
+            started_at: startedAt,
+            ended_at: endedAt,
+            duration_ms: elapsedMs,
+          });
+          const d = await fetchWorkoutData(TODAY_ISO);
+          renderWeekDashboard(d.sessions);
+        } catch (err) {
+          console.error(err);
+        }
+      }
+      function resetStopwatch() {
+        if (workoutState.stopwatchRunning) { clearInterval(workoutState.stopwatchTimerId); workoutState.stopwatchTimerId=null; }
+        workoutState.stopwatchRunning=false; workoutState.stopwatchStartedAt=null; workoutState.stopwatchElapsedMs=0;
+        document.getElementById('stopwatch-display').textContent='00:00:00';
+        document.getElementById('stopwatch-status').textContent='Ready';
+        document.getElementById('stopwatch-notes').textContent='';
+        document.getElementById('stopwatch-toggle').textContent='Start';
+      }
+      document.getElementById('stopwatch-toggle').addEventListener('click', ()=>{ workoutState.stopwatchRunning ? stopStopwatch() : startStopwatch(); });
+      document.getElementById('stopwatch-reset').addEventListener('click', resetStopwatch);
+
+      // ── Bootstrap ──────────────────────────────────────────────────────────
+      async function init() {
+        try {
+          apiData = await fetchWorkoutData(TODAY_ISO);
+        } catch(e) {
+          document.querySelector('.hero p').textContent =
+            e.message === 'SUPABASE_NOT_CONFIGURED'
+              ? 'Setup needed: add your Supabase URL & key in supabase-config.js.'
+              : 'Could not load workout data.';
+          return;
+        }
+
+        // Apply rest duration from settings
+        const restSec = parseInt(apiData.settings?.rest_duration_sec || '120');
+        workoutState.restRemaining = restSec;
+        document.getElementById('rest-duration-label').textContent = restSec >= 60 ? Math.round(restSec/60)+' min' : restSec+'s';
+
+        updateStatusInfo(apiData.subscription);
+        buildOverview(apiData.schedule);
+        buildDayCards(apiData.schedule);
+        renderWeekDashboard(apiData.sessions);
+        renderRestTimer();
+
+        if (window.location.hash) {
+          const id = window.location.hash.slice(1);
+          moveRestCard(id);
+          setTimeout(()=>document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'}), 80);
+        }
+      }
+
+      init();
+      setInterval(updateStatusInfo, 60000);
+      window.addEventListener('resize', ()=>updateStatusInfo(apiData?.subscription));
+    </script>
+  </body>
+</html>

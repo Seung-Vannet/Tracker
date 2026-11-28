@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Seung Vannet — Personal Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<div class="blk dark">
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="/">SV<span>.</span></a>
+      <span class="nav-label">Personal Hub</span>
+    </nav>
+
+    <header class="hero">
+      <p class="kick">Dashboard</p>
+      <h1>Seung Vannet</h1>
+      <p class="sub">A live view of everything I'm building, tracking, and improving.</p>
+    </header>
+  </div>
+</div>
+
+<div class="blk light">
+  <div class="wrap">
+    <section id="trackers">
+      <div class="tracker-grid" id="tracker-grid">
+        <!-- Career Roadmap Card -->
+        <a class="tracker-card" id="card-career-roadmap" href="career-roadmap.html">
+          <div class="card-top">
+            <span class="card-tag">Career</span>
+            <span class="card-arrow">→</span>
+          </div>
+          <h2 class="card-title">Career Roadmap</h2>
+          <div class="card-stage" id="rm-stage">Loading…</div>
+          <div class="card-progress-wrap">
+            <div class="card-progress-bar"><i id="rm-bar"></i></div>
+            <span class="card-progress-pct" id="rm-pct">—</span>
+          </div>
+          <div class="card-meta" id="rm-meta"></div>
+        </a>
+
+        <!-- Workout Card -->
+        <a class="tracker-card" id="card-workout" href="workout.html">
+          <div class="card-top">
+            <span class="card-tag">Fitness</span>
+            <span class="card-arrow">→</span>
+          </div>
+          <h2 class="card-title">Workout</h2>
+          <div class="card-stage" id="wo-title">Loading…</div>
+          <div class="card-meta" id="wo-meta"></div>
+          <div class="card-exercises" id="wo-exercises"></div>
+          <div class="card-sub" id="wo-sub"></div>
+        </a>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="blk dark">
+  <div class="wrap">
+    <footer>
+      <span>© 2026 Seung Vannet</span>
+      <span>Phnom Penh, Cambodia</span>
+    </footer>
+  </div>
+</div>
+
+<script src="supabase-config.js"></script>
+<script>
+async function loadDashboard() {
+  let data;
+  try {
+    data = await fetchDashboardData();
+  } catch (e) {
+    const msg = e.message === 'SUPABASE_NOT_CONFIGURED'
+      ? 'Setup needed: add your Supabase URL & key in supabase-config.js.'
+      : 'Could not load data.';
+    document.getElementById('rm-stage').textContent = msg;
+    document.getElementById('wo-title').textContent = msg;
+    return;
+  }
+
+  // ── Career Roadmap ────────────────────────────────────────────────────────
+  const rm = data.career_roadmap;
+  const cs = rm.current_stage;
+  document.getElementById('rm-stage').textContent =
+    `Stage ${cs.order + 1}: ${cs.title}`;
+  document.getElementById('rm-bar').style.width = rm.percent + '%';
+  document.getElementById('rm-pct').textContent  = rm.percent + '%';
+  document.getElementById('rm-meta').innerHTML =
+    `<b>${rm.done_checkpoints}</b> of <b>${rm.total_checkpoints}</b> checkpoints done` +
+    ` &nbsp;·&nbsp; <em>${cs.subtitle}</em>`;
+
+  // ── Workout ───────────────────────────────────────────────────────────────
+  const wo  = data.workout;
+  const day = wo.today_day;
+
+  if (!day) {
+    document.getElementById('wo-title').textContent = 'No session today.';
+    return;
+  }
+
+  document.getElementById('wo-title').textContent = day.title;
+
+  const isRunDay = !day.exercises || day.exercises.length === 0;
+  if (isRunDay) {
+    document.getElementById('wo-meta').textContent = day.time_label || day.meta;
+    document.getElementById('wo-exercises').innerHTML =
+      `<p class="run-note">${day.note || day.meta}</p>`;
+  } else {
+    document.getElementById('wo-meta').textContent =
+      `${day.time_label} · ${wo.done_count}/${wo.total_count} done`;
+    const exHtml = (day.exercises || []).slice(0, 5).map(e =>
+      `<div class="ex-pill ${e.is_done ? 'done' : ''}">
+        <span class="ex-dot"></span>${e.name}
+       </div>`
+    ).join('');
+    const more = (day.exercises || []).length > 5
+      ? `<div class="ex-more">+${day.exercises.length - 5} more</div>` : '';
+    document.getElementById('wo-exercises').innerHTML = exHtml + more;
+  }
+
+  // Subscription
+  const sub = wo.subscription;
+  const subText = sub.days_left > 0
+    ? `Gym sub: <b>${sub.days_left}</b> days left (expires ${sub.expires_at})`
+    : `Gym subscription <b>expired</b> — renew!`;
+  document.getElementById('wo-sub').innerHTML = subText;
+}
+
+loadDashboard();
+</script>
+</body>
+</html>
