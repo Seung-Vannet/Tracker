@@ -1,49 +1,81 @@
 /* ============================================================
    Seung Vannet — Personal Hub Stylesheet
-   Shared with career-roadmap aesthetic (dark/light tokens)
+   Unified dark glass theme matching workout.css
    ============================================================ */
 
-:root { box-sizing: border-box; background: #000; }
+:root {
+  --bg: #050505;
+  --card: rgba(255, 255, 255, 0.045);
+  --card-hover: rgba(255, 255, 255, 0.075);
+  --text: #f5f5f7;
+  --mut: #a1a1a6;
+  --faint: #6e6e73;
+  --line: rgba(255, 255, 255, 0.1);
+  --line-soft: rgba(255, 255, 255, 0.08);
+  --a: #0a84ff;
+  --eyebrow: #8ec5ff;
+  --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  box-sizing: border-box;
+  background: var(--bg);
+}
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; background: #000; }
-
-/* ── Tokens ── */
-.dark  { --bg: #000000; --card: #1d1d1f; --text: #f5f5f7; --mut: #a1a1a6; --line: #2c2c2e; --a: #2997ff; }
-.light { --bg: #f5f5f7; --card: #ffffff;  --text: #1d1d1f; --mut: #6e6e73; --line: #d2d2d7; --a: #0071e3; }
+html { scroll-behavior: smooth; background: var(--bg); }
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 78% 32% at 50% -8%, rgba(10, 132, 255, 0.17), transparent 68%),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
   overflow-x: hidden;
 }
 
-.blk  { background: var(--bg); color: var(--text); }
-.wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+.blk  { background: transparent; color: var(--text); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
 
-h1, h2, h3 { margin: 0; letter-spacing: -0.03em; line-height: 1.1; }
+h1, h2, h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  letter-spacing: -0.04em;
+  line-height: 1.06;
+}
 
 /* ── Nav ── */
 nav {
   display: flex; align-items: center; justify-content: space-between;
-  height: 52px; border-bottom: 1px solid var(--line); font-size: .82rem;
+  height: 64px; border-bottom: 1px solid var(--line-soft); font-size: .85rem;
 }
-.logo { font-weight: 700; font-size: 1.05rem; text-decoration: none; color: var(--text); }
+.logo {
+  font-family: var(--font-display);
+  font-weight: 600; font-size: 1.05rem;
+  letter-spacing: -0.04em;
+  text-decoration: none; color: var(--text);
+}
 .logo span { color: var(--a); }
-.nav-label { color: var(--mut); }
+.nav-label { color: var(--mut); font-weight: 500; }
 
 /* ── Hero ── */
-.hero { text-align: center; padding: 72px 0 48px; }
-.kick { color: var(--a); font-weight: 600; font-size: 1rem; margin: 0 0 12px; }
-.hero h1 { font-size: clamp(2.4rem, 7vw, 4.5rem); font-weight: 700; }
-.sub { color: var(--mut); font-size: clamp(1rem, 2.2vw, 1.25rem); max-width: 34em; margin: 20px auto 0; }
+.hero { text-align: center; padding: 64px 0 36px; }
+.kick {
+  color: var(--eyebrow);
+  font-weight: 600; font-size: .85rem;
+  letter-spacing: .04em; text-transform: uppercase;
+  margin: 0 0 12px;
+}
+.hero h1 { font-size: clamp(2.6rem, 6.5vw, 4.4rem); font-weight: 700; letter-spacing: -0.055em; }
+.sub { color: var(--mut); font-size: clamp(1rem, 2vw, 1.15rem); max-width: 34em; margin: 18px auto 0; }
 
 /* ── Tracker Grid ── */
-section#trackers { padding: 56px 0 72px; }
+section#trackers { padding: 28px 0 72px; }
 
 .tracker-grid {
   display: grid;
@@ -54,20 +86,26 @@ section#trackers { padding: 56px 0 72px; }
   .tracker-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
 }
 
-/* ── Tracker Card ── */
+/* ── Glass Tracker Card ── */
 .tracker-card {
   display: flex; flex-direction: column; gap: 10px;
   background: var(--card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--line);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045);
   border-radius: 24px;
-  padding: 28px 26px 24px;
+  padding: 26px 24px 22px;
   text-decoration: none;
   color: var(--text);
-  border: 1px solid transparent;
-  transition: border-color .2s, box-shadow .2s, transform .2s;
+  transition: border-color .22s ease, background .22s ease, transform .22s ease, box-shadow .22s ease;
 }
 .tracker-card:hover {
-  border-color: var(--a);
-  box-shadow: 0 0 0 1px var(--a);
+  border-color: rgba(10, 132, 255, 0.65);
+  background: var(--card-hover);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 12px 32px rgba(0, 0, 0, 0.35);
   transform: translateY(-2px);
 }
 
@@ -75,52 +113,64 @@ section#trackers { padding: 56px 0 72px; }
   display: flex; justify-content: space-between; align-items: center;
 }
 .card-tag {
-  font-size: .75rem; font-weight: 600; letter-spacing: .08em;
-  text-transform: uppercase; color: var(--a);
+  font-size: .74rem; font-weight: 600; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--eyebrow);
 }
-.card-arrow { color: var(--mut); font-size: 1.1rem; transition: transform .2s; }
-.tracker-card:hover .card-arrow { transform: translateX(4px); }
+.card-arrow { color: var(--mut); font-size: 1.1rem; transition: transform .2s ease, color .2s ease; }
+.tracker-card:hover .card-arrow { transform: translateX(4px); color: var(--text); }
 
-.card-title { font-size: 1.5rem; font-weight: 700; }
+.card-title { font-size: 1.45rem; font-weight: 700; letter-spacing: -0.03em; }
 
 .card-stage {
   font-size: .95rem; font-weight: 600; color: var(--text);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 
-/* Progress bar (career roadmap card) */
+/* Progress bar */
 .card-progress-wrap { display: flex; align-items: center; gap: 10px; }
 .card-progress-bar {
-  flex: 1; height: 5px; background: var(--line); border-radius: 5px; overflow: hidden;
+  flex: 1; height: 5px; background: rgba(255, 255, 255, 0.1); border-radius: 5px; overflow: hidden;
 }
 .card-progress-bar i {
   display: block; height: 100%; background: var(--a);
-  border-radius: 5px; width: 0; transition: width .6s;
+  border-radius: 5px; width: 0; transition: width .6s ease;
 }
-.card-progress-pct { font-size: .88rem; font-weight: 600; color: var(--a); min-width: 36px; }
+.card-progress-pct { font-size: .88rem; font-weight: 600; color: var(--eyebrow); min-width: 36px; text-align: right; }
 
 .card-meta { font-size: .85rem; color: var(--mut); }
+.card-meta b { color: var(--text); font-weight: 600; }
 
 /* Exercise pills */
-.card-exercises { display: flex; flex-direction: column; gap: 4px; }
+.card-exercises { display: flex; flex-direction: column; gap: 5px; }
 .ex-pill {
   display: flex; align-items: center; gap: 8px;
   font-size: .84rem; color: var(--text); padding: 2px 0;
 }
 .ex-dot {
   width: 7px; height: 7px; border-radius: 50%;
-  background: var(--line); flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.22); flex-shrink: 0;
 }
-.ex-pill.done .ex-dot { background: var(--a); }
+.ex-pill.done .ex-dot { background: var(--a); box-shadow: 0 0 8px rgba(10, 132, 255, 0.6); }
 .ex-pill.done { color: var(--mut); text-decoration: line-through; }
 .ex-more { font-size: .8rem; color: var(--mut); padding-top: 2px; }
 .run-note { font-size: .84rem; color: var(--mut); margin: 0; line-height: 1.5; }
 
-.card-sub { font-size: .8rem; color: var(--mut); border-top: 1px solid var(--line); padding-top: 10px; margin-top: 2px; }
+.card-sub {
+  font-size: .8rem; color: var(--mut);
+  border-top: 1px solid var(--line-soft);
+  padding-top: 10px; margin-top: auto;
+}
+.card-sub b { color: var(--text); }
 
 /* ── Footer ── */
 footer {
   display: flex; justify-content: space-between; align-items: center;
-  padding: 32px 0 40px; font-size: .82rem; color: var(--mut);
-  border-top: 1px solid var(--line);
+  padding: 28px 0 40px; font-size: .82rem; color: var(--mut);
+  border-top: 1px solid var(--line-soft);
+}
+
+@media (max-width: 720px) {
+  .wrap { padding: 0 18px; }
+  .hero { padding: 42px 0 24px; }
+  .tracker-card { padding: 22px 20px; border-radius: 20px; }
 }
