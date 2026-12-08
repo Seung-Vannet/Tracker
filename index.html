@@ -9,6 +9,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="index.css">
+<link rel="stylesheet" href="transitions.css">
+<script type="speculationrules">
+{
+  "prerender": [
+    {
+      "urls": ["half-marathon.html", "career-roadmap.html", "workout.html"],
+      "eagerness": "moderate"
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -88,6 +99,7 @@
 </div>
 
 <script src="supabase-config.js"></script>
+<script src="transitions.js"></script>
 <script>
 async function loadDashboard() {
   let data;

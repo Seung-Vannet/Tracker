@@ -1,0 +1,298 @@
+/* ============================================================================
+   Cross-Document View Transition:
+   Card + Content Morph -> Hero UI, followed by Top-Down Drop-Down Reveal
+   & Smooth Card Return (gradual border/glass fade-in on Back to Hub).
+   Only transform, opacity, and border-radius — no blur or filters.
+   ============================================================================ */
+
+:root {
+  --vt-group-dur: 600ms;
+  --vt-root-out-dur: 250ms;
+  --vt-root-in-delay: 180ms;
+  --vt-root-in-dur: 340ms;
+  --vt-return-card-delay: 140ms;
+  --vt-return-card-dur: 460ms;
+  --vt-enter-delay: 220ms;
+  --vt-enter-dur: 480ms;
+  --vt-stagger: 65ms;
+  --vt-card-radius: 24px;
+  --vt-ease: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+/* ── Destination page shared elements (scoped per page class) ─────────────── */
+.vt-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  border-radius: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 78% 32% at 50% -8%, rgba(10, 132, 255, 0.17), transparent 68%),
+    #050505;
+  view-transition-name: hero-card;
+}
+
+.hm-page header.hero .kick,
+.cr-page header.hero .kick {
+  width: fit-content;
+  margin-inline: auto;
+  view-transition-name: hero-eyebrow;
+}
+
+.wo-page section.hero .hero-eyebrow {
+  width: fit-content;
+  view-transition-name: hero-eyebrow;
+}
+
+.hm-page header.hero h1,
+.cr-page header.hero h1,
+.wo-page section.hero h1 {
+  view-transition-name: hero-title;
+}
+
+.hm-page #hm-cur-phase,
+.cr-page #rm-status,
+.wo-page #today-day {
+  display: inline-block;
+  view-transition-name: hero-phase;
+}
+
+.hm-page header.hero .meter,
+.cr-page header.hero .meter {
+  view-transition-name: hero-progress;
+}
+
+/* ── Layering ─────────────────────────────────────────────────────────────── */
+/* Forward: hero-card (1) < root (2) < shared card content (3) */
+::view-transition-group(hero-card) {
+  animation-duration: var(--vt-group-dur);
+  animation-timing-function: var(--vt-ease);
+  overflow: clip;
+  z-index: 1;
+}
+
+::view-transition-group(root) {
+  z-index: 2;
+}
+
+/* Returning (Back to Hub): root (1) < hero-card (2) < shared content (3) */
+html.vt-returning::view-transition-group(root) {
+  z-index: 1;
+}
+
+html.vt-returning::view-transition-group(hero-card) {
+  z-index: 2;
+}
+
+::view-transition-group(hero-eyebrow),
+::view-transition-group(hero-title),
+::view-transition-group(hero-phase),
+::view-transition-group(hero-progress) {
+  animation-duration: var(--vt-group-dur);
+  animation-timing-function: var(--vt-ease);
+  z-index: 3;
+}
+
+/* Animate border-radius on image-pair so the UA group morph is preserved */
+::view-transition-image-pair(hero-card) {
+  overflow: clip;
+  animation: vt-group-radius-in var(--vt-group-dur) var(--vt-ease) both;
+}
+
+html.vt-returning::view-transition-image-pair(hero-card) {
+  animation: vt-group-radius-out var(--vt-group-dur) var(--vt-ease) both;
+}
+
+::view-transition-old(hero-card) {
+  animation: vt-fade-out 180ms ease both;
+}
+
+::view-transition-new(hero-card) {
+  animation: vt-fade-in 280ms var(--vt-ease) both;
+}
+
+/* Returning: fade out full-screen bg & slowly materialize glass card border */
+html.vt-returning::view-transition-old(hero-card) {
+  animation: vt-fade-out 320ms var(--vt-ease) both;
+}
+
+html.vt-returning::view-transition-new(hero-card) {
+  animation: vt-fade-in var(--vt-return-card-dur) var(--vt-ease) var(--vt-return-card-delay) both;
+}
+
+@keyframes vt-group-radius-in {
+  from { border-radius: var(--vt-card-radius); }
+  to   { border-radius: 0px; }
+}
+
+@keyframes vt-group-radius-out {
+  from { border-radius: 0px; }
+  to   { border-radius: var(--vt-card-radius); }
+}
+
+/* ── Root layer ───────────────────────────────────────────────────────────── */
+::view-transition-old(root) {
+  animation: vt-root-out var(--vt-root-out-dur) var(--vt-ease) both;
+}
+
+::view-transition-new(root) {
+  animation: vt-fade-in var(--vt-root-in-dur) var(--vt-ease) var(--vt-root-in-delay) both;
+}
+
+html.vt-returning::view-transition-new(root) {
+  animation: vt-fade-in 380ms var(--vt-ease) 160ms both;
+}
+
+@keyframes vt-root-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+}
+
+/* ── Top-down staggered drop-down entrance (all 3 tracker pages) ──────────── */
+/* Half Marathon + Career Roadmap */
+html.entering .hm-page nav,
+html.entering .hm-page header.hero .sub,
+html.entering .hm-page header.hero .cta,
+html.entering .hm-page header.hero .facts,
+html.entering .hm-page section#phases,
+html.entering .hm-page section#chart,
+html.entering .hm-page section#weeks,
+html.entering .hm-page section#types,
+html.entering .hm-page section#rules,
+html.entering .hm-page .end,
+html.entering .cr-page nav,
+html.entering .cr-page header.hero .sub,
+html.entering .cr-page header.hero .cta,
+html.entering .cr-page header.hero .facts,
+html.entering .cr-page section#plan,
+html.entering .cr-page section#route,
+html.entering .cr-page section#method,
+html.entering .cr-page section#rules,
+html.entering .cr-page section#pivot,
+html.entering .cr-page .end,
+/* Workout */
+html.entering .wo-page header,
+html.entering .wo-page section.hero > p,
+html.entering .wo-page section.info-grid,
+html.entering .wo-page section.dashboard-grid,
+html.entering .wo-page section.day-card {
+  animation: vt-enter-down var(--vt-enter-dur) var(--vt-ease) backwards;
+}
+
+/* Stagger delays: Half Marathon & Career Roadmap */
+html.entering .hm-page nav,
+html.entering .cr-page nav                   { animation-delay: calc(var(--vt-enter-delay) + var(--vt-stagger) * 0); }
+html.entering .hm-page header.hero .sub,
+html.entering .cr-page header.hero .sub      { animation-delay: calc(var(--vt-enter-delay) + var(--vt-stagger) * 1); }
+html.entering .hm-page header.hero .cta,
+html.entering .cr-page header.hero .cta      { animation-delay: calc(var(--vt-enter-delay) + var(--vt-stagger) * 2); }
+html.entering .hm-page header.hero .facts,
+html.entering .cr-page header.hero .facts    { animation-delay: calc(var(--vt-enter-delay) + var(--vt-stagger) * 3); }
+
+html.entering .hm-page section#phases,
+html.entering .cr-page section#plan          { animation-delay: calc(var(--vt-enter-delay) + var(--vt-stagger) * 4); }
+html.entering .hm-page section#chart,
+html.entering .cr-page section#route         { animation-delay: calc(var(--vt-enter-delay) + var(--vt-stagger) * 5); }
+html.entering .hm-page section#weeks,
+html.entering .cr-page section#method        { animation-delay: calc(var(--vt-enter-delay) + var(--vt-stagger) * 6); }
+html.entering .hm-page section#types,
+html.entering .cr-page section#rules         { animation-delay: calc(var(--vt-enter-delay) + var(--vt-stagger) * 7); }
+html.entering .hm-page section#rules,
+html.entering .cr-page section#pivot         { animation-delay: calc(var(--vt-enter-delay) + var(--vt-stagger) * 8); }
+html.entering .hm-page .end,
+html.entering .cr-page .end                  { animation-delay: calc(var(--vt-enter-delay) + var(--vt-stagger) * 9); }
+
+/* Stagger delays: Workout */
+html.entering .wo-page header                { animation-delay: calc(var(--vt-enter-delay) + var(--vt-stagger) * 0); }
+html.entering .wo-page section.hero > p      { animation-delay: calc(var(--vt-enter-delay) + var(--vt-stagger) * 1); }
+html.entering .wo-page section.info-grid     { animation-delay: calc(var(--vt-enter-delay) + var(--vt-stagger) * 2); }
+html.entering .wo-page section.dashboard-grid { animation-delay: calc(var(--vt-enter-delay) + var(--vt-stagger) * 3); }
+html.entering .wo-page section.day-card:nth-of-type(4) { animation-delay: calc(var(--vt-enter-delay) + var(--vt-stagger) * 4); }
+html.entering .wo-page section.day-card:nth-of-type(5) { animation-delay: calc(var(--vt-enter-delay) + var(--vt-stagger) * 5); }
+html.entering .wo-page section.day-card:nth-of-type(6) { animation-delay: calc(var(--vt-enter-delay) + var(--vt-stagger) * 6); }
+html.entering .wo-page section.day-card:nth-of-type(n+7) { animation-delay: calc(var(--vt-enter-delay) + var(--vt-stagger) * 7); }
+
+@keyframes vt-enter-down {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Reduced motion: plain fade only ─────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(hero-card),
+  ::view-transition-group(hero-eyebrow),
+  ::view-transition-group(hero-title),
+  ::view-transition-group(hero-phase),
+  ::view-transition-group(hero-progress) {
+    animation-duration: 200ms;
+    animation-timing-function: ease;
+  }
+  ::view-transition-image-pair(hero-card),
+  html.vt-returning::view-transition-image-pair(hero-card) {
+    animation: none;
+  }
+  ::view-transition-old(root),
+  ::view-transition-old(hero-card),
+  html.vt-returning::view-transition-old(hero-card) {
+    animation: vt-fade-out 200ms ease both;
+  }
+  ::view-transition-new(root),
+  ::view-transition-new(hero-card),
+  html.vt-returning::view-transition-new(root),
+  html.vt-returning::view-transition-new(hero-card) {
+    animation: vt-fade-in 200ms ease both;
+  }
+  html.entering .hm-page nav,
+  html.entering .hm-page header.hero .sub,
+  html.entering .hm-page header.hero .cta,
+  html.entering .hm-page header.hero .facts,
+  html.entering .hm-page section#phases,
+  html.entering .hm-page section#chart,
+  html.entering .hm-page section#weeks,
+  html.entering .hm-page section#types,
+  html.entering .hm-page section#rules,
+  html.entering .hm-page .end,
+  html.entering .cr-page nav,
+  html.entering .cr-page header.hero .sub,
+  html.entering .cr-page header.hero .cta,
+  html.entering .cr-page header.hero .facts,
+  html.entering .cr-page section#plan,
+  html.entering .cr-page section#route,
+  html.entering .cr-page section#method,
+  html.entering .cr-page section#rules,
+  html.entering .cr-page section#pivot,
+  html.entering .cr-page .end,
+  html.entering .wo-page header,
+  html.entering .wo-page section.hero > p,
+  html.entering .wo-page section.info-grid,
+  html.entering .wo-page section.dashboard-grid,
+  html.entering .wo-page section.day-card {
+    animation: vt-fade-in 200ms ease both;
+    animation-delay: 0ms;
+  }
+}
+
+@keyframes vt-fade-out {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+@keyframes vt-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}

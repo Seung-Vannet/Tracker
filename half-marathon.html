@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="career-roadmap.css">
+<link rel="stylesheet" href="transitions.css">
 <style>
   /* Half Marathon extensions matching career-roadmap.css tokens */
   .hm-phase {
@@ -208,7 +209,8 @@
   }
 </style>
 </head>
-<body>
+<body class="hm-page">
+<div class="vt-bg" aria-hidden="true"></div>
 
 <div class="blk dark">
 <div class="wrap">
@@ -326,6 +328,7 @@
 </div>
 
 <script src="supabase-config.js"></script>
+<script src="transitions.js"></script>
 <script>
 const R = document.getElementById('routebox');
 const fillEl = document.getElementById('fill');

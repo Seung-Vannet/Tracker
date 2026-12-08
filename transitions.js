@@ -1,0 +1,136 @@
+// ============================================================================
+// Cross-Document View Transitions (pageswap + pagereveal)
+// Add new tracker cards in CARD_MAP to reuse this transition.
+// ============================================================================
+
+const CARD_MAP = {
+  'half-marathon.html': {
+    card: '#card-half-marathon',
+    parts: {
+      '.card-tag': 'hero-eyebrow',
+      '.card-title': 'hero-title',
+      '#hm-phase': 'hero-phase',
+      '.card-progress-wrap': 'hero-progress',
+    },
+  },
+  'career-roadmap.html': {
+    card: '#card-career-roadmap',
+    parts: {
+      '.card-tag': 'hero-eyebrow',
+      '.card-title': 'hero-title',
+      '#rm-stage': 'hero-phase',
+      '.card-progress-wrap': 'hero-progress',
+    },
+  },
+  'workout.html': {
+    card: '#card-workout',
+    parts: {
+      '.card-tag': 'hero-eyebrow',
+      '.card-title': 'hero-title',
+      '#wo-title': 'hero-phase',
+    },
+  },
+};
+
+(function initCardMorphTransition() {
+  const prefersReduced =
+    window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function pageName(urlLike) {
+    if (!urlLike) return '';
+    try {
+      const u = new URL(urlLike, window.location.href);
+      return u.pathname.split('/').pop() || 'index.html';
+    } catch (_) {
+      return '';
+    }
+  }
+
+  function applyCardNames(cfg, active) {
+    if (!cfg) return;
+    const cardEl = document.querySelector(cfg.card);
+    if (!cardEl) return;
+    cardEl.style.viewTransitionName = active ? 'hero-card' : '';
+    Object.entries(cfg.parts || {}).forEach(([sel, name]) => {
+      const partEl = cardEl.querySelector(sel);
+      if (partEl) partEl.style.viewTransitionName = active ? name : '';
+    });
+  }
+
+  function clearAllCardNames() {
+    Object.values(CARD_MAP).forEach((cfg) => applyCardNames(cfg, false));
+    document.documentElement.classList.remove('vt-returning', 'entering');
+  }
+
+  // Safety cleanup on bfcache restore
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) clearAllCardNames();
+  });
+
+  // ── 1. Outgoing (pageswap) ────────────────────────────────────────────────
+  window.addEventListener('pageswap', (e) => {
+    if (!e.viewTransition) return;
+    const destFile = pageName(e.activation?.entry?.url);
+    const curFile = pageName(window.location.href);
+
+    // Leaving index.html -> destination card
+    const cfg = CARD_MAP[destFile];
+    if (cfg) {
+      clearAllCardNames();
+      applyCardNames(cfg, true);
+      try {
+        sessionStorage.setItem('vtDestFile', destFile);
+      } catch (_) {}
+      return;
+    }
+
+    // Leaving destination page -> index.html (back button or Back to Hub link)
+    if (CARD_MAP[curFile] && (destFile === 'index.html' || destFile === '')) {
+      document.documentElement.classList.add('vt-returning');
+      try {
+        sessionStorage.setItem('vtDestFile', curFile);
+      } catch (_) {}
+    }
+  });
+
+  // ── 2. Incoming (pagereveal) ──────────────────────────────────────────────
+  window.addEventListener('pagereveal', (e) => {
+    const curFile = pageName(window.location.href);
+
+    // Case A: Returning to index.html — shrink hero + content back into card
+    if (curFile === 'index.html' || curFile === '') {
+      let savedDest = '';
+      try {
+        savedDest = sessionStorage.getItem('vtDestFile') || '';
+        sessionStorage.removeItem('vtDestFile');
+      } catch (_) {}
+
+      const cfg = savedDest ? CARD_MAP[savedDest] : null;
+      if (e.viewTransition && cfg && document.querySelector(cfg.card)) {
+        document.documentElement.classList.add('vt-returning');
+        applyCardNames(cfg, true);
+        e.viewTransition.finished.finally(() => {
+          clearAllCardNames();
+        });
+      }
+      return;
+    }
+
+    // Case B: Arriving on a tracker page via transition — top-down drop-down
+    if (CARD_MAP[curFile] && e.viewTransition) {
+      document.documentElement.classList.add('entering');
+      const totalMs = prefersReduced ? 250 : 1400;
+      const timer = setTimeout(() => {
+        document.documentElement.classList.remove('entering');
+      }, totalMs);
+
+      e.viewTransition.finished.finally(() => {
+        setTimeout(() => {
+          clearTimeout(timer);
+          document.documentElement.classList.remove('entering');
+        }, prefersReduced ? 50 : 750);
+      });
+    }
+  });
+})();
