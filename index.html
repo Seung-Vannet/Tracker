@@ -57,6 +57,21 @@
           <div class="card-exercises" id="wo-exercises"></div>
           <div class="card-sub" id="wo-sub"></div>
         </a>
+
+        <!-- Half Marathon Card -->
+        <a class="tracker-card" id="card-half-marathon" href="half-marathon.html">
+          <div class="card-top">
+            <span class="card-tag">Running</span>
+            <span class="card-arrow">→</span>
+          </div>
+          <h2 class="card-title">Half Marathon</h2>
+          <div class="card-stage" id="hm-phase">Loading…</div>
+          <div class="card-progress-wrap">
+            <div class="card-progress-bar"><i id="hm-bar"></i></div>
+            <span class="card-progress-pct" id="hm-pct">—</span>
+          </div>
+          <div class="card-meta" id="hm-meta"></div>
+        </a>
       </div>
     </section>
   </div>
@@ -132,6 +147,24 @@ async function loadDashboard() {
     ? `Gym sub: <b>${sub.days_left}</b> days left (expires ${sub.expires_at})`
     : `Gym subscription <b>expired</b> — renew!`;
   document.getElementById('wo-sub').innerHTML = subText;
+
+  // ── Half Marathon ─────────────────────────────────────────────────────────
+  const hm = data.half_marathon;
+  if (!hm) {
+    document.getElementById('hm-phase').textContent = 'Run supabase-hm.sql to enable';
+    document.getElementById('hm-pct').textContent = '—';
+    return;
+  }
+  const hmPhase = hm.current_phase;
+  const hmWeek = hm.current_week;
+  document.getElementById('hm-phase').textContent = hmPhase
+    ? hmPhase.name
+    : '20-week plan';
+  document.getElementById('hm-bar').style.width = hm.percent + '%';
+  document.getElementById('hm-pct').textContent = hm.percent + '%';
+  document.getElementById('hm-meta').innerHTML =
+    `<b>${hm.completed_weeks}</b> of <b>${hm.total_weeks}</b> weeks` +
+    (hmWeek ? ` &nbsp;·&nbsp; Week ${hmWeek.week_number} (${hmWeek.total_km} km)` : '');
 }
 
 loadDashboard();

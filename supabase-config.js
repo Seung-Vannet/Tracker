@@ -217,13 +217,84 @@ async function createWorkoutSession(session) {
   });
 }
 
+// ── Half Marathon Roadmap ───────────────────────────────────────────────────
+
+async function fetchHalfMarathonData() {
+  const [phases, weeks, runs, runTypes, rules] = await Promise.all([
+    sbFetch('hm_phases?order=phase_number.asc'),
+    sbFetch('hm_weeks?order=week_number.asc'),
+    sbFetch('hm_runs?order=week_id.asc,sort_order.asc'),
+    sbFetch('hm_run_types?order=sort_order.asc'),
+    sbFetch('hm_rules?order=sort_order.asc'),
+  ]);
+
+  const runsByWeek = {};
+  for (const r of runs) {
+    if (!runsByWeek[r.week_id]) runsByWeek[r.week_id] = [];
+    runsByWeek[r.week_id].push(r);
+  }
+
+  const enrichedWeeks = weeks.map(w => {
+    const wRuns = runsByWeek[w.id] || [];
+    const doneRuns = wRuns.filter(r => Boolean(r.is_completed)).length;
+    const isCompleted = wRuns.length > 0 && doneRuns === wRuns.length;
+    const longRun = wRuns.find(r => r.run_type === 'long' || r.run_type === 'race');
+    return {
+      ...w,
+      runs: wRuns,
+      done_runs: doneRuns,
+      total_runs: wRuns.length,
+      is_completed: isCompleted,
+      long_km: longRun ? Number(longRun.distance_km) : 0,
+    };
+  });
+
+  const totalWeeks = enrichedWeeks.length;
+  const completedWeeks = enrichedWeeks.filter(w => w.is_completed).length;
+  const percent = totalWeeks ? Math.round((completedWeeks / totalWeeks) * 100) : 0;
+
+  const totalRuns = runs.length;
+  const doneRuns = runs.filter(r => Boolean(r.is_completed)).length;
+
+  const currentWeek = enrichedWeeks.find(w => !w.is_completed) || enrichedWeeks[enrichedWeeks.length - 1] || null;
+  const currentPhaseNum = currentWeek ? currentWeek.phase_number : 1;
+  const currentPhase = phases.find(p => p.phase_number === currentPhaseNum) || phases[0] || null;
+
+  return {
+    goal: 'Half Marathon (21.1km)',
+    total_weeks: totalWeeks,
+    completed_weeks: completedWeeks,
+    percent,
+    total_runs: totalRuns,
+    done_runs: doneRuns,
+    current_phase: currentPhase,
+    current_week: currentWeek,
+    phases,
+    weeks: enrichedWeeks,
+    run_types: runTypes,
+    rules,
+  };
+}
+
+async function toggleHmRun(runId, isCompleted) {
+  await sbFetch(`hm_runs?id=eq.${runId}`, {
+    method: 'PATCH',
+    body: JSON.stringify({
+      is_completed: isCompleted ? 1 : 0,
+      completed_at: isCompleted ? new Date().toISOString() : null,
+    }),
+  });
+  return fetchHalfMarathonData();
+}
+
 // ── Dashboard ───────────────────────────────────────────────────────────────
 
 async function fetchDashboardData() {
-  const [trackers, rm, wo] = await Promise.all([
+  const [trackers, rm, wo, hm] = await Promise.all([
     sbFetch('trackers?is_active=eq.1&order=sort_order.asc'),
     fetchRoadmapData(),
     fetchWorkoutData(),
+    fetchHalfMarathonData().catch(() => null),
   ]);
 
   return {
@@ -242,5 +313,16 @@ async function fetchDashboardData() {
       week_total_ms: wo.week_total_ms,
       subscription: wo.subscription,
     },
+    half_marathon: hm
+      ? {
+          percent: hm.percent,
+          completed_weeks: hm.completed_weeks,
+          total_weeks: hm.total_weeks,
+          done_runs: hm.done_runs,
+          total_runs: hm.total_runs,
+          current_phase: hm.current_phase,
+          current_week: hm.current_week,
+        }
+      : null,
   };
 }

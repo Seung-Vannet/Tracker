@@ -51,7 +51,7 @@ section#trackers { padding: 56px 0 72px; }
   gap: 16px;
 }
 @media (min-width: 680px) {
-  .tracker-grid { grid-template-columns: repeat(2, 1fr); }
+  .tracker-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
 }
 
 /* ── Tracker Card ── */

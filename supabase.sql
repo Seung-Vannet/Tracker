@@ -252,3 +252,8 @@ INSERT INTO workout_settings (key, value) VALUES
   ('gym_sub_months',    '4'),
   ('rest_duration_sec', '120')
 ON CONFLICT (key) DO NOTHING;
+
+-- 4. Half Marathon Roadmap (see supabase-hm.sql for standalone migration)
+INSERT INTO trackers (slug, name, description, route, sort_order) VALUES
+  ('half-marathon', 'Half Marathon Roadmap', '20-week Half Marathon (21.1 km) training plan', 'half-marathon.html', 3)
+ON CONFLICT (slug) DO NOTHING;

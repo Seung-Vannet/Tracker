@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Seung Vannet’s Half Marathon Roadmap</title>
+<meta name="description" content="20-week Half Marathon (21.1 km) training roadmap: 4 phases, weekly runs, long-run progression, and rules.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="career-roadmap.css">
+<style>
+  /* Half Marathon extensions matching career-roadmap.css tokens */
+  .hm-phase {
+    border: 1.5px solid transparent;
+    transition: border-color .25s ease, box-shadow .25s ease;
+  }
+  .hm-phase.is-current {
+    border-color: var(--a);
+    box-shadow: 0 0 0 1px var(--a);
+  }
+  .hm-phase-tag {
+    display: inline-block;
+    font-size: .75rem;
+    font-weight: 600;
+    color: var(--a);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    margin-bottom: 6px;
+  }
+  .hm-phase-wks {
+    display: block;
+    font-size: .82rem;
+    color: var(--mut);
+    margin-bottom: 10px;
+  }
+
+  /* Badges */
+  .hm-badges {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+  .hm-badge {
+    display: inline-block;
+    font-size: .72rem;
+    font-weight: 600;
+    padding: 2px 9px;
+    border-radius: 99px;
+    background: rgba(0, 113, 227, .12);
+    color: var(--a);
+    letter-spacing: .01em;
+  }
+  .hm-badge.taper {
+    background: rgba(52, 199, 89, .14);
+    color: #1f8b3d;
+  }
+
+  /* Run rows inside week cards */
+  .hm-run-label {
+    justify-content: space-between;
+    align-items: center !important;
+  }
+  .hm-run-left {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .hm-run-day {
+    font-weight: 600;
+    min-width: 34px;
+  }
+  .hm-run-km {
+    font-size: .85rem;
+    font-weight: 600;
+    color: var(--mut);
+    white-space: nowrap;
+  }
+  .hm-run-label.is-done .hm-run-text {
+    text-decoration: line-through;
+    color: var(--mut);
+  }
+
+  /* Long-run progress chart */
+  .hm-chart-card {
+    background: var(--card);
+    border-radius: 24px;
+    padding: 28px 24px 22px;
+    max-width: 820px;
+    margin: 0 auto;
+  }
+  .hm-chart-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .hm-chart-head b {
+    font-size: 1.05rem;
+  }
+  .hm-chart-head span {
+    font-size: .85rem;
+    color: var(--mut);
+  }
+  .hm-bars {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(20, minmax(0, 1fr));
+    gap: 6px;
+    align-items: end;
+    height: 170px;
+    padding-top: 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  .hm-target-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 20px;
+    border-top: 1px dashed var(--a);
+    pointer-events: none;
+  }
+  .hm-target-line span {
+    position: absolute;
+    right: 0;
+    top: -18px;
+    font-size: .72rem;
+    font-weight: 600;
+    color: var(--a);
+  }
+  .hm-bar-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    height: 100%;
+    gap: 4px;
+  }
+  .hm-bar-val {
+    font-size: .64rem;
+    color: var(--mut);
+    line-height: 1;
+  }
+  .hm-bar-fill {
+    width: 100%;
+    border-radius: 5px 5px 0 0;
+    background: var(--line);
+    transition: height .4s ease, background .25s ease;
+    min-height: 6px;
+  }
+  .hm-bar-col.done .hm-bar-fill {
+    background: var(--a);
+  }
+  .hm-bar-col.race .hm-bar-fill {
+    background: #1d1d1f;
+  }
+  .hm-bar-col.race.done .hm-bar-fill {
+    background: var(--a);
+  }
+  .hm-bar-labels {
+    display: grid;
+    grid-template-columns: repeat(20, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 8px;
+    text-align: center;
+    font-size: .7rem;
+    color: var(--mut);
+  }
+  @media (max-width: 640px) {
+    .hm-bars, .hm-bar-labels { gap: 3px; }
+    .hm-bar-val { display: none; }
+    .hm-bar-labels { font-size: .62rem; }
+  }
+
+  /* Expandable run types (no step number circle) */
+  .hm-types {
+    max-width: 760px;
+    margin: 0 auto;
+    display: grid;
+    gap: 12px;
+  }
+  .hm-type-card {
+    background: var(--card);
+    border-radius: 22px;
+  }
+  .hm-type-card .body p {
+    margin: 14px 0 0;
+    color: var(--mut);
+    font-size: .98rem;
+  }
+
+  /* Completed week circle checkmark */
+  details.ph.done::before {
+    content: "✓";
+  }
+</style>
+</head>
+<body>
+
+<div class="blk dark">
+<div class="wrap">
+<nav>
+  <a class="logo" href="index.html">SV<span>.</span></a>
+  <ul>
+    <li><a href="#phases">Phases</a></li>
+    <li><a href="#chart">Progress</a></li>
+    <li><a href="#weeks">Weeks</a></li>
+    <li><a href="#types">Run Types</a></li>
+    <li><a href="#rules">Rules</a></li>
+  </ul>
+  <a href="index.html" class="lnk" style="font-size:.85rem">← Back to Hub</a>
+</nav>
+<header class="hero" id="top">
+  <p class="kick">Half Marathon · 21.1 km</p>
+  <h1>20-week Half Marathon Roadmap.</h1>
+  <p class="sub">Three runs a week, built step by step from 10 km a week to race day. Consistency first, easy pace most days, and steady long-run progression.</p>
+  <div class="cta">
+    <a class="pill" href="#weeks">See the 20 weeks</a>
+    <a class="lnk" href="#phases">4 phases ›</a>
+  </div>
+  <div class="facts">
+    <div><small>Goal</small><b>Half Marathon (21.1 km)</b></div>
+    <div><small>Length</small><b>20 weeks</b></div>
+    <div><small>Current phase</small><b id="hm-cur-phase">Loading…</b></div>
+    <div><small>Runs logged</small><b id="hm-runs-cnt">—</b></div>
+  </div>
+  <div class="meter">
+    <b id="pct">0%</b>
+    <div class="bar"><i id="barfill"></i></div>
+    <small id="cnt">0 of 20 weeks completed</small>
+  </div>
+</header>
+</div>
+</div>
+
+<div class="blk light sheet">
+<section id="phases" style="padding-top:64px;padding-bottom:64px">
+<div class="wrap">
+  <div class="head">
+    <h2>Four phases.</h2>
+    <p class="lead">Each block builds on the last. Your current phase is highlighted.</p>
+  </div>
+  <div class="grid4" id="phases-grid"></div>
+</div>
+</section>
+</div>
+
+<div class="blk light alt">
+<section id="chart" style="padding-top:64px;padding-bottom:64px">
+<div class="wrap">
+  <div class="head">
+    <h2>Long-run progression.</h2>
+    <p class="lead">Sunday’s long run builds week by week toward 21.1 km, with cut-back weeks to absorb the work.</p>
+  </div>
+  <div class="hm-chart-card">
+    <div class="hm-chart-head">
+      <b>Weekly long run (km)</b>
+      <span>Blue = week completed · Dashed line = 21.1 km</span>
+    </div>
+    <div class="hm-bars" id="hm-bars">
+      <div class="hm-target-line"><span>21.1 km</span></div>
+    </div>
+    <div class="hm-bar-labels" id="hm-bar-labels"></div>
+  </div>
+</div>
+</section>
+</div>
+
+<div class="blk light">
+<section id="weeks" style="padding-top:70px">
+<div class="wrap">
+  <div class="head">
+    <h2>Twenty weeks. One route.</h2>
+    <p class="lead">Tap any week to open it. Check off each run as you finish it — week and overall progress update automatically.</p>
+  </div>
+  <div class="route" id="routebox"><div class="fill" id="fill"></div></div>
+</div>
+</section>
+</div>
+
+<div class="blk light alt">
+<section id="types" style="padding-bottom:40px">
+<div class="wrap">
+  <div class="head">
+    <h2>Run types.</h2>
+    <p class="lead">Tap any run type to read how it should feel.</p>
+  </div>
+  <div class="hm-types" id="types-list"></div>
+</div>
+</section>
+
+<section id="rules" style="padding-top:48px;padding-bottom:76px">
+<div class="wrap">
+  <div class="head"><h2>Rules that keep me healthy.</h2></div>
+  <div class="rows" id="rules-list"></div>
+</div>
+</section>
+</div>
+
+<div class="blk dark sheet">
+<div class="wrap">
+  <div class="end" style="padding-top:70px">
+    <h2>Respect the easy days.</h2>
+    <p>Consistency over 20 weeks beats any single hero workout. Show up, keep easy runs easy, and let the long run grow.</p>
+    <a class="pill" href="index.html">Back to Hub</a>
+  </div>
+  <footer>
+    <span>© 2026 Seung Vannet</span>
+    <span>Phnom Penh, Cambodia</span>
+    <a href="index.html" class="lnk" style="font-size:0.82rem">Back to Hub</a>
+  </footer>
+</div>
+</div>
+
+<script src="supabase-config.js"></script>
+<script>
+const R = document.getElementById('routebox');
+const fillEl = document.getElementById('fill');
+let weekEls = [];
+let openWeekNum = null;
+
+function renderPhases(phases, currentPhaseNum) {
+  const grid = document.getElementById('phases-grid');
+  grid.innerHTML = phases.map(p => {
+    const isCurrent = p.phase_number === currentPhaseNum;
+    return `
+      <div class="hm-phase ${isCurrent ? 'is-current' : ''}">
+        <span class="hm-phase-tag">${isCurrent ? 'Current · ' : ''}Phase ${p.phase_number}</span>
+        <b>${p.name.replace(/^Phase \d+:\s*/, '')}</b>
+        <small class="hm-phase-wks">Weeks ${p.weeks_label}</small>
+        <span>${p.focus}</span>
+      </div>`;
+  }).join('');
+}
+
+function renderChart(weeks) {
+  const bars = document.getElementById('hm-bars');
+  const labels = document.getElementById('hm-bar-labels');
+  const targetLine = bars.querySelector('.hm-target-line');
+  bars.innerHTML = '';
+  if (targetLine) bars.appendChild(targetLine);
+
+  const maxKm = 21.1;
+  bars.insertAdjacentHTML('beforeend', weeks.map(w => {
+    const pct = Math.min(100, Math.round((w.long_km / maxKm) * 100));
+    const cls = [
+      'hm-bar-col',
+      w.is_completed ? 'done' : '',
+      w.week_number === 20 ? 'race' : ''
+    ].filter(Boolean).join(' ');
+    return `
+      <div class="${cls}" title="Week ${w.week_number}: ${w.long_km} km">
+        <span class="hm-bar-val">${w.long_km}</span>
+        <div class="hm-bar-fill" style="height:${pct}%"></div>
+      </div>`;
+  }).join(''));
+
+  labels.innerHTML = weeks.map(w => `<span>${w.week_number}</span>`).join('');
+}
+
+function renderWeeks(data) {
+  R.querySelectorAll('details.ph').forEach(el => el.remove());
+
+  const phaseByNum = {};
+  data.phases.forEach(p => { phaseByNum[p.phase_number] = p; });
+
+  const activeWeekNum = data.current_week ? data.current_week.week_number : 1;
+  if (openWeekNum === null) openWeekNum = activeWeekNum;
+
+  data.weeks.forEach(w => {
+    const p = phaseByNum[w.phase_number];
+    const isNow = w.week_number === activeWeekNum && !w.is_completed;
+    let badges = '';
+    if (w.is_cutback) badges += '<span class="hm-badge">Cut-back week</span>';
+    if (w.is_taper)  badges += '<span class="hm-badge taper">Taper</span>';
+
+    const runsHtml = w.runs.map(r => `
+      <label class="hm-run-label ${r.is_completed ? 'is-done' : ''}">
+        <span class="hm-run-left">
+          <input type="checkbox" data-run-id="${r.id}" ${r.is_completed ? 'checked' : ''}>
+          <span class="hm-run-day">${r.day_label}</span>
+          <span class="hm-run-text">${r.label}</span>
+        </span>
+        <span class="hm-run-km">${r.distance_km} km</span>
+      </label>
+    `).join('');
+
+    const html = `
+      <details class="ph ${w.is_completed ? 'done' : ''} ${isNow ? 'now' : ''}" data-n="${w.week_number}" id="w${w.week_number}" ${openWeekNum === w.week_number ? 'open' : ''}>
+        <summary>
+          <h3>Week ${w.week_number}${badges}</h3>
+          <span class="info"><em>${p ? p.name : 'Phase ' + w.phase_number}</em> · ${w.total_km} km total · ${w.done_runs}/${w.total_runs} runs done</span>
+        </summary>
+        <div class="body">
+          <h4>Runs</h4>
+          <div class="chk">${runsHtml}</div>
+        </div>
+      </details>`;
+    R.insertAdjacentHTML('beforeend', html);
+  });
+
+  weekEls = [].slice.call(R.querySelectorAll('details.ph'));
+  weekEls.forEach(d => {
+    d.addEventListener('toggle', () => {
+      if (d.open) openWeekNum = Number(d.getAttribute('data-n'));
+      updateTimelineFill();
+    });
+  });
+
+  updateTimelineFill();
+}
+
+function updateTimelineFill() {
+  if (!weekEls.length) return;
+  const ys = weekEls.map(d => d.offsetTop + 24);
+  const end = R.offsetHeight - 20;
+  let lastDoneIdx = -1;
+  weekEls.forEach((d, i) => {
+    if (d.classList.contains('done')) lastDoneIdx = i;
+  });
+  const activeIdx = weekEls.findIndex(d => d.classList.contains('now'));
+  let h = ys[0];
+  if (activeIdx >= 0) {
+    h = ys[activeIdx];
+  } else if (lastDoneIdx >= 0) {
+    h = lastDoneIdx === weekEls.length - 1 ? end : ys[lastDoneIdx];
+  }
+  fillEl.style.height = h + 'px';
+}
+
+function renderRunTypes(runTypes) {
+  const el = document.getElementById('types-list');
+  el.innerHTML = runTypes.map((rt, i) => `
+    <details class="hm-type-card" ${i === 0 ? 'open' : ''}>
+      <summary>
+        <h3>${rt.title}</h3>
+        <span>Tap to read pace &amp; effort</span>
+      </summary>
+      <div class="body"><p>${rt.description}</p></div>
+    </details>
+  `).join('');
+}
+
+function renderRules(rules) {
+  const el = document.getElementById('rules-list');
+  el.innerHTML = rules.map((r, i) => `
+    <div>
+      <b>Rule ${i + 1}</b>
+      <span>${r.content}</span>
+    </div>
+  `).join('');
+}
+
+function updateHeaderStats(data) {
+  document.getElementById('pct').textContent = data.percent + '%';
+  document.getElementById('barfill').style.width = data.percent + '%';
+  document.getElementById('cnt').textContent =
+    `${data.completed_weeks} of ${data.total_weeks} weeks completed`;
+  document.getElementById('hm-runs-cnt').textContent =
+    `${data.done_runs} / ${data.total_runs} runs`;
+  document.getElementById('hm-cur-phase').textContent =
+    data.current_phase ? data.current_phase.name.replace(/^Phase \d+:\s*/, 'P' + data.current_phase.phase_number + ': ') : '—';
+}
+
+function renderAll(data) {
+  updateHeaderStats(data);
+  renderPhases(data.phases, data.current_phase ? data.current_phase.phase_number : 1);
+  renderChart(data.weeks);
+  renderWeeks(data);
+  renderRunTypes(data.run_types);
+  renderRules(data.rules);
+}
+
+R.addEventListener('change', async function(e) {
+  const t = e.target;
+  const runId = t.getAttribute('data-run-id');
+  if (!runId) return;
+
+  const weekEl = t.closest('details.ph');
+  if (weekEl) openWeekNum = Number(weekEl.getAttribute('data-n'));
+
+  if (t.checked) {
+    t.closest('label')?.classList.add('pop');
+    setTimeout(() => t.closest('label')?.classList.remove('pop'), 450);
+  }
+
+  try {
+    const data = await toggleHmRun(runId, t.checked);
+    updateHeaderStats(data);
+    renderPhases(data.phases, data.current_phase ? data.current_phase.phase_number : 1);
+    renderChart(data.weeks);
+    renderWeeks(data);
+  } catch (err) {
+    t.checked = !t.checked;
+    console.error(err);
+  }
+});
+
+async function loadHalfMarathon() {
+  try {
+    const data = await fetchHalfMarathonData();
+    renderAll(data);
+  } catch (e) {
+    const msg = e.message === 'SUPABASE_NOT_CONFIGURED'
+      ? 'Setup needed: add your Supabase URL & key in supabase-config.js.'
+      : 'Could not load Half Marathon roadmap. Make sure you ran supabase-hm.sql in Supabase.';
+    R.insertAdjacentHTML('beforeend', `<p style="padding:20px;color:#6e6e73">${msg}</p>`);
+  }
+}
+
+loadHalfMarathon();
+window.addEventListener('resize', updateTimelineFill);
+window.addEventListener('load', updateTimelineFill);
+</script>
+</body>
+</html>
