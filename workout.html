@@ -312,31 +312,36 @@
           });
         }
 
-        if (subscriptionPaidEl && subscriptionCountdownEl && sub) {
-          const paidDate = new Date(`${sub.paid_date}T00:00:00`);
-          const expiresAt = new Date(`${sub.expires_at}T00:00:00`);
+        if (subscriptionPaidEl && subscriptionCountdownEl) {
+          if (sub && sub.days_left > 0) {
+            const paidDate = new Date(`${sub.paid_date}T00:00:00`);
+            const expiresAt = new Date(`${sub.expires_at}T00:00:00`);
 
-          subscriptionPaidEl.textContent = `Paid ${paidDate.toLocaleDateString(
-            "en-US",
-            {
+            subscriptionPaidEl.textContent = `Paid ${paidDate.toLocaleDateString(
+              "en-US",
+              {
+                month: "short",
+                day: "numeric",
+                year: "numeric",
+              },
+            )}`;
+            const expiryText = `Expires ${expiresAt.toLocaleDateString("en-US", {
               month: "short",
               day: "numeric",
               year: "numeric",
-            },
-          )}`;
-          const expiryText = `Expires ${expiresAt.toLocaleDateString("en-US", {
-            month: "short",
-            day: "numeric",
-            year: "numeric",
-          })}`;
+            })}`;
 
-          if (window.matchMedia("(max-width: 720px)").matches) {
-            subscriptionCountdownEl.innerHTML = `
-              <span class="countdown-line">${sub.days_passed} days passed</span>
-              <span class="countdown-line">${sub.days_left} days left • ${expiryText}</span>
-            `;
+            if (window.matchMedia("(max-width: 720px)").matches) {
+              subscriptionCountdownEl.innerHTML = `
+                <span class="countdown-line">${sub.days_passed} days passed</span>
+                <span class="countdown-line">${sub.days_left} days left • ${expiryText}</span>
+              `;
+            } else {
+              subscriptionCountdownEl.textContent = `${sub.days_passed} days passed • ${sub.days_left} days left • ${expiryText}`;
+            }
           } else {
-            subscriptionCountdownEl.textContent = `${sub.days_passed} days passed • ${sub.days_left} days left • ${expiryText}`;
+            subscriptionPaidEl.textContent = "No subscription";
+            subscriptionCountdownEl.textContent = "No active gym membership";
           }
         }
       };

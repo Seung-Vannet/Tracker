@@ -117,8 +117,11 @@ function localDateISO(date = new Date()) {
 }
 
 function computeSubscription(settingsMap) {
-  const paidStr = settingsMap.gym_sub_paid_date || '2026-11-28';
-  const months = parseInt(settingsMap.gym_sub_months || '4', 10);
+  const paidStr = (settingsMap.gym_sub_paid_date || '').trim();
+  const months = parseInt(settingsMap.gym_sub_months || '0', 10);
+  if (!paidStr || !months || months <= 0) {
+    return null;
+  }
   const paid = new Date(`${paidStr}T00:00:00`);
   const expires = new Date(paid);
   expires.setMonth(expires.getMonth() + months);

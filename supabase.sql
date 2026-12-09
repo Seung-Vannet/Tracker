@@ -248,8 +248,8 @@ BEGIN
 END $$;
 
 INSERT INTO workout_settings (key, value) VALUES
-  ('gym_sub_paid_date', '2026-11-28'),
-  ('gym_sub_months',    '4'),
+  ('gym_sub_paid_date', ''),
+  ('gym_sub_months',    '0'),
   ('rest_duration_sec', '120')
 ON CONFLICT (key) DO NOTHING;
 
