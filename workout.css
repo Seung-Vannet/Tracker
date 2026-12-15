@@ -756,19 +756,16 @@ tr:last-child td {
 }
 
 body {
+  position: relative;
   min-height: 100vh;
-  background:
-    radial-gradient(620px circle at 14% 10%, rgba(217, 119, 69, 0.22), transparent 62%),
-    radial-gradient(540px circle at 86% 28%, rgba(168, 170, 176, 0.14), transparent 60%),
-    radial-gradient(720px circle at 50% 96%, rgba(217, 119, 69, 0.14), transparent 65%),
-    linear-gradient(180deg, var(--bg) 0%, var(--bg-elev) 100%);
-  background-attachment: fixed;
+  overflow-x: hidden;
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg-elev) 100%);
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
-.page { max-width: 1080px; padding: 24px 24px 96px; }
+.page { position: relative; z-index: 1; max-width: 1080px; padding: 24px 24px 96px; }
 header { padding: 16px 0 28px; margin-bottom: 38px; border-color: var(--line-soft); }
 .brand { font-family: var(--font-mono); letter-spacing: -0.02em; }
 .brand span { color: var(--accent-soft); }

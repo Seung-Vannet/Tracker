@@ -52,14 +52,10 @@ html {
 }
 
 body {
+  position: relative;
   margin: 0;
   min-height: 100vh;
-  background:
-    radial-gradient(620px circle at 14% 10%, rgba(217, 119, 69, 0.22), transparent 62%),
-    radial-gradient(540px circle at 86% 28%, rgba(168, 170, 176, 0.14), transparent 60%),
-    radial-gradient(720px circle at 50% 96%, rgba(217, 119, 69, 0.14), transparent 65%),
-    linear-gradient(180deg, #141518 0%, #1c1e22 100%);
-  background-attachment: fixed;
+  background: linear-gradient(180deg, #141518 0%, #1c1e22 100%);
   color: var(--text);
   font-family: var(--font-body);
   line-height: 1.55;
@@ -70,6 +66,8 @@ body {
 }
 
 .blk {
+  position: relative;
+  z-index: 1;
   background: transparent;
   color: var(--text);
 }

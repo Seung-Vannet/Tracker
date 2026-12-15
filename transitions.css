@@ -298,3 +298,57 @@ html.entering .wo-page section.day-card:nth-of-type(n+7) { animation-delay: calc
   from { opacity: 0; }
   to   { opacity: 1; }
 }
+
+/* ── Scrolling Parallax Glows (non-fixed, behind content) ────────────────── */
+.bg-glows {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-glow {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+.bg-glow--career {
+  background: radial-gradient(circle, rgba(151, 196, 89, 0.14) 0%, rgba(217, 119, 69, 0.15) 42%, transparent 70%);
+}
+
+.bg-glow--workout {
+  background: radial-gradient(circle, rgba(217, 119, 69, 0.22) 0%, rgba(168, 170, 176, 0.10) 46%, transparent 70%);
+}
+
+.bg-glow--run {
+  background: radial-gradient(circle, rgba(133, 183, 235, 0.16) 0%, rgba(217, 119, 69, 0.11) 46%, transparent 70%);
+}
+
+.bg-glow--gray {
+  background: radial-gradient(circle, rgba(168, 170, 176, 0.16) 0%, rgba(217, 119, 69, 0.08) 46%, transparent 70%);
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .bg-glow {
+      animation: bg-glow-parallax linear both;
+      animation-timeline: scroll(root);
+    }
+    @keyframes bg-glow-parallax {
+      from { transform: translate3d(0, 0, 0); }
+      to   { transform: translate3d(0, var(--parallax-y, 180px), 0); }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-glow {
+    animation: none !important;
+    transform: none !important;
+    will-change: auto;
+  }
+}

@@ -133,4 +133,35 @@ const CARD_MAP = {
       });
     }
   });
+
+  // ── 3. Parallax glow fallback when CSS animation-timeline: scroll() is unsupported ──
+  const supportsScrollTimeline =
+    typeof CSS !== 'undefined' &&
+    typeof CSS.supports === 'function' &&
+    CSS.supports('animation-timeline: scroll()');
+
+  if (!prefersReduced && !supportsScrollTimeline) {
+    const glows = Array.prototype.slice.call(document.querySelectorAll('.bg-glow[data-speed]'));
+    if (glows.length) {
+      let ticking = false;
+      const updateGlows = () => {
+        const y = window.scrollY || window.pageYOffset || 0;
+        for (let i = 0; i < glows.length; i++) {
+          const speed = parseFloat(glows[i].getAttribute('data-speed')) || 0.25;
+          glows[i].style.transform = 'translate3d(0, ' + (y * speed).toFixed(1) + 'px, 0)';
+        }
+        ticking = false;
+      };
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(updateGlows);
+          }
+        },
+        { passive: true }
+      );
+    }
+  }
 })();
