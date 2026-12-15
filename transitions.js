@@ -7,26 +7,26 @@ const CARD_MAP = {
   'half-marathon.html': {
     card: '#card-half-marathon',
     parts: {
-      '.card-tag': 'hero-eyebrow',
-      '.card-title': 'hero-title',
+      '.dx-kicker': 'hero-eyebrow',
+      '.dx-title': 'hero-title',
       '#hm-phase': 'hero-phase',
-      '.card-progress-wrap': 'hero-progress',
+      '.dx-weeks': 'hero-progress',
     },
   },
   'career-roadmap.html': {
     card: '#card-career-roadmap',
     parts: {
-      '.card-tag': 'hero-eyebrow',
-      '.card-title': 'hero-title',
+      '.dx-kicker': 'hero-eyebrow',
+      '.dx-title': 'hero-title',
       '#rm-stage': 'hero-phase',
-      '.card-progress-wrap': 'hero-progress',
+      '.dx-bar': 'hero-progress',
     },
   },
   'workout.html': {
     card: '#card-workout',
     parts: {
-      '.card-tag': 'hero-eyebrow',
-      '.card-title': 'hero-title',
+      '.dx-kicker': 'hero-eyebrow',
+      '.dx-title': 'hero-title',
       '#wo-title': 'hero-phase',
     },
   },

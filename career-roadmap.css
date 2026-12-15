@@ -4,20 +4,22 @@
    ========================================================================== */
 
 :root {
-  --bg: #050505;
-  --bg-elev: #111113;
-  --card: rgba(255, 255, 255, 0.045);
-  --card-hover: rgba(255, 255, 255, 0.075);
-  --text: #f5f5f7;
-  --mut: #a1a1a6;
-  --faint: #6e6e73;
-  --line: rgba(255, 255, 255, 0.1);
+  --bg: #141518;
+  --bg-elev: #1c1e22;
+  --card: linear-gradient(135deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.025));
+  --card-hover: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
+  --text: #f2f0ed;
+  --mut: #a8aab0;
+  --faint: #6b6f78;
+  --line: rgba(255, 255, 255, 0.12);
+  --line-top: rgba(255, 244, 236, 0.28);
   --line-soft: rgba(255, 255, 255, 0.08);
-  --a: #0a84ff;
-  --eyebrow: #8ec5ff;
-  --btn: #0a84ff;
-  --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
-  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --a: #d97745;
+  --eyebrow: #e69265;
+  --btn: #d97745;
+  --font-display: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
   box-sizing: border-box;
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -36,25 +38,28 @@ html {
   box-sizing: border-box;
 }
 
-/* Both .dark and .light inherit the unified dark glass system */
+/* Both .dark and .light inherit the warm orange & muted gray liquid glass system */
 .dark,
 .light,
 .light.alt {
   --bg: transparent;
-  --card: rgba(255, 255, 255, 0.045);
-  --text: #f5f5f7;
-  --mut: #a1a1a6;
-  --line: rgba(255, 255, 255, 0.1);
-  --a: #0a84ff;
-  --btn: #0a84ff;
+  --card: linear-gradient(135deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.025));
+  --text: #f2f0ed;
+  --mut: #a8aab0;
+  --line: rgba(255, 255, 255, 0.12);
+  --a: #d97745;
+  --btn: #d97745;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
   background:
-    radial-gradient(ellipse 78% 32% at 50% -8%, rgba(10, 132, 255, 0.17), transparent 68%),
-    #050505;
+    radial-gradient(620px circle at 14% 10%, rgba(217, 119, 69, 0.22), transparent 62%),
+    radial-gradient(540px circle at 86% 28%, rgba(168, 170, 176, 0.14), transparent 60%),
+    radial-gradient(720px circle at 50% 96%, rgba(217, 119, 69, 0.14), transparent 65%),
+    linear-gradient(180deg, #141518 0%, #1c1e22 100%);
+  background-attachment: fixed;
   color: var(--text);
   font-family: var(--font-body);
   line-height: 1.55;
@@ -365,9 +370,9 @@ h2 {
   top: 10px;
   width: 6px;
   border-radius: 6px;
-  background: linear-gradient(180deg, rgba(142, 197, 255, 0.95), rgba(10, 132, 255, 0.85));
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  box-shadow: 0 0 14px rgba(10, 132, 255, 0.55);
+  background: linear-gradient(180deg, rgba(230, 146, 101, 0.95), rgba(217, 119, 69, 0.85));
+  border: 1px solid rgba(255, 244, 236, 0.35);
+  box-shadow: 0 0 14px rgba(217, 119, 69, 0.45);
   height: 0;
   transition: height 1.5s cubic-bezier(0.3, 0.7, 0.2, 1);
 }
@@ -381,9 +386,9 @@ h2 {
   height: 15px;
   margin-left: -7.5px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #ffffff 0 18%, rgba(142, 197, 255, 0.88) 50%, rgba(10, 132, 255, 0.65) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  box-shadow: 0 0 14px rgba(10, 132, 255, 0.75);
+  background: radial-gradient(circle at 35% 30%, #fffaf6 0 18%, rgba(230, 146, 101, 0.88) 50%, rgba(217, 119, 69, 0.65) 100%);
+  border: 1px solid rgba(255, 244, 236, 0.45);
+  box-shadow: 0 0 14px rgba(217, 119, 69, 0.65);
 }
 
 .fill.wob::after {
@@ -401,24 +406,29 @@ h2 {
 details.ph {
   position: relative;
   background: var(--card);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
   border: 1px solid var(--line);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045);
-  border-radius: 22px;
+  border-top-color: var(--line-top);
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 248, 242, 0.22),
+    inset 0 -1px 0 rgba(217, 119, 69, 0.12);
+  border-radius: 24px;
   margin-bottom: 14px;
   transition: border-color 0.2s ease;
 }
 
 details.ph:hover {
-  border-color: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 244, 236, 0.24);
 }
 
 details.ph.now {
-  border-color: rgba(10, 132, 255, 0.55);
+  border-color: rgba(230, 146, 101, 0.48);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.07),
-    0 8px 28px rgba(10, 132, 255, 0.12);
+    0 16px 40px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 248, 242, 0.26),
+    0 0 28px rgba(217, 119, 69, 0.16);
 }
 
 details.ph::before {
@@ -429,7 +439,7 @@ details.ph::before {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: #111113;
+  background: #141518;
   border: 2px solid rgba(255, 255, 255, 0.18);
   display: grid;
   place-items: center;
@@ -442,13 +452,13 @@ details.ph.done::before {
   background: var(--a);
   border-color: var(--a);
   color: #ffffff;
-  box-shadow: 0 0 12px rgba(10, 132, 255, 0.5);
+  box-shadow: 0 0 12px rgba(217, 119, 69, 0.45);
 }
 
 details.ph.now::before {
   border-color: var(--a);
   color: var(--eyebrow);
-  box-shadow: 0 0 10px rgba(10, 132, 255, 0.35);
+  box-shadow: 0 0 10px rgba(217, 119, 69, 0.35);
 }
 
 details.ph.locked {

@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#050505">
+<meta name="theme-color" content="#141518">
 <title>Seung Vannet’s Half Marathon Roadmap</title>
 <meta name="description" content="20-week Half Marathon (21.1 km) training roadmap: 4 phases, weekly runs, long-run progression, and rules.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="career-roadmap.css">
 <link rel="stylesheet" href="transitions.css">
 <style>
@@ -51,7 +51,7 @@
     font-weight: 600;
     padding: 2px 9px;
     border-radius: 99px;
-    background: rgba(10, 132, 255, .18);
+    background: rgba(217, 119, 69, .18);
     color: var(--eyebrow);
     letter-spacing: .01em;
   }
@@ -87,11 +87,12 @@
 
   /* Long-run progress chart */
   .hm-chart-card {
-    background: var(--card);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.025));
+    backdrop-filter: blur(22px) saturate(140%);
+    -webkit-backdrop-filter: blur(22px) saturate(140%);
     border: 1px solid var(--line);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .045);
+    border-top-color: rgba(255, 244, 236, 0.28);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 248, 242, 0.22);
     border-radius: 24px;
     padding: 28px 24px 22px;
     max-width: 820px;
@@ -190,11 +191,12 @@
     gap: 12px;
   }
   .hm-type-card {
-    background: var(--card);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.025));
+    backdrop-filter: blur(22px) saturate(140%);
+    -webkit-backdrop-filter: blur(22px) saturate(140%);
     border: 1px solid var(--line);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .045);
+    border-top-color: rgba(255, 244, 236, 0.28);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 248, 242, 0.22);
     border-radius: 22px;
   }
   .hm-type-card .body p {
@@ -501,15 +503,15 @@ function liquid(box, idx) {
   const d='M'+x1+' '+y1+' C'+(x1-80-rnd()*60)+' '+(y1-dir*(25+rnd()*40))+' '+(x2+30+rnd()*40)+' '+(y2-dir*bend)+' '+x2+' '+y2;
   const g=el('g',{}); svg.appendChild(g);
   function pth(s,w,tr){const p=el('path',{d:d,fill:'none',stroke:s,'stroke-width':w,'stroke-linecap':'round'});if(tr)p.setAttribute('transform',tr);g.appendChild(p);return p}
-  const rim=pth('rgba(10,132,255,.28)',11), body=pth('rgba(142,197,255,.85)',8.5), gloss=pth('rgba(255,255,255,1)',1.8,'translate(-1.8 -1.8)');
+  const rim=pth('rgba(217,119,69,.28)',11), body=pth('rgba(230,146,101,.85)',8.5), gloss=pth('rgba(255,255,255,1)',1.8,'translate(-1.8 -1.8)');
   const L=body.getTotalLength(), ps=[rim,body,gloss];
-  function mk(rad){const c=el('circle',{r:rad,fill:'rgba(142,197,255,.85)',stroke:'rgba(10,132,255,.35)','stroke-width':1}),h=el('ellipse',{fill:'#fff'});g.appendChild(c);g.appendChild(h);return{c:c,h:h,r:rad}}
+  function mk(rad){const c=el('circle',{r:rad,fill:'rgba(230,146,101,.85)',stroke:'rgba(217,119,69,.35)','stroke-width':1}),h=el('ellipse',{fill:'#fff'});g.appendChild(c);g.appendChild(h);return{c:c,h:h,r:rad}}
   function put(o,q,k){const rr=o.r*k,gx=q.x-rr*.32,gy=q.y-rr*.36;o.c.setAttribute('cx',q.x);o.c.setAttribute('cy',q.y);o.c.setAttribute('r',rr);o.h.setAttribute('cx',gx);o.h.setAttribute('cy',gy);o.h.setAttribute('rx',rr*.38);o.h.setAttribute('ry',rr*.22);o.h.setAttribute('transform','rotate(-35 '+gx+' '+gy+')')}
   const ds=(mode===1?[9.5]:mode===2?[8.5,5.5,3.8]:[]).map(mk), lag=[0,46,74], T=L+(mode===2?74:seg), D=1100+rnd()*300;
   let t0=null, hit=false;
   ds.forEach(o=>{o.c.style.opacity=0;o.h.style.opacity=0});
   function splash(){
-    [['rgba(10,132,255,.4)',1],['rgba(255,255,255,.95)',1.6]].forEach(s=>{const c=el('circle',{cx:x2,cy:y2,r:17,fill:'none',stroke:s[0],'stroke-width':s[1]});c.style.transformBox='fill-box';c.style.transformOrigin='center';g.appendChild(c);c.animate([{transform:'scale(.6)',opacity:1},{transform:'scale(1.9)',opacity:0}],{duration:800,easing:'ease-out',fill:'forwards'})});
+    [['rgba(217,119,69,.4)',1],['rgba(255,255,255,.95)',1.6]].forEach(s=>{const c=el('circle',{cx:x2,cy:y2,r:17,fill:'none',stroke:s[0],'stroke-width':s[1]});c.style.transformBox='fill-box';c.style.transformOrigin='center';g.appendChild(c);c.animate([{transform:'scale(.6)',opacity:1},{transform:'scale(1.9)',opacity:0}],{duration:800,easing:'ease-out',fill:'forwards'})});
     weekEls[idx].classList.add('drip'); setTimeout(()=>weekEls[idx]?.classList.remove('drip'),900);
     fillEl.classList.remove('wob'); void fillEl.offsetWidth; fillEl.classList.add('wob');
   }

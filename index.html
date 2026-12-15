@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#050505">
+<meta name="theme-color" content="#141518">
 <title>Seung Vannet — Personal Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="index.css">
 <link rel="stylesheet" href="transitions.css">
 <script type="speculationrules">
@@ -29,62 +29,155 @@
       <a class="logo" href="/">SV<span>.</span></a>
       <span class="nav-label">Personal Hub</span>
     </nav>
-
-    <header class="hero">
-      <p class="kick">Dashboard</p>
-      <h1>Seung Vannet</h1>
-      <p class="sub">A live view of everything I'm building, tracking, and improving.</p>
-    </header>
   </div>
 </div>
 
 <div class="blk light">
   <div class="wrap">
-    <section id="trackers">
-      <div class="tracker-grid" id="tracker-grid">
-        <!-- Career Roadmap Card -->
-        <a class="tracker-card" id="card-career-roadmap" href="career-roadmap.html">
-          <div class="card-top">
-            <span class="card-tag">Career</span>
-            <span class="card-arrow">→</span>
-          </div>
-          <h2 class="card-title">Career Roadmap</h2>
-          <div class="card-stage" id="rm-stage">Loading…</div>
-          <div class="card-progress-wrap">
-            <div class="card-progress-bar"><i id="rm-bar"></i></div>
-            <span class="card-progress-pct" id="rm-pct">—</span>
-          </div>
-          <div class="card-meta" id="rm-meta"></div>
-        </a>
+    <section class="dx" aria-label="Dashboard">
 
-        <!-- Workout Card -->
-        <a class="tracker-card" id="card-workout" href="workout.html">
-          <div class="card-top">
-            <span class="card-tag">Fitness</span>
-            <span class="card-arrow">→</span>
-          </div>
-          <h2 class="card-title">Workout</h2>
-          <div class="card-stage" id="wo-title">Loading…</div>
-          <div class="card-meta" id="wo-meta"></div>
-          <div class="card-exercises" id="wo-exercises"></div>
-          <div class="card-sub" id="wo-sub"></div>
-        </a>
-
-        <!-- Half Marathon Card -->
-        <a class="tracker-card" id="card-half-marathon" href="half-marathon.html">
-          <div class="card-top">
-            <span class="card-tag">Running</span>
-            <span class="card-arrow">→</span>
-          </div>
-          <h2 class="card-title">Half Marathon</h2>
-          <div class="card-stage" id="hm-phase">Loading…</div>
-          <div class="card-progress-wrap">
-            <div class="card-progress-bar"><i id="hm-bar"></i></div>
-            <span class="card-progress-pct" id="hm-pct">—</span>
-          </div>
-          <div class="card-meta" id="hm-meta"></div>
-        </a>
+      <div class="dx-card dx-today">
+        <div class="dx-today-main">
+          <span class="dx-today-label">Today</span>
+          <span class="dx-today-text" data-today-summary>Easy run · 4 km · 3:00 PM</span>
+        </div>
+        <div class="dx-today-chips">
+          <span class="dx-chip green" data-today-career>Next checkpoint: first one</span>
+          <span class="dx-chip blue" data-today-run>Week 1 run: 10 km</span>
+        </div>
       </div>
+
+      <a class="dx-card dx-career" id="card-career-roadmap" href="career-roadmap.html">
+        <div>
+          <p class="dx-kicker">Career</p>
+          <h2 class="dx-title">Career Roadmap</h2>
+          <p class="dx-sub" id="rm-stage">Stage 1: Learn by hand and apply</p>
+          <div class="dx-tiles">
+            <div class="dx-tile">
+              <small>Progress</small>
+              <b data-career-pct>0%</b>
+            </div>
+            <div class="dx-tile">
+              <small>Checkpoints</small>
+              <b data-career-meta>0 / 23</b>
+            </div>
+          </div>
+          <div class="dx-bar"><i data-career-bar></i></div>
+        </div>
+
+        <svg class="dx-scene" viewBox="0 0 360 160" role="img" aria-label="Tree growing from seed to fruit tree as checkpoints are completed">
+          <circle class="sky" cx="335" cy="20" r="9"/>
+          <path class="bird" d="M296 16 q4-4 8 0 M306 26 q4-4 8 0"/>
+          <rect class="grass" x="0" y="118" width="360" height="5"/>
+          <rect class="soil" x="0" y="123" width="360" height="37" rx="4"/>
+          <path class="speck" d="M10 136 h14 M60 146 h18 M130 138 h12 M200 148 h16 M270 136 h14 M330 146 h14"/>
+
+          <g class="dx-stage" data-stage="1">
+            <circle class="seedring" cx="45" cy="112" r="14"/>
+            <ellipse class="seedfill" cx="45" cy="116" rx="7" ry="5"/>
+            <path class="ln" style="stroke-dasharray:none" d="M45 111 q-1-6 4-9"/>
+            <circle class="seedfill" cx="49" cy="102" r="2"/>
+          </g>
+
+          <g class="dx-stage" data-stage="2">
+            <circle class="seedring" cx="125" cy="105" r="18"/>
+            <g class="dx-crown">
+              <path class="ln" d="M125 118 V92 M125 104 Q112 102 111 92 Q122 91 125 104 M125 98 Q138 96 140 86 Q128 85 125 98"/>
+            </g>
+          </g>
+
+          <g class="dx-stage" data-stage="3">
+            <circle class="seedring" cx="210" cy="86" r="26"/>
+            <path class="ln" d="M210 118 V70 M210 92 L198 82 M210 84 L222 74"/>
+            <g class="dx-crown"><circle class="ln fl" cx="210" cy="56" r="20"/></g>
+          </g>
+
+          <g class="dx-stage" data-stage="4">
+            <circle class="seedring" cx="300" cy="76" r="32"/>
+            <path class="ln" d="M300 118 V62 M300 96 L282 82 M300 88 L318 76 M300 76 L290 66"/>
+            <g class="dx-crown">
+              <circle class="ln fl" cx="300" cy="44" r="22"/>
+              <circle class="ln fl" cx="280" cy="64" r="14"/>
+              <circle class="ln fl" cx="320" cy="62" r="14"/>
+              <circle class="fruit" cx="296" cy="40" r="2.6"/>
+              <circle class="fruit" cx="308" cy="50" r="2.6"/>
+              <circle class="fruit" cx="278" cy="62" r="2.6"/>
+              <circle class="fruit" cx="322" cy="60" r="2.6"/>
+            </g>
+          </g>
+
+          <text x="45" y="148">Seed</text>
+          <text x="125" y="148">Sprout</text>
+          <text x="210" y="148">Sapling</text>
+          <text x="300" y="148">Fruit tree</text>
+        </svg>
+      </a>
+
+      <a class="dx-card dx-work" id="card-workout" href="workout.html">
+        <svg class="dx-art" viewBox="0 0 240 120" aria-hidden="true">
+          <rect class="tint-o" x="62" y="52" width="116" height="16" rx="4"/>
+          <path class="cut" stroke-width="2" d="M80 56 v8 M100 56 v8 M140 56 v8 M160 56 v8"/>
+          <rect class="tint-o" x="40" y="22" width="16" height="76" rx="5"/>
+          <rect class="tint-o" x="184" y="22" width="16" height="76" rx="5"/>
+          <rect class="tint-o" x="22" y="36" width="14" height="48" rx="5"/>
+          <rect class="tint-o" x="204" y="36" width="14" height="48" rx="5"/>
+          <rect class="tint-o" x="8" y="48" width="10" height="24" rx="4"/>
+          <rect class="tint-o" x="222" y="48" width="10" height="24" rx="4"/>
+        </svg>
+        <div class="dx-body">
+          <p class="dx-kicker">Fitness</p>
+          <h2 class="dx-title">Workout</h2>
+          <div class="dx-week" data-week aria-hidden="true">
+            <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+          </div>
+          <p class="dx-session" id="wo-title">Tuesday: Easy run</p>
+          <p class="dx-time" id="wo-meta">3:00-4:00 PM</p>
+          <div class="dx-tiles" id="wo-stats">
+            <div class="dx-tile orange"><small>Distance</small><b>4 km</b></div>
+            <div class="dx-tile orange"><small>Pace</small><b>Talk test</b></div>
+          </div>
+          <span class="dx-chip" id="wo-sub">No gym subscription</span>
+        </div>
+      </a>
+
+      <a class="dx-card dx-run" id="card-half-marathon" href="half-marathon.html">
+        <svg class="dx-art" viewBox="0 0 140 90" aria-hidden="true">
+          <path class="tint-b" d="M10 60 L10 34 Q10 28 17 28 L40 28 Q48 46 66 48 L108 54 Q124 56 124 66 L124 68 L10 68 Z"/>
+          <rect class="tint-b" x="6" y="66" width="122" height="12" rx="6"/>
+          <path class="cut" stroke-width="3" d="M46 36 L55 32 M55 43 L64 39 M64 49 L73 46"/>
+          <path class="cut" stroke-width="1.5" stroke-dasharray="3 4" d="M16 72 h108"/>
+        </svg>
+        <div class="dx-body">
+          <p class="dx-kicker">Running</p>
+          <h2 class="dx-title">Half Marathon</h2>
+          <p class="dx-sub" id="hm-phase">Phase 1: Habit Mode</p>
+          <div class="dx-tiles">
+            <div class="dx-tile blue">
+              <small>Progress</small>
+              <b data-run-pct>0%</b>
+            </div>
+            <div class="dx-tile blue">
+              <small>Weeks</small>
+              <b data-run-meta>0 / 20</b>
+            </div>
+          </div>
+          <div class="dx-weeks" data-weeks aria-hidden="true"></div>
+          <svg class="dx-route" viewBox="0 0 260 50" role="img" aria-label="Route to 21.1 km with markers at 0, 10 and 15 km">
+            <path class="track" id="dx-track" d="M10 34 Q50 8 90 28 T170 24 T240 20"/>
+            <path class="done" id="dx-done" d="M10 34 Q50 8 90 28 T170 24 T240 20"/>
+            <circle class="stop" cx="90" cy="28" r="3.5"/>
+            <circle class="stop" cx="170" cy="24" r="3.5"/>
+            <path class="flag" d="M240 20 V6 L252 10 L240 14"/>
+            <circle class="me-ring" id="dx-me-ring" cx="10" cy="34" r="9"/>
+            <circle class="me" id="dx-me" cx="10" cy="34" r="4.5"/>
+            <text x="10" y="48">0</text>
+            <text x="90" y="46">10</text>
+            <text x="170" y="42">15</text>
+            <text x="240" y="38">21.1 km</text>
+          </svg>
+        </div>
+      </a>
+
     </section>
   </div>
 </div>
@@ -101,86 +194,134 @@
 <script src="supabase-config.js"></script>
 <script src="transitions.js"></script>
 <script>
-async function loadDashboard() {
-  let data;
-  try {
-    data = await fetchDashboardData();
-  } catch (e) {
-    const msg = e.message === 'SUPABASE_NOT_CONFIGURED'
-      ? 'Setup needed: add your Supabase URL & key in supabase-config.js.'
-      : 'Could not load data.';
-    document.getElementById('rm-stage').textContent = msg;
-    document.getElementById('wo-title').textContent = msg;
-    return;
+  /* Edit these numbers as you make progress (overridden when Supabase loads). */
+  const DX_CONFIG = {
+    career: { done: 0, total: 23 },
+    run: { weeksDone: 0, totalWeeks: 20, currentWeek: 1, weekKm: 10 }
+  };
+
+  function renderDx(cfg) {
+    const root = document.querySelector('.dx');
+    if (!root) return;
+
+    /* Career: tree stage from percent. 0 = seed, 25 = sprout, 50 = sapling, 85 = fruit tree. */
+    const c = cfg.career;
+    const cPct = c.total ? Math.round((c.done / c.total) * 100) : 0;
+    const cStage = cPct >= 85 ? 4 : cPct >= 50 ? 3 : cPct >= 25 ? 2 : 1;
+    root.querySelector('[data-career-pct]').textContent = cPct + '%';
+    root.querySelector('[data-career-meta]').textContent = c.done + ' / ' + c.total;
+    root.querySelector('[data-career-bar]').style.width = Math.max(cPct, 2) + '%';
+    root.querySelector('[data-today-career]').textContent =
+      c.done === 0 ? 'Next checkpoint: first one' : 'Checkpoints: ' + c.done + ' / ' + c.total;
+    root.querySelectorAll('.dx-stage').forEach(function (g) {
+      g.classList.remove('is-reached', 'is-current');
+      const n = Number(g.dataset.stage);
+      if (n <= cStage) g.classList.add('is-reached');
+      if (n === cStage) g.classList.add('is-current');
+    });
+
+    /* Workout: highlight today in the Mon to Sun dot strip. */
+    const days = root.querySelectorAll('[data-week] span');
+    const idx = (new Date().getDay() + 6) % 7;
+    if (days[idx]) days[idx].classList.add('is-today');
+
+    /* Half marathon: week blocks, percent, and the runner on the route. */
+    const r = cfg.run;
+    const rPct = r.totalWeeks ? Math.round((r.weeksDone / r.totalWeeks) * 100) : 0;
+    root.querySelector('[data-run-pct]').textContent = rPct + '%';
+    root.querySelector('[data-run-meta]').textContent = r.weeksDone + ' / ' + r.totalWeeks;
+    root.querySelector('[data-today-run]').textContent =
+      'Week ' + r.currentWeek + ' run: ' + r.weekKm + ' km';
+    const weeks = root.querySelector('[data-weeks]');
+    weeks.innerHTML = '';
+    for (let i = 0; i < r.totalWeeks; i++) {
+      const b = document.createElement('i');
+      if (i < Math.max(r.weeksDone, 1)) b.className = 'on';
+      weeks.appendChild(b);
+    }
+    const track = document.getElementById('dx-track');
+    const done = document.getElementById('dx-done');
+    const me = document.getElementById('dx-me');
+    const meRing = document.getElementById('dx-me-ring');
+    const len = track.getTotalLength();
+    const at = len * (rPct / 100);
+    const pt = track.getPointAtLength(at);
+    me.setAttribute('cx', pt.x);
+    me.setAttribute('cy', pt.y);
+    if (meRing) {
+      meRing.setAttribute('cx', pt.x);
+      meRing.setAttribute('cy', pt.y);
+    }
+    done.style.strokeDasharray = at + ' ' + len;
   }
 
-  // ── Career Roadmap ────────────────────────────────────────────────────────
-  const rm = data.career_roadmap;
-  const cs = rm.current_stage;
-  document.getElementById('rm-stage').textContent =
-    `Stage ${cs.order + 1}: ${cs.title}`;
-  document.getElementById('rm-bar').style.width = rm.percent + '%';
-  document.getElementById('rm-pct').textContent  = rm.percent + '%';
-  document.getElementById('rm-meta').innerHTML =
-    `<b>${rm.done_checkpoints}</b> of <b>${rm.total_checkpoints}</b> checkpoints done` +
-    ` &nbsp;·&nbsp; <em>${cs.subtitle}</em>`;
+  renderDx(DX_CONFIG);
 
-  // ── Workout ───────────────────────────────────────────────────────────────
-  const wo  = data.workout;
-  const day = wo.today_day;
+  async function loadDashboard() {
+    let data;
+    try {
+      data = await fetchDashboardData();
+    } catch (e) {
+      return;
+    }
 
-  if (!day) {
-    document.getElementById('wo-title').textContent = 'No session today.';
-    return;
+    const rm = data.career_roadmap;
+    const cs = rm.current_stage;
+    document.getElementById('rm-stage').textContent = `Stage ${cs.order + 1}: ${cs.title}`;
+
+    const wo = data.workout;
+    const day = wo.today_day;
+    if (day) {
+      document.getElementById('wo-title').textContent = day.title;
+      const isRunDay = !day.exercises || day.exercises.length === 0;
+      const timeLabel = day.time_label || day.meta || '';
+      document.getElementById('wo-meta').textContent = isRunDay
+        ? timeLabel
+        : `${timeLabel} · ${wo.done_count}/${wo.total_count} done`;
+
+      const summaryEl = document.querySelector('[data-today-summary]');
+      if (summaryEl) {
+        const cleanTitle = day.title.replace(/^[^:]+:\s*/, '');
+        summaryEl.textContent = isRunDay
+          ? `${cleanTitle}${timeLabel ? ' · ' + timeLabel : ''}`
+          : `${cleanTitle} · ${wo.done_count}/${wo.total_count} done${timeLabel ? ' · ' + timeLabel : ''}`;
+      }
+
+      if (!isRunDay) {
+        document.getElementById('wo-stats').innerHTML =
+          `<div class="dx-tile orange"><small>Completed</small><b>${wo.done_count}/${wo.total_count}</b></div>` +
+          `<div class="dx-tile orange"><small>Exercises</small><b>${day.exercises.length}</b></div>`;
+      }
+    }
+
+    const sub = wo.subscription;
+    document.getElementById('wo-sub').textContent = sub && sub.days_left > 0
+      ? `Gym sub: ${sub.days_left} days left`
+      : 'No gym subscription';
+
+    const hm = data.half_marathon;
+    if (hm) {
+      const hmPhase = hm.current_phase;
+      const hmWeek = hm.current_week;
+      document.getElementById('hm-phase').textContent = hmPhase ? hmPhase.name : '20-week plan';
+      renderDx({
+        career: { done: rm.done_checkpoints, total: rm.total_checkpoints },
+        run: {
+          weeksDone: hm.completed_weeks,
+          totalWeeks: hm.total_weeks,
+          currentWeek: hmWeek ? hmWeek.week_number : 1,
+          weekKm: hmWeek ? hmWeek.total_km : 10,
+        },
+      });
+    } else {
+      renderDx({
+        career: { done: rm.done_checkpoints, total: rm.total_checkpoints },
+        run: DX_CONFIG.run,
+      });
+    }
   }
 
-  document.getElementById('wo-title').textContent = day.title;
-
-  const isRunDay = !day.exercises || day.exercises.length === 0;
-  if (isRunDay) {
-    document.getElementById('wo-meta').textContent = day.time_label || day.meta;
-    document.getElementById('wo-exercises').innerHTML =
-      `<p class="run-note">${day.note || day.meta}</p>`;
-  } else {
-    document.getElementById('wo-meta').textContent =
-      `${day.time_label} · ${wo.done_count}/${wo.total_count} done`;
-    const exHtml = (day.exercises || []).slice(0, 5).map(e =>
-      `<div class="ex-pill ${e.is_done ? 'done' : ''}">
-        <span class="ex-dot"></span>${e.name}
-       </div>`
-    ).join('');
-    const more = (day.exercises || []).length > 5
-      ? `<div class="ex-more">+${day.exercises.length - 5} more</div>` : '';
-    document.getElementById('wo-exercises').innerHTML = exHtml + more;
-  }
-
-  // Subscription
-  const sub = wo.subscription;
-  const subText = sub && sub.days_left > 0
-    ? `Gym sub: <b>${sub.days_left}</b> days left (expires ${sub.expires_at})`
-    : `No gym subscription`;
-  document.getElementById('wo-sub').innerHTML = subText;
-
-  // ── Half Marathon ─────────────────────────────────────────────────────────
-  const hm = data.half_marathon;
-  if (!hm) {
-    document.getElementById('hm-phase').textContent = 'Run supabase-hm.sql to enable';
-    document.getElementById('hm-pct').textContent = '—';
-    return;
-  }
-  const hmPhase = hm.current_phase;
-  const hmWeek = hm.current_week;
-  document.getElementById('hm-phase').textContent = hmPhase
-    ? hmPhase.name
-    : '20-week plan';
-  document.getElementById('hm-bar').style.width = hm.percent + '%';
-  document.getElementById('hm-pct').textContent = hm.percent + '%';
-  document.getElementById('hm-meta').innerHTML =
-    `<b>${hm.completed_weeks}</b> of <b>${hm.total_weeks}</b> weeks` +
-    (hmWeek ? ` &nbsp;·&nbsp; Week ${hmWeek.week_number} (${hmWeek.total_km} km)` : '');
-}
-
-loadDashboard();
+  loadDashboard();
 </script>
 </body>
 </html>
