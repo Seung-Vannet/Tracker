@@ -705,6 +705,89 @@ details.ph .body {
   flex: 1;
 }
 
+.roadmap-step {
+  display: grid;
+  grid-template-columns: minmax(130px, .28fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 16px 22px;
+  padding: 18px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-inner);
+  background: rgba(255,255,255,.035);
+}
+
+.roadmap-step + .roadmap-step { margin-top: 12px; }
+.roadmap-step.is-done { border-color: rgba(94,168,130,.28); }
+
+.chk .roadmap-step-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--white);
+  cursor: pointer;
+}
+
+.chk .roadmap-step-check:hover { background: transparent; }
+.roadmap-step-title { padding-top: 1px;font-weight: 600; }
+
+.roadmap-step-flow { display: grid;gap: 10px;min-width: 0; }
+.roadmap-step-flow p { display: grid;grid-template-columns: 82px minmax(0,1fr);gap: 12px;margin: 0; }
+.roadmap-step-flow b { color: var(--orange-soft);font: 500 11px var(--font-mono);letter-spacing: .04em;text-transform: uppercase; }
+.roadmap-step-flow span { color: var(--white);font-size: 14px;line-height: 1.5; }
+
+@media (max-width: 560px) {
+  .roadmap-step { grid-template-columns: 1fr;gap: 12px;padding: 16px; }
+  .roadmap-step-flow p { grid-template-columns: 72px minmax(0,1fr);gap: 8px; }
+}
+
+/* One flat checklist per stage, with a compact label for each item type. */
+.checkpoint-container {
+  gap: 14px;
+}
+
+.chk {
+  gap: 0;
+  border-top: 1px solid var(--divider);
+}
+
+.chk label {
+  display: grid;
+  grid-template-columns: 18px 84px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  padding: 14px 4px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--divider);
+  border-radius: 0;
+}
+
+.chk label:hover {
+  border-color: var(--divider);
+  background: rgba(255,255,255,.035);
+}
+
+.chk-kind {
+  padding-top: 2px;
+  color: var(--orange-soft);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 560px) {
+  .chk label {
+    grid-template-columns: 18px 68px minmax(0,1fr);
+    gap: 8px;
+    padding-inline: 0;
+  }
+}
+
 /* Frosted Input Checkbox */
 .chk input[type="checkbox"] {
   appearance: none;

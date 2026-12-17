@@ -165,3 +165,67 @@ const CARD_MAP = {
     }
   }
 })();
+
+// Smoothly expand/collapse native disclosure content across tracker pages.
+(function initDisclosureMotion() {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion || !Element.prototype.animate) return;
+
+  const handledToggle = new WeakSet();
+  function contentFor(details) {
+    return details.querySelector(':scope > .body') ||
+      details.querySelector(':scope > .hm-body') ||
+      Array.from(details.children).find((child) => child.tagName !== 'SUMMARY');
+  }
+
+  function animateContent(details, opening) {
+    const content = contentFor(details);
+    if (!content) return;
+    const duration = details.matches('.hm-type-card') ? 520 : 320;
+    content.getAnimations().forEach((animation) => animation.cancel());
+    const targetHeight = content.scrollHeight;
+    const fromHeight = opening ? 0 : content.getBoundingClientRect().height;
+    content.style.overflow = 'hidden';
+    if (!opening) {
+      content.style.height = fromHeight + 'px';
+      content.offsetHeight;
+    }
+    content.animate(
+      [
+        { height: fromHeight + 'px', opacity: opening ? 0 : 1 },
+        { height: (opening ? targetHeight : 0) + 'px', opacity: opening ? 1 : 0 },
+      ],
+      { duration, easing: opening ? 'cubic-bezier(.22,1,.36,1)' : 'cubic-bezier(.4,0,.2,1)' }
+    ).onfinish = () => {
+      content.style.height = '';
+      content.style.overflow = '';
+      content.style.opacity = '';
+      if (!opening) {
+        handledToggle.add(details);
+        details.open = false;
+      }
+    };
+  }
+
+  document.addEventListener('click', (event) => {
+    const summary = event.target.closest('summary');
+    const details = summary && summary.parentElement;
+    if (!details || details.tagName !== 'DETAILS') return;
+    event.preventDefault();
+    if (details.open) animateContent(details, false);
+    else {
+      handledToggle.add(details);
+      details.open = true;
+      animateContent(details, true);
+    }
+  }, true);
+
+  document.addEventListener('toggle', (event) => {
+    const details = event.target;
+    if (details.tagName !== 'DETAILS' || handledToggle.has(details)) {
+      handledToggle.delete(details);
+      return;
+    }
+    if (details.open) animateContent(details, true);
+  }, true);
+})();

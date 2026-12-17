@@ -1,0 +1,394 @@
+/* Shared spacing and alignment core for the four tracker pages. */
+:root {
+  --content-max: 1120px;
+  --page-gutter: 28px;
+  --page-top-gap: 16px;
+  --panel-pad: 32px;
+  --panel-pad-compact: 22px;
+  --panel-gap: 24px;
+  --section-gap: 24px;
+  --section-pad-block: 56px;
+  --radius-panel: 24px;
+  --radius-inner: 16px;
+  --border-width: 1px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Every page uses the same centered content edges. */
+body .wrap {
+  width: min(calc(100% - (2 * var(--page-gutter))), var(--content-max));
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding-inline: 0;
+}
+
+body.wo-page .page {
+  width: min(calc(100% - (2 * var(--page-gutter))), var(--content-max));
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding-inline: 0;
+}
+
+body.hm-page section.hm-section {
+  width: min(calc(100% - (2 * var(--page-gutter))), var(--content-max));
+  max-width: var(--content-max);
+  margin: 0 auto var(--section-gap);
+  padding: var(--panel-pad);
+  border-radius: var(--radius-panel);
+}
+
+body.hm-page section.hm-section > .wrap {
+  width: 100%;
+  max-width: 100%;
+  padding-inline: 0;
+}
+
+body.hm-page header.hm-hero {
+  margin: 0 0 var(--section-gap);
+  padding: 44px 0 40px;
+  border-radius: 0;
+}
+
+body.cr-page section {
+  padding-block: var(--section-pad-block);
+}
+
+body.cr-page header.hero {
+  padding: var(--panel-pad);
+  border-radius: var(--radius-panel);
+}
+
+body.cr-page .end {
+  margin-top: var(--section-gap);
+  padding: var(--panel-pad);
+  border-radius: var(--radius-panel);
+}
+
+body.wo-page :is(.info-card, .dashboard-card, .week-card, .day-card) {
+  padding: var(--panel-pad-compact);
+  border-radius: var(--radius-panel);
+}
+
+body.wo-page .day-card {
+  margin-bottom: var(--panel-gap);
+}
+
+body.wo-page :is(.info-grid, .dashboard-grid) {
+  gap: var(--panel-gap);
+  margin-bottom: var(--section-gap);
+}
+
+body :is(.living-scene, .glass-panel, .hm-section, .hm-hero) {
+  border-radius: var(--radius-panel);
+}
+
+body nav {
+  position: sticky;
+  top: var(--page-top-gap);
+  z-index: 50;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  height: 62px;
+  margin-top: var(--page-top-gap);
+  padding-inline: 22px;
+  background: var(--glass-bg, var(--glass-bg-deep, var(--card, linear-gradient(135deg, rgba(255,255,255,.085), rgba(255,255,255,.025)))));
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid var(--border, var(--line, rgba(255,255,255,.12)));
+  border-top-color: var(--border-top, var(--line-top, rgba(255,244,236,.28)));
+  border-radius: 999px;
+  box-shadow: var(--glass-shadow, 0 16px 40px rgba(0,0,0,.28));
+}
+
+body.hm-page nav {
+  position: sticky;
+  top: var(--page-top-gap);
+  z-index: 100;
+  width: min(calc(100vw - (2 * var(--page-gutter))), var(--content-max));
+  margin: var(--page-top-gap) auto var(--section-gap);
+  transform: none;
+}
+
+body.hm-page > .blk.dark:not(.sheet) {
+  z-index: 1;
+  padding-top: 0;
+}
+
+body nav > .logo {
+  grid-column: 1;
+  justify-self: start;
+}
+
+body nav > ul {
+  grid-column: 2;
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+body nav > :is(.nav-back, .nav-label, a:last-child) {
+  grid-column: 3;
+  justify-self: end;
+}
+
+body nav > .nav-label {
+  grid-column: 2;
+  justify-self: center;
+}
+
+body nav ul a {
+  white-space: nowrap;
+}
+
+body nav > .nav-back,
+body nav > a:last-child:not(.logo) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 8px 16px;
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: 999px;
+  background: rgba(255,255,255,.06);
+  color: var(--white, var(--text, var(--ink, #f2f0ed)));
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+body nav > .nav-back:hover,
+body nav > a:last-child:not(.logo):hover {
+  background: rgba(255,255,255,.12);
+  border-color: rgba(230,146,101,.45);
+  color: var(--white, var(--text, var(--ink, #f2f0ed)));
+}
+
+body.wo-page .site-nav {
+  position: sticky;
+  top: var(--page-top-gap);
+  z-index: 50;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+  align-items: center;
+  gap: 16px;
+  min-height: 62px;
+  margin: 0 0 var(--section-gap);
+  padding: 0 22px;
+  background: var(--glass-bg, linear-gradient(135deg,rgba(255,255,255,.085),rgba(255,255,255,.025)));
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid var(--line, rgba(255,255,255,.12));
+  border-top-color: var(--line-top, rgba(255,244,236,.28));
+  border-radius: 999px;
+  box-shadow: var(--glass-shadow, 0 16px 40px rgba(0,0,0,.28));
+}
+
+body.wo-page .site-nav .brand { grid-column: 1;justify-self: start; }
+body.wo-page .site-nav ul { grid-column: 2;justify-self: center;display: flex;align-items: center;gap: 8px;margin: 0;padding: 0;list-style: none; }
+body.wo-page .site-nav ul a { display: block;padding: 6px 12px;border-radius: 999px;color: var(--ink-dim, #a8aab0);text-decoration: none;white-space: nowrap; }
+body.wo-page .site-nav ul a:hover { background: rgba(255,255,255,.08);color: var(--ink, #f2f0ed); }
+body.wo-page .site-nav .back-link { grid-column: 3;justify-self: end; }
+
+body footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  justify-content: stretch;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin: var(--section-gap) 0 32px;
+  padding: 18px 24px;
+  text-align: center;
+  background: var(--glass-bg-deep, var(--glass-bg, var(--card, linear-gradient(135deg, rgba(255,255,255,.085), rgba(255,255,255,.025)))));
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid var(--border, var(--line, rgba(255,255,255,.12)));
+  border-top-color: var(--border-top, var(--line-top, rgba(255,244,236,.28)));
+  border-radius: var(--radius-panel);
+  box-shadow: var(--glass-shadow, 0 16px 40px rgba(0,0,0,.28));
+}
+
+body footer > :first-child {
+  grid-column: 1;
+  justify-self: start;
+  text-align: left;
+}
+
+body footer > :nth-child(2) {
+  grid-column: 2;
+  justify-self: center;
+  text-align: center;
+}
+
+body footer > :last-child {
+  grid-column: 3;
+  justify-self: end;
+  text-align: right;
+}
+
+body footer > :last-child:nth-child(2) {
+  grid-column: 3;
+}
+
+body footer > :only-child {
+  grid-column: 1 / -1;
+  justify-self: center;
+  text-align: center;
+}
+
+body footer a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 8px 16px;
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: 999px;
+  background: rgba(255,255,255,.06);
+  color: var(--white, var(--text, var(--ink, #f2f0ed)));
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+body footer a:hover {
+  background: rgba(255,255,255,.12);
+  border-color: rgba(230,146,101,.45);
+}
+
+/* Match the warm gradient primary actions used on career and workout pages. */
+body.hm-page .pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 26px;
+  background: linear-gradient(135deg, var(--eyebrow), var(--a));
+  color: #fffaf6;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  border: 1px solid rgba(255,240,230,.28);
+  border-radius: 999px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.32), 0 8px 24px rgba(217,119,69,.28);
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+body.hm-page .pill:hover {
+  background: linear-gradient(135deg, var(--eyebrow), var(--a));
+  color: #fffaf6;
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.42), 0 10px 28px rgba(230,146,101,.36);
+  filter: brightness(1.04);
+}
+
+@media (max-width: 720px) {
+  body nav {
+    height: auto;
+    min-height: 56px;
+    grid-template-columns: minmax(0,1fr) auto;
+    grid-template-rows: auto auto;
+    row-gap: 4px;
+    padding: 8px 14px;
+  }
+  body nav > ul {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    overflow-x: auto;
+    justify-content: flex-start;
+    scrollbar-width: none;
+  }
+  body.hm-page nav > ul { display: flex; }
+  body.hm-page nav { top: 8px; }
+  body.hm-page > .blk.dark:not(.sheet) { padding-top: 96px; }
+  body nav > ul::-webkit-scrollbar { display: none; }
+  body nav > :is(.nav-back, a:last-child:not(.logo)) { grid-column: 2;grid-row: 1; }
+  body nav > .nav-label { grid-column: 2;grid-row: 1; }
+  body.wo-page .site-nav {
+    grid-template-columns: minmax(0,1fr) auto;
+    grid-template-rows: auto auto;
+    row-gap: 4px;
+    padding: 8px 14px;
+  }
+  body.wo-page .site-nav ul { grid-column: 1 / -1;grid-row: 2;width: 100%;overflow-x: auto;justify-content: flex-start;scrollbar-width: none; }
+  body.wo-page .site-nav ul::-webkit-scrollbar { display: none; }
+  body.wo-page .site-nav .back-link { grid-column: 2;grid-row: 1; }
+  body footer { gap: 10px 16px;padding: 16px; }
+  body footer > :first-child,
+  body footer > :nth-child(2),
+  body footer > :last-child { grid-column: 1 / -1;justify-self: center;text-align: center; }
+}
+
+/* The hub keeps its logo and Today content directly on the page canvas. */
+body:not(.cr-page):not(.hm-page):not(.wo-page) nav {
+  height: 52px;
+  margin-top: 8px;
+  padding-inline: 0;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+body:not(.cr-page):not(.hm-page):not(.wo-page) .dx {
+  padding-top: 12px;
+}
+
+body:not(.cr-page):not(.hm-page):not(.wo-page) .dx-today {
+  padding: 14px 0;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+body:not(.cr-page):not(.hm-page):not(.wo-page) .dx-today::after {
+  display: none;
+}
+
+body:not(.cr-page):not(.hm-page):not(.wo-page) .dx-today:hover {
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+
+@media (max-width: 720px) {
+  body:not(.cr-page):not(.hm-page):not(.wo-page) .dx {
+    padding-top: 8px;
+  }
+}
+
+@media (max-width: 720px) {
+  :root {
+    --page-gutter: 16px;
+    --panel-pad: 20px;
+    --panel-pad-compact: 18px;
+    --panel-gap: 16px;
+    --section-gap: 16px;
+    --section-pad-block: 40px;
+    --radius-panel: 20px;
+    --radius-inner: 14px;
+  }
+
+  body.hm-page section.hm-section {
+    padding: var(--panel-pad);
+    margin-bottom: var(--section-gap);
+  }
+
+  body.hm-page header.hm-hero {
+    padding: 32px 0;
+    margin-bottom: var(--section-gap);
+  }
+}

@@ -14,6 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="career-roadmap-v2.css">
   <link rel="stylesheet" href="transitions.css">
+  <link rel="stylesheet" href="shared.css">
 </head>
 
 <body class="cr-page">
@@ -184,29 +185,32 @@
           '<span class="info"><em>' + p.subtitle + '</em>: ' + p.goal + '</span>' +
           (locked ? '<span class="lockmsg">Locked. Finish "' + (i ? data.stages[i - 1].title : '') + '" to unlock.</span>' : '') +
           '</summary><div class="body">';
-        var groups = [
-          { key: 'learn', title: 'What to learn', note: 'Concepts and fundamentals', items: p.learn || [] },
-          { key: 'build', title: 'What to do', note: 'Hands-on practice and projects', items: p.build || [] },
-          { key: 'expected', title: "What's expected", note: 'Required to unlock next stage', items: p.checkpoints || [] }
-        ].filter(function (g) { return g.items.length > 0; });
+        var learnItems = p.learn || [];
+        var buildItems = p.build || [];
+        var expectedItems = p.checkpoints || [];
+        var stepCount = Math.max(learnItems.length, buildItems.length, expectedItems.length);
+        var doneCount = expectedItems.filter(function (item) { return Boolean(item.is_done); }).length;
 
-        var allItems = (p.learn || []).concat(p.build || [], p.checkpoints || []);
-        var doneCount = allItems.filter(function (x) { return Boolean(x.is_done); }).length;
-
-        if (groups.length) {
+        if (stepCount) {
           h += '<div class="checkpoint-container">';
-          h += '<div class="chk-box-head"><h4>Checkpoint</h4><span class="chk-count">' + doneCount + ' of ' + allItems.length + ' done</span></div>';
-          groups.forEach(function (g) {
-            h += '<div class="chk-group">';
-            h += '<div class="chk-group-head"><b>' + g.title + '</b><span>' + g.note + '</span></div>';
-            h += '<div class="chk">';
-            g.items.forEach(function (c) {
-              var isChecked = Boolean(c.is_done);
-              h += '<label class="' + (isChecked ? 'is-done' : '') + '"><input type="checkbox" data-id="' + c.id + '"' + (isChecked ? ' checked' : '') +
-                (locked ? ' disabled' : '') + '><span class="chk-text">' + c.content + '</span></label>';
-            });
-            h += '</div></div>';
-          });
+          h += '<div class="chk-box-head"><h4>Stage steps</h4><span class="chk-count">' + doneCount + ' of ' + expectedItems.length + ' done</span></div>';
+          h += '<div class="chk">';
+          for (var stepIndex = 0; stepIndex < stepCount; stepIndex++) {
+            var learnItem = learnItems[stepIndex];
+            var buildItem = buildItems[stepIndex];
+            var expectedItem = expectedItems[stepIndex];
+            var completionItem = expectedItem || buildItem || learnItem;
+            var isChecked = Boolean(completionItem && completionItem.is_done);
+            h += '<article class="roadmap-step' + (isChecked ? ' is-done' : '') + '">';
+            h += '<label class="roadmap-step-check"><input type="checkbox" data-id="' + completionItem.id + '"' + (isChecked ? ' checked' : '') +
+              (locked ? ' disabled' : '') + '><span class="roadmap-step-title">Step ' + (stepIndex + 1) + '</span></label>';
+            h += '<div class="roadmap-step-flow">';
+            if (learnItem) h += '<p><b>Learn</b><span>' + learnItem.content + '</span></p>';
+            if (buildItem) h += '<p><b>Do</b><span>' + buildItem.content + '</span></p>';
+            if (expectedItem) h += '<p><b>Expected</b><span>' + expectedItem.content + '</span></p>';
+            h += '</div></article>';
+          }
+          h += '</div>';
           h += '</div>';
         }
         R.insertAdjacentHTML('beforeend', h + '</div></details>');
