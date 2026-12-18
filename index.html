@@ -1,434 +1,240 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#141518">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0A0E14">
 <title>Seung Vannet — Personal Hub</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&display=swap">
-<link rel="stylesheet" href="index.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="transitions.css">
-<link rel="stylesheet" href="shared.css">
-<script type="speculationrules">
-{
-  "prerender": [
-    {
-      "urls": ["half-marathon.html", "career-roadmap.html", "workout.html"],
-      "eagerness": "moderate"
-    }
-  ]
-}
-</script>
+<style>
+body{margin:0;background:#0A0E14}
+.hub{position:relative;min-height:1200px;box-sizing:border-box;color:#EAF0F7;font-family:Inter,system-ui,sans-serif;padding:28px 48px 64px;background:radial-gradient(900px 520px at 0% 0%,rgba(94,234,212,.12),transparent 60%),radial-gradient(800px 520px at 100% 30%,rgba(167,139,250,.12),transparent 60%),radial-gradient(700px 400px at 40% 100%,rgba(255,122,107,.08),transparent 60%),#0A0E14;overflow:hidden}
+.hub:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:linear-gradient(#000,transparent 70%);mask-image:linear-gradient(#000,transparent 70%)}
+.wrap{position:relative;max-width:1240px;margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+.card{position:relative;overflow:hidden;box-sizing:border-box;border-radius:28px;padding:28px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.02) 60%),rgba(14,19,27,.7);box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);display:flex;flex-direction:column;gap:16px;color:inherit;text-decoration:none}
+.card:before{content:"";position:absolute;left:28px;right:28px;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--ac),transparent);opacity:.7}
+.career{--ac:#5EEAD4;grid-column:span 8}
+.billing{--ac:#F5C451;grid-column:span 4;grid-row:span 2}
+.work{--ac:#FF7A6B;grid-column:span 4}
+.run{--ac:#A78BFA;grid-column:span 4}
+.lbl{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#9AA6B6;display:flex;align-items:center;gap:8px}
+.lbl i{width:8px;height:8px;border-radius:50%;background:var(--ac)}
+.ttl{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:26px;margin:6px 0 0;line-height:1.15}
+.sub{font-size:14px;color:#9AA6B6;margin:4px 0 0}
+.chips{display:flex;gap:12px;flex-wrap:wrap}
+.chip{border-radius:16px;padding:12px 16px;min-width:104px;box-sizing:border-box;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.12)}
+.chip small{display:block;font-size:12px;color:#A9B4C3}
+.chip b{display:block;margin-top:6px;font-family:'JetBrains Mono',monospace;font-weight:500;font-size:24px}
+.pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:500;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#EAF0F7}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.btn{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(245,196,81,.55);background:linear-gradient(180deg,rgba(245,196,81,.25),rgba(245,196,81,.1));color:#FFDD8A;font:500 14px Inter,sans-serif;cursor:pointer}
+.day{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:500 12px 'JetBrains Mono',monospace;background:rgba(255,255,255,.07);color:#A9B4C3;border:1px solid rgba(255,255,255,.1)}
+.day.on{background:linear-gradient(180deg,#FFD2CC,#FF9D92);color:#2A1210;border-color:#FFD2CC}
+.seg{height:8px;border-radius:4px}
+.row{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;border:1px dashed rgba(255,255,255,.16);background:rgba(255,255,255,.025);font-size:13px;color:#A9B4C3}
+.row em{margin-left:auto;font-style:normal;font-family:'JetBrains Mono',monospace;font-size:12px;color:#8793A5}
+.row u{width:16px;height:16px;border-radius:50%;border:1.5px solid #5B6778;flex:none}
+.tree-plant{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transform-box:fill-box;transform-origin:50% 100%}
+.tree-plant.is-locked{opacity:.35}
+.tree-plant.is-current{opacity:1;animation:rise .8s ease-out both}
+.tree-plant.is-reached{opacity:1}
+.tree-plant.is-reached[data-tree-stage="3"] :is(path,ellipse),.tree-plant.is-reached[data-tree-stage="4"] :is(path,circle){stroke:#5EEAD4;stroke-dasharray:none}
+.tree-plant.is-reached[data-tree-stage="4"] g:last-child{fill:#F5C451}
+.day{flex:none}
+.row.done u{border-color:#FF7A6B;background:#FF7A6B;box-shadow:inset 0 0 0 3px #211a20}
+.btn{text-decoration:none}
+.billing .row{min-width:0}.billing .row span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.billing .row em{white-space:nowrap}
+.hub-date{white-space:nowrap}
+@media(max-width:560px){.hub{padding:20px 18px 40px}.hero{font-size:34px!important}.card{padding:22px;border-radius:24px}.career{flex-direction:column!important}.career>div:last-child{width:100%;min-height:220px!important}.career>div:last-child svg{position:absolute;inset:0;width:100%;height:100%}.day{width:30px;height:30px}.work>svg.float{width:112px!important;right:14px!important;top:18px!important}.run>svg.float{width:100px!important;right:12px!important;top:14px!important}.billing .row{gap:7px;padding:9px 10px}}
+@media(max-width:380px){.hub{padding-inline:14px}.card{padding:18px}.chips{gap:7px}.chip{min-width:92px;padding:10px 12px}.chip b{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.tree-plant{transition:none!important}.tree-plant.is-current{animation:none!important}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes float{50%{transform:translateY(-6px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes flow{to{stroke-dashoffset:-40}}
+@keyframes drift{50%{transform:translateX(12px)}}
+@keyframes pulse{50%{transform:scale(1.35)}}
+@keyframes breathe{50%{opacity:.45}}
+header{animation:rise .6s ease-out backwards}
+.card{animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards;transition:transform .3s ease,border-color .3s ease}
+.career{animation-delay:.1s}.billing{animation-delay:.2s}.work{animation-delay:.3s}.run{animation-delay:.4s}
+.card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.22)}
+.card:focus-visible,.btn:focus-visible{outline:2px solid #5EEAD4;outline-offset:4px}
+.chip{transition:transform .2s ease}.chip:hover{transform:translateY(-2px)}
+.fillbar{transform-origin:left;animation:grow 1.2s .7s cubic-bezier(.2,.7,.2,1) backwards;transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.billing [data-token-arc],.work [data-workout-ring]{transition:stroke-dasharray .8s cubic-bezier(.2,.7,.2,1)}
+.flow{animation:flow 5s linear infinite}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin 40s linear infinite}
+.drift{animation:drift 8s ease-in-out infinite}
+.float{animation:float 4.5s ease-in-out infinite}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-in-out infinite}
+.breathe{animation:breathe 5s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}}
+.big{position:absolute;right:0;top:64px;font:700 280px/1 'Space Grotesk',sans-serif;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.1);pointer-events:none}@media (max-width:900px){.big{display:none}.career,.billing,.work,.run{grid-column:span 12;grid-row:auto}.hub{padding:20px 18px 40px}.hero{font-size:34px!important}}
+</style>
 </head>
 <body>
-<div class="bg-glows" aria-hidden="true">
-  <div class="bg-glow bg-glow--career" data-speed="0.22" style="width:680px;height:680px;top:-120px;left:-140px;--parallax-y:140px"></div>
-  <div class="bg-glow bg-glow--workout" data-speed="0.34" style="width:620px;height:620px;top:38%;left:-100px;--parallax-y:220px"></div>
-  <div class="bg-glow bg-glow--run" data-speed="0.44" style="width:640px;height:640px;top:46%;right:-120px;--parallax-y:280px"></div>
+<div class="hub">
+<div class="wrap">
+
+<header style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:24px;margin-bottom:32px;border-bottom:1px solid rgba(255,255,255,.08)">
+<div style="display:flex;align-items:center;gap:16px"><span style="width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:700 16px 'Space Grotesk',sans-serif;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)">SV</span><h1 class="hero" style="margin:0;font:700 48px/1.05 'Space Grotesk',sans-serif;letter-spacing:-.02em">Personal Hub</h1></div>
+<span class="lbl hub-date" data-hub-date></span>
+</header>
+
+<div class="grid">
+
+<!-- CAREER -->
+<a class="card career" id="card-career-roadmap" href="career-roadmap.html" style="min-height:350px;flex-direction:row;gap:24px;flex-wrap:wrap">
+<div style="flex:1 1 260px;display:flex;flex-direction:column;gap:16px;justify-content:center;position:relative">
+<div><div class="lbl"><i></i>Career</div><h2 class="ttl">Career Roadmap</h2><p class="sub" data-career-stage>Stage 1: Learn by hand and apply</p></div>
+<span class="pill" style="align-self:flex-start;color:#9AF3E4;border-color:rgba(94,234,212,.5);background:rgba(94,234,212,.12)">Next stage</span>
+<div class="chips"><div class="chip"><small>Progress</small><b data-career-percent>0%</b></div><div class="chip"><small>Checkpoints</small><b data-career-count>0 / 23</b></div></div>
+<div>
+<div style="height:8px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.13) 0 calc(100%/23 - 3px),transparent calc(100%/23 - 3px) calc(100%/23));border-radius:4px;position:relative"><div class="fillbar" data-career-fill style="position:absolute;left:0;top:0;bottom:0;width:0%;box-sizing:border-box;padding-right:3px;background:#5EEAD4;background-clip:content-box;border-radius:4px"></div></div>
+<div style="display:flex;justify-content:space-between;margin-top:8px;font:12px 'JetBrains Mono',monospace;color:#8793A5"><span>01</span><span>12</span><span>23</span></div>
 </div>
-
-<div class="blk dark">
-  <div class="wrap">
-    <nav>
-      <a class="logo" href="/">SV<span>.</span></a>
-      <span class="nav-label">Personal Hub</span>
-    </nav>
-  </div>
 </div>
-
-<div class="blk light">
-  <div class="wrap">
-    <section class="dx" aria-label="Dashboard">
-      <p class="dx-quote">Day 1. <em>Show up.</em> That is the whole job.</p>
-      <div class="dx-particles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-
-      <div class="dx-card dx-today">
-        <div class="dx-today-main">
-          <span class="dx-today-label">Today</span>
-          <span class="dx-today-text" data-today-summary>Easy run · 4 km · 3:00 PM</span>
-        </div>
-        <div class="dx-today-chips">
-          <span class="dx-chip dx-streak"><svg class="dx-flame" viewBox="0 0 16 18" aria-hidden="true"><path d="M8 1c1 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-8z" fill="currentColor"/></svg> Streak: 1 day</span>
-          <span class="dx-chip green" data-today-career>Next checkpoint: first one</span>
-          <span class="dx-chip blue" data-today-run>Week 1 run: 10 km</span>
-        </div>
-      </div>
-
-      <a class="dx-card dx-career" id="card-career-roadmap" href="career-roadmap.html">
-        <div class="dx-career-copy">
-          <p class="dx-kicker">Career</p>
-          <h2 class="dx-title">Career Roadmap</h2>
-          <p class="dx-sub" id="rm-stage">Stage 1: Learn by hand and apply</p>
-          <span class="dx-chip green dx-next-stage"><i aria-hidden="true"></i> Next stage</span>
-          <div class="dx-tiles">
-            <div class="dx-tile">
-              <small>Progress</small>
-              <b data-career-pct>0%</b>
-            </div>
-            <div class="dx-tile">
-              <small>Checkpoints</small>
-              <b data-career-meta>0 / 23</b>
-            </div>
-          </div>
-          <div class="dx-bar"><i data-career-bar></i></div>
-        </div>
-
-        <svg class="dx-scene" viewBox="0 0 360 160" role="img" aria-label="Tree growing from seed to fruit tree as checkpoints are completed">
-          <g class="dx-sun"><circle class="sky-halo" cx="335" cy="20" r="34"/><circle class="sky" cx="335" cy="20" r="22"/></g>
-          <path class="bird" d="M296 16 q4-4 8 0 M306 26 q4-4 8 0"/>
-          <rect class="grass" x="0" y="118" width="360" height="5"/>
-          <rect class="soil" x="0" y="123" width="360" height="37" rx="4"/>
-          <path class="speck" d="M10 136 h14 M60 146 h18 M130 138 h12 M200 148 h16 M270 136 h14 M330 146 h14"/>
-
-          <g class="dx-stage" data-stage="1">
-            <circle class="seedring" cx="45" cy="112" r="14"/>
-            <ellipse class="seedfill" cx="45" cy="113" rx="7" ry="5"/>
-            <path class="ln" style="stroke-dasharray:none" d="M45 108 q-1-6 4-9"/>
-            <circle class="seedfill" cx="49" cy="102" r="2"/>
-          </g>
-
-          <g class="dx-stage" data-stage="2">
-            <circle class="seedring" cx="125" cy="105" r="18"/>
-            <g class="dx-crown">
-              <path class="ln" d="M125 118 V92 M125 104 Q112 102 111 92 Q122 91 125 104 M125 98 Q138 96 140 86 Q128 85 125 98"/>
-            </g>
-          </g>
-
-          <g class="dx-stage" data-stage="3">
-            <circle class="seedring" cx="210" cy="86" r="26"/>
-            <path class="ln" d="M210 118 V70 M210 92 L198 82 M210 84 L222 74"/>
-            <g class="dx-crown"><circle class="ln fl" cx="210" cy="56" r="20"/></g>
-          </g>
-
-          <g class="dx-stage" data-stage="4">
-            <circle class="seedring" cx="300" cy="76" r="32"/>
-            <path class="ln" d="M300 118 V62 M300 96 L282 82 M300 88 L318 76 M300 76 L290 66"/>
-            <g class="dx-crown">
-              <circle class="ln fl" cx="300" cy="44" r="22"/>
-              <circle class="ln fl" cx="280" cy="64" r="14"/>
-              <circle class="ln fl" cx="320" cy="62" r="14"/>
-              <circle class="fruit" cx="296" cy="40" r="2.6"/>
-              <circle class="fruit" cx="308" cy="50" r="2.6"/>
-              <circle class="fruit" cx="278" cy="62" r="2.6"/>
-              <circle class="fruit" cx="322" cy="60" r="2.6"/>
-            </g>
-          </g>
-
-          <text x="45" y="148">Seed</text>
-          <text x="125" y="148">Sprout</text>
-          <text x="210" y="148">Sapling</text>
-          <text x="300" y="148">Fruit tree</text>
-        </svg>
-      </a>
-
-      <a class="dx-card dx-work" id="card-workout" href="workout.html">
-        <div class="dx-dumbbell-scene" aria-hidden="true">
-          <div class="dx-dumbbell"><i class="dx-plate dx-plate-outer left"></i><i class="dx-plate dx-plate-inner left"></i><i class="dx-handle"></i><i class="dx-plate dx-plate-inner right"></i><i class="dx-plate dx-plate-outer right"></i></div>
-          <i class="dx-dumbbell-shadow"></i>
-        </div>
-        <div class="dx-body">
-          <p class="dx-kicker">Fitness</p>
-          <h2 class="dx-title">Workout</h2>
-          <div class="dx-week" data-week aria-hidden="true">
-            <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
-          </div>
-          <p class="dx-session" id="wo-title">Tuesday: Easy run</p>
-          <p class="dx-time" id="wo-meta">3:00-4:00 PM</p>
-          <div class="dx-tiles" id="wo-stats">
-            <div class="dx-tile orange"><small>Distance</small><b>4 km</b></div>
-            <div class="dx-tile orange"><small>Pace</small><b>Talk test</b></div>
-          </div>
-          <span class="dx-chip" id="wo-sub">No gym subscription</span>
-        </div>
-      </a>
-
-      <a class="dx-card dx-run" id="card-half-marathon" href="half-marathon.html">
-        <div class="dx-body">
-          <p class="dx-kicker">Running</p>
-          <h2 class="dx-title">Half Marathon</h2>
-          <p class="dx-sub" id="hm-phase">Phase 1: Habit Mode</p>
-          <div class="dx-tiles">
-            <div class="dx-tile blue">
-              <small>Progress</small>
-              <b data-run-pct>0%</b>
-            </div>
-            <div class="dx-tile blue">
-              <small>Weeks</small>
-              <b data-run-meta>0 / 20</b>
-            </div>
-          </div>
-          <div class="dx-weeks" data-weeks aria-hidden="true"></div>
-          <svg class="dx-route" viewBox="0 0 260 50" role="img" aria-label="Route to 21.1 km with markers at 0, 10 and 15 km">
-            <path class="track" id="dx-track" d="M10 34 Q50 8 90 28 T170 24 T240 20"/>
-            <path class="done" id="dx-done" d="M10 34 Q50 8 90 28 T170 24 T240 20"/>
-            <circle class="stop" cx="90" cy="28" r="3.5"/>
-            <circle class="stop" cx="170" cy="24" r="3.5"/>
-            <path class="flag" d="M240 20 V6 L252 10 L240 14"/>
-            <circle class="me" id="dx-me" cx="0" cy="0" r="5.5">
-              <animateMotion class="dx-runner-motion" dur="7s" repeatCount="indefinite" path="M10 34 Q50 8 90 28 T170 24 T240 20"/>
-            </circle>
-            <text x="10" y="48">0</text>
-            <text x="90" y="46">10</text>
-            <text x="170" y="42">15</text>
-            <text x="240" y="38">21.1 km</text>
-          </svg>
-        </div>
-        <svg class="dx-shoe" viewBox="0 0 140 90" aria-hidden="true">
-          <defs><linearGradient id="dxShoeUpper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a4258"/><stop offset="1" stop-color="#2a3042"/></linearGradient></defs>
-          <path fill="url(#dxShoeUpper)" d="M10 60 L10 34 Q10 28 17 28 L40 28 Q48 46 66 48 L108 54 Q124 56 124 66 L124 68 L10 68 Z"/>
-          <rect fill="#2a3042" x="6" y="66" width="122" height="12" rx="6"/>
-          <path fill="none" stroke="rgba(220,226,236,.72)" stroke-width="3" stroke-linecap="round" d="M46 36 L55 32 M55 43 L64 39 M64 49 L73 46"/>
-          <path fill="none" stroke="rgba(220,226,236,.55)" stroke-width="1.5" stroke-dasharray="3 4" d="M16 72 h108"/>
-        </svg>
-      </a>
-
-    </section>
-  </div>
+<div style="flex:1.5 1 340px;position:relative;min-height:260px">
+<svg viewBox="0 0 640 270" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true">
+<defs>
+<radialGradient id="cSun"><stop offset="0" stop-color="#FFE9A8"/><stop offset="1" stop-color="#F5C451"/></radialGradient>
+<linearGradient id="cGround" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2FA896"/><stop offset="1" stop-color="#0E2A2A"/></linearGradient>
+<linearGradient id="cHill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5EEAD4" stop-opacity=".22"/><stop offset="1" stop-color="#5EEAD4" stop-opacity="0"/></linearGradient>
+<linearGradient id="cLeaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B8FFF0"/><stop offset="1" stop-color="#2FA896"/></linearGradient>
+<filter id="cBlur"><feGaussianBlur stdDeviation="8"/></filter>
+</defs>
+<g fill="#EAF0F7" opacity=".55"><circle cx="40" cy="28" r="1.5"/><circle cx="150" cy="52" r="1"/><circle cx="260" cy="22" r="1.5"/><circle cx="380" cy="44" r="1"/><circle cx="470" cy="20" r="1.2"/><circle cx="330" cy="14" r="1"/></g>
+<circle class="breathe" cx="560" cy="62" r="56" fill="#F5C451" opacity=".28" filter="url(#cBlur)"/>
+<circle cx="560" cy="62" r="46" fill="none" stroke="#F5C451" stroke-opacity=".25"/><circle class="spin" cx="560" cy="62" r="62" fill="none" stroke="#F5C451" stroke-opacity=".12" stroke-dasharray="3 6"/>
+<circle cx="560" cy="62" r="30" fill="url(#cSun)"/>
+<path d="M0 150 C 80 100, 160 120, 240 108 S 380 70, 460 104 S 600 96, 640 118 V190 H0Z" fill="url(#cHill)"/>
+<path d="M0 170 C 100 138, 200 168, 300 148 S 500 132, 640 156 V200 H0Z" fill="url(#cHill)" opacity=".8"/>
+<rect x="0" y="178" width="640" height="92" rx="14" fill="url(#cGround)" opacity=".55"/>
+<rect x="0" y="176" width="640" height="5" fill="#5EEAD4"/>
+<g stroke="#9AF3E4" stroke-opacity=".25" stroke-width="1"><path d="M0 204 H640"/><path d="M0 228 H640"/></g>
+<path d="M80 214 H560" stroke="#5EEAD4" stroke-opacity=".6" stroke-width="1.5" stroke-dasharray="3 6"/>
+<g><circle cx="80" cy="214" r="5" fill="#5EEAD4"/><circle cx="240" cy="214" r="4" fill="#0A0E14" stroke="#5EEAD4"/><circle cx="400" cy="214" r="4" fill="#0A0E14" stroke="#5B6778"/><circle cx="560" cy="214" r="4" fill="#0A0E14" stroke="#5B6778"/></g>
+<!-- seed -->
+<g class="tree-plant is-current" data-tree-stage="1">
+<circle class="breathe" cx="80" cy="150" r="30" fill="#5EEAD4" opacity=".16"/><circle cx="80" cy="150" r="30" fill="none" stroke="#5EEAD4" stroke-width="1.5"/>
+<ellipse cx="80" cy="176" rx="22" ry="5" fill="#0E2A2A"/><path d="M62 176 Q80 156 98 176Z" fill="#1a4a44"/>
+<ellipse cx="80" cy="152" rx="11" ry="14" fill="url(#cLeaf)"/><path d="M80 138 V124" stroke="#9AF3E4" stroke-width="3" stroke-linecap="round"/>
+</g>
+<!-- sprout -->
+<g class="tree-plant is-current" data-tree-stage="2">
+<path d="M240 176 C 240 150, 238 130, 240 108" stroke="#5EEAD4" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M240 126 C 216 126, 206 108, 210 94 C 228 96, 240 108, 240 126Z" fill="url(#cLeaf)"/><path d="M240 118 C 262 116, 274 98, 270 84 C 252 86, 240 98, 240 118Z" fill="url(#cLeaf)" opacity=".85"/>
+</g>
+<!-- sapling (locked) -->
+<g class="flow tree-plant is-locked" data-tree-stage="3" fill="none" stroke="#5B6778" stroke-width="2" stroke-dasharray="4 4"><path d="M400 176 V92 M400 140 L376 116 M400 124 L428 98 M400 104 L384 86"/><ellipse cx="372" cy="108" rx="14" ry="8" transform="rotate(-30 372 108)"/><ellipse cx="434" cy="92" rx="14" ry="8" transform="rotate(30 434 92)"/><ellipse cx="400" cy="78" rx="12" ry="9"/></g>
+<!-- fruit tree (locked) -->
+<g class="tree-plant is-locked" data-tree-stage="4"><g class="flow" fill="none" stroke="#5B6778" stroke-width="2" stroke-dasharray="4 4"><path d="M560 176 V112 M560 150 L536 126 M560 136 L586 116"/><circle cx="560" cy="86" r="30"/><circle cx="534" cy="106" r="20"/><circle cx="588" cy="106" r="20"/></g>
+<g fill="#5B6778"><circle cx="548" cy="90" r="3"/><circle cx="574" cy="82" r="3"/><circle cx="562" cy="106" r="3"/></g>
+</g>
+<g class="drift" fill="none" stroke="#9AA6B6" stroke-width="1.5" stroke-linecap="round" opacity=".7"><path d="M300 56 q5 -6 10 0 q5 -6 10 0"/><path d="M340 76 q4 -5 8 0 q4 -5 8 0"/></g>
+<g font-family="Space Grotesk,sans-serif" font-size="16" text-anchor="middle"><text x="80" y="254" fill="#EAF0F7">Seed</text><text x="240" y="254" fill="#A9B4C3">Sprout</text><text x="400" y="254" fill="#8793A5">Sapling</text><text x="560" y="254" fill="#8793A5">Fruit tree</text></g>
+</svg>
 </div>
+</a>
 
-<div class="blk dark">
-  <div class="wrap">
-    <footer>
-      <span>© 2026 Seung Vannet</span>
-      <span>Phnom Penh, Cambodia</span>
-    </footer>
-  </div>
+<!-- BILLING -->
+<section class="card billing" id="card-subscriptions">
+<div style="position:absolute;right:-70px;bottom:-70px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(245,196,81,.2),transparent 65%)"></div>
+<div style="position:relative"><div class="lbl"><i></i>Billing</div><h2 class="ttl">Subscriptions &amp; Tokens</h2><p class="sub">Know what renews, before it renews</p></div>
+<div style="position:relative;height:150px">
+<svg viewBox="0 0 300 150" style="width:100%;height:100%" aria-hidden="true">
+<defs><linearGradient id="bArc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F5C451"/><stop offset="1" stop-color="#FF7A6B"/></linearGradient></defs>
+<path d="M40 130 A110 110 0 0 1 260 130" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="14" stroke-linecap="round"/>
+<path data-token-arc d="M40 130 A110 110 0 0 1 260 130" fill="none" stroke="url(#bArc)" stroke-width="14" stroke-linecap="round" stroke-dasharray="1 400" opacity=".9"/>
+<g stroke="#5B6778" stroke-width="2"><path d="M30 130 H22"/><path d="M52 66 l-6 -4"/><path d="M110 28 l-3 -7"/><path d="M190 28 l3 -7"/><path d="M248 66 l6 -4"/><path d="M270 130 H278"/></g>
+<text data-token-count x="150" y="110" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="38" fill="#EAF0F7">0</text>
+<text x="150" y="132" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#A9B4C3">tokens waiting for reset</text>
+<circle class="pulse" cx="40" cy="130" r="7" fill="#F5C451"/>
+</svg>
 </div>
+<div class="chips" style="position:relative">
+<div class="chip" style="flex:1"><small>Active subscriptions</small><b data-sub-active>0</b></div>
+<div class="chip" style="flex:1"><small>Waiting for reset</small><b data-sub-waiting>0</b></div>
+</div>
+<div class="chip" style="position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px">
+<span style="font-size:13px;color:#A9B4C3">Monthly total</span><span data-sub-total style="font-family:'JetBrains Mono',monospace;font-size:20px">$0.00</span>
+</div>
+<div style="position:relative;height:200px">
+<svg viewBox="0 0 300 200" style="width:100%;height:100%" aria-hidden="true">
+<defs><linearGradient id="bCoin" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9C6A12"/><stop offset=".5" stop-color="#F5C451"/><stop offset="1" stop-color="#B8820F"/></linearGradient><radialGradient id="bTop"><stop offset="0" stop-color="#FFEBB0"/><stop offset="1" stop-color="#F5C451"/></radialGradient></defs>
+<g class="flow" stroke="#5B6778" stroke-width="2" stroke-dasharray="4 4" fill="none"><ellipse cx="60" cy="66" rx="34" ry="10"/><ellipse cx="60" cy="52" rx="34" ry="10"/><ellipse cx="60" cy="38" rx="34" ry="10"/><ellipse cx="140" cy="66" rx="34" ry="10"/><ellipse cx="140" cy="52" rx="34" ry="10"/><ellipse cx="220" cy="66" rx="34" ry="10"/></g>
+<path d="M26 72 V80 A34 10 0 0 0 94 80 V72Z" fill="url(#bCoin)"/><ellipse cx="60" cy="72" rx="34" ry="10" fill="url(#bTop)"/><ellipse cx="60" cy="72" rx="22" ry="5.5" fill="none" stroke="#C98F1F" stroke-width="2"/>
+<g fill="#EAF0F7" opacity=".5" font-family="JetBrains Mono,monospace" font-size="11" text-anchor="middle"><text data-renewal-note x="150" y="112">Nothing renews this month</text></g>
+<g font-family="JetBrains Mono,monospace" font-size="10" fill="#8793A5" text-anchor="middle"><text x="26" y="132">1</text><text x="150" y="132">15</text><text x="274" y="132">30</text></g>
+<g data-calendar-dots fill="none" stroke="#5B6778" stroke-width="1.5"></g>
+<circle class="pulse" cx="26" cy="148" r="5" fill="#F5C451"/>
+<path d="M18 128 H282" stroke="#5B6778" stroke-dasharray="3 5"/>
+</svg>
+</div>
+<div data-sub-list style="position:relative;display:flex;flex-direction:column;gap:8px"><div class="row"><u></u>No subscriptions yet<em>—</em></div></div>
+<a class="btn" data-sub-cta href="subscriptions.html" style="position:relative">+ Add first subscription</a>
+</section>
 
+<!-- WORKOUT -->
+<a class="card work" id="card-workout" href="workout.html" style="min-height:430px">
+<div style="position:relative"><div class="lbl"><i></i>Fitness</div><h2 class="ttl">Workout</h2></div>
+<svg class="float" viewBox="0 0 220 90" style="position:absolute;right:24px;top:20px;width:150px" aria-hidden="true">
+<defs><linearGradient id="wPlate" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C9544A"/><stop offset=".45" stop-color="#FF8A7C"/><stop offset="1" stop-color="#C9544A"/></linearGradient><linearGradient id="wBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E7ECF3"/><stop offset=".5" stop-color="#8793A5"/><stop offset="1" stop-color="#4A5565"/></linearGradient></defs>
+<ellipse cx="110" cy="84" rx="90" ry="4" fill="#FF7A6B" opacity=".18"/>
+<rect x="50" y="42" width="120" height="7" rx="3.5" fill="url(#wBar)"/><g stroke="#4A5565" stroke-width="1" opacity=".7"><path d="M78 42 v7 M82 42 v7 M138 42 v7 M142 42 v7"/></g>
+<rect x="44" y="34" width="8" height="23" rx="2" fill="url(#wBar)"/><rect x="168" y="34" width="8" height="23" rx="2" fill="url(#wBar)"/>
+<rect x="28" y="14" width="16" height="63" rx="6" fill="url(#wPlate)"/><rect x="12" y="24" width="14" height="43" rx="5" fill="url(#wPlate)" opacity=".85"/>
+<rect x="176" y="14" width="16" height="63" rx="6" fill="url(#wPlate)"/><rect x="194" y="24" width="14" height="43" rx="5" fill="url(#wPlate)" opacity=".85"/>
+<path d="M33 20 V70 M181 20 V70" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>
+</svg>
+<div data-workout-days style="display:flex;gap:8px;position:relative"><span class="day">M</span><span class="day">T</span><span class="day">W</span><span class="day">T</span><span class="day">F</span><span class="day">S</span><span class="day">S</span></div>
+<div style="display:flex;align-items:center;gap:16px;position:relative">
+<svg viewBox="0 0 72 72" style="width:72px;height:72px;flex:none" aria-hidden="true"><circle cx="36" cy="36" r="28" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="7"/><circle data-workout-ring cx="36" cy="36" r="28" fill="none" stroke="#FF7A6B" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 176" transform="rotate(-90 36 36)"/><text data-workout-count x="36" y="41" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="15" fill="#EAF0F7">0/0</text></svg>
+<div><div data-workout-title style="font:600 18px 'Space Grotesk',sans-serif">Friday — Lower Body</div><p data-workout-meta class="sub">3:00–5:00 PM · 0/4 done</p></div>
+</div>
+<div class="chips" style="position:relative"><div class="chip" style="background:linear-gradient(180deg,rgba(255,122,107,.2),rgba(255,122,107,.06));border-color:rgba(255,122,107,.35)"><small>Completed</small><b data-workout-done>0/0</b></div><div class="chip" style="background:linear-gradient(180deg,rgba(255,122,107,.2),rgba(255,122,107,.06));border-color:rgba(255,122,107,.35)"><small>Exercises</small><b data-workout-exercises>0</b></div></div>
+<div data-exercise-list style="display:flex;flex-direction:column;gap:6px;position:relative"><div class="row" style="padding:8px 12px"><u></u>Rest day<em>Recovery</em></div></div>
+<span class="pill" data-gym-sub style="align-self:flex-start;position:relative">No gym subscription · add in Billing</span>
+</a>
+
+<!-- RUNNING -->
+<a class="card run" id="card-half-marathon" href="half-marathon.html" style="min-height:430px">
+<svg class="float" viewBox="0 0 160 90" style="position:absolute;right:20px;top:18px;width:130px;opacity:.9" aria-hidden="true">
+<defs><linearGradient id="rShoe" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CDBFFD"/><stop offset="1" stop-color="#6D4FD6"/></linearGradient></defs>
+<path d="M8 66 C 8 40 24 36 42 40 L 66 28 C 88 20 112 38 122 50 C 142 54 152 60 152 70 Z" fill="url(#rShoe)"/>
+<path d="M8 66 H152 V76 C152 80 148 82 144 82 H16 C11 82 8 79 8 76Z" fill="#EAF0F7" opacity=".9"/>
+<g stroke="#0A0E14" stroke-width="3" stroke-linecap="round" opacity=".6"><path d="M62 34 l10 8"/><path d="M76 30 l10 8"/><path d="M90 30 l10 8"/></g>
+<path d="M20 60 C40 52 80 56 120 62" stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none"/>
+</svg>
+<div style="position:relative"><div class="lbl"><i></i>Running</div><h2 class="ttl">Half Marathon</h2><p class="sub" data-run-phase>Phase 1: Habit Mode</p></div>
+<div class="chips" style="position:relative"><div class="chip" style="background:linear-gradient(180deg,rgba(167,139,250,.22),rgba(167,139,250,.06));border-color:rgba(167,139,250,.38)"><small>Progress</small><b data-run-percent>5%</b></div><div class="chip" style="background:linear-gradient(180deg,rgba(167,139,250,.22),rgba(167,139,250,.06));border-color:rgba(167,139,250,.38)"><small>Weeks</small><b data-run-weeks>1 / 20</b></div></div>
+<div style="position:relative">
+<div style="height:8px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.13) 0 calc(100%/20 - 4px),transparent calc(100%/20 - 4px) calc(100%/20));border-radius:4px;position:relative"><div class="fillbar" data-run-fill style="position:absolute;left:0;top:0;bottom:0;width:5%;box-sizing:border-box;padding-right:4px;background:#A78BFA;background-clip:content-box;border-radius:4px"></div></div>
+<div style="display:flex;justify-content:space-between;margin-top:8px;font:12px 'JetBrains Mono',monospace;color:#8793A5"><span data-run-week-start>wk 1</span><span data-run-week-mid>wk 10</span><span data-run-week-end>wk 20</span></div>
+</div>
+<svg viewBox="0 0 340 170" style="width:100%;margin-top:auto" aria-hidden="true">
+<defs><linearGradient id="rArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A78BFA" stop-opacity=".35"/><stop offset="1" stop-color="#A78BFA" stop-opacity="0"/></linearGradient><linearGradient id="rLine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#CDBFFD"/><stop offset="1" stop-color="#7C889A"/></linearGradient></defs>
+<g stroke="rgba(255,255,255,.07)"><path d="M10 30 H330"/><path d="M10 70 H330"/><path d="M10 110 H330"/><path d="M10 150 H330"/><path d="M90 20 V150"/><path d="M170 20 V150"/><path d="M250 20 V150"/></g>
+<path d="M14 128 C 60 50, 120 52, 168 100 S 250 124, 300 48 V150 H14Z" fill="url(#rArea)"/>
+<path d="M14 128 C 60 50, 120 52, 168 100 S 250 124, 300 48" fill="none" class="flow" stroke="#7C889A" stroke-width="2" stroke-dasharray="5 5"/>
+<path data-route-done d="M14 128 C 60 50, 120 52, 168 100 S 250 124, 300 48" fill="none" stroke="#CDBFFD" stroke-width="4" stroke-linecap="round"/>
+<circle class="pulse" data-route-runner cx="14" cy="128" r="7" fill="#A78BFA"/>
+<circle cx="118" cy="62" r="5" fill="#0A0E14" stroke="#A9B4C3" stroke-width="1.5"/><circle cx="210" cy="116" r="5" fill="#0A0E14" stroke="#A9B4C3" stroke-width="1.5"/>
+<path d="M300 48 V22 L322 30 L300 38" fill="#EAF0F7"/>
+<g font-family="JetBrains Mono,monospace" font-size="12" fill="#A9B4C3" text-anchor="middle"><text x="14" y="166">0</text><text x="118" y="44">10</text><text x="210" y="140">15</text><text x="300" y="68">21.1 km</text></g>
+</svg>
+</a>
+
+</div>
+</div>
 <script src="supabase-config.js"></script>
 <script src="transitions.js"></script>
-<script>
-  /* Edit these numbers as you make progress (overridden when Supabase loads). */
-  const DX_CONFIG = {
-    career: { done: 0, total: 23 },
-    run: { weeksDone: 0, totalWeeks: 20, currentWeek: 1, weekKm: 10 }
-  };
-
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const countFrames = new WeakMap();
-  function countUp(el, finalText) {
-    if (!el) return;
-    const text = String(finalText);
-    const startText = el.textContent || text;
-    if (reduceMotion || !/\d/.test(text)) { el.textContent = text; return; }
-    const starts = [...startText.matchAll(/\d+(?:\.\d+)?/g)].map(m => Number(m[0]));
-    const targets = [...text.matchAll(/\d+(?:\.\d+)?/g)].map(m => Number(m[0]));
-    if (!targets.length) { el.textContent = text; return; }
-    const previous = countFrames.get(el);
-    if (previous) cancelAnimationFrame(previous);
-    const t0 = performance.now();
-    const duration = 700;
-    function frame(now) {
-      const p = Math.min(1, (now - t0) / duration);
-      const eased = 1 - Math.pow(1 - p, 3);
-      let i = 0;
-      el.textContent = text.replace(/\d+(?:\.\d+)?/g, function (match) {
-        const target = targets[i];
-        const start = starts[i] ?? 0;
-        const value = Math.round(start + (target - start) * eased);
-        i++;
-        return String(value);
-      });
-      if (p < 1) countFrames.set(el, requestAnimationFrame(frame));
-      else { el.textContent = text; countFrames.delete(el); }
-    }
-    countFrames.set(el, requestAnimationFrame(frame));
-  }
-
-  function renderDx(cfg) {
-    const root = document.querySelector('.dx');
-    if (!root) return;
-
-    /* Career: tree stage from percent. 0 = seed, 25 = sprout, 50 = sapling, 85 = fruit tree. */
-    const c = cfg.career;
-    const cPct = c.total ? Math.round((c.done / c.total) * 100) : 0;
-    const cStage = cPct >= 85 ? 4 : cPct >= 50 ? 3 : cPct >= 25 ? 2 : 1;
-    countUp(root.querySelector('[data-career-pct]'), cPct + '%');
-    countUp(root.querySelector('[data-career-meta]'), c.done + ' / ' + c.total);
-    root.querySelector('[data-career-bar]').style.width = Math.max(cPct, 2) + '%';
-    root.querySelector('[data-today-career]').textContent =
-      c.done === 0 ? 'Next checkpoint: first one' : 'Checkpoints: ' + c.done + ' / ' + c.total;
-    root.querySelectorAll('.dx-stage').forEach(function (g) {
-      g.classList.remove('is-reached', 'is-current', 'is-next');
-      const n = Number(g.dataset.stage);
-      if (n <= cStage) g.classList.add('is-reached');
-      if (n === cStage) g.classList.add('is-current');
-      if (n === Math.min(cStage + 1, 4) && cStage < 4) g.classList.add('is-next');
-    });
-
-    /* Workout: highlight today in the Mon to Sun dot strip. */
-    const days = root.querySelectorAll('[data-week] span');
-    const idx = (new Date().getDay() + 6) % 7;
-    if (days[idx]) days[idx].classList.add('is-today');
-
-    /* Half marathon: week blocks, percent, and the runner on the route. */
-    const r = cfg.run;
-    const totalWeeks = Math.max(0, Number(r.totalWeeks) || 0);
-    const completedWeeks = Math.max(0, Math.min(Number(r.weeksDone) || 0, totalWeeks));
-    const rPct = totalWeeks ? Math.round((completedWeeks / totalWeeks) * 100) : 0;
-    countUp(root.querySelector('[data-run-pct]'), rPct + '%');
-    countUp(root.querySelector('[data-run-meta]'), completedWeeks + ' / ' + totalWeeks);
-    root.querySelector('[data-today-run]').textContent =
-      'Week ' + r.currentWeek + ' run: ' + r.weekKm + ' km';
-    const weeks = root.querySelector('[data-weeks]');
-    weeks.innerHTML = '';
-    for (let i = 0; i < totalWeeks; i++) {
-      const b = document.createElement('i');
-      if (i < completedWeeks) b.className = 'on';
-      weeks.appendChild(b);
-    }
-    const track = document.getElementById('dx-track');
-    const done = document.getElementById('dx-done');
-    const me = document.getElementById('dx-me');
-    const len = track.getTotalLength();
-    const at = len * (rPct / 100);
-    if (reduceMotion) {
-      const motion = me.querySelector('animateMotion');
-      if (motion) motion.remove();
-      const pt = track.getPointAtLength(at);
-      me.setAttribute('cx', pt.x);
-      me.setAttribute('cy', pt.y);
-    }
-    done.style.strokeDasharray = at + ' ' + len;
-  }
-
-  if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    document.querySelectorAll('.dx-card:not(.dx-today)').forEach(function (card) {
-      card.addEventListener('pointermove', function (event) {
-        const box = card.getBoundingClientRect();
-        const x = (event.clientX - box.left) / box.width - .5;
-        const y = (event.clientY - box.top) / box.height - .5;
-        card.style.setProperty('--tilt-x', (-y * 4).toFixed(2) + 'deg');
-        card.style.setProperty('--tilt-y', (x * 4).toFixed(2) + 'deg');
-      });
-      card.addEventListener('pointerleave', function () {
-        card.style.setProperty('--tilt-x', '0deg');
-        card.style.setProperty('--tilt-y', '0deg');
-      });
-    });
-  }
-
-  if (!reduceMotion) {
-    const shineCards = Array.from(document.querySelectorAll('.dx-card'));
-    let shineTimer = null;
-    let activeShine = null;
-    let lastShineIndex = -1;
-    function scheduleShine() {
-      if (document.hidden || activeShine || shineTimer !== null) return;
-      shineTimer = window.setTimeout(function () {
-        shineTimer = null;
-        if (document.hidden || shineCards.some(card => card.matches(':hover'))) {
-          scheduleShine();
-          return;
-        }
-        const options = shineCards.map((card, index) => ({ card, index }))
-          .filter(item => item.index !== lastShineIndex);
-        if (!options.length) { scheduleShine(); return; }
-        const choice = options[Math.floor(Math.random() * options.length)];
-        activeShine = choice.card;
-        lastShineIndex = choice.index;
-        activeShine.classList.add('shine');
-      }, 3000 + Math.random() * 3000);
-    }
-    shineCards.forEach(function (card) {
-      card.addEventListener('animationend', function (event) {
-        if (event.target !== card || event.animationName !== 'dx-card-streak') return;
-        card.classList.remove('shine');
-        activeShine = null;
-        scheduleShine();
-      });
-      card.addEventListener('pointerenter', function () {
-        if (activeShine) {
-          activeShine.classList.remove('shine');
-          activeShine = null;
-        }
-        scheduleShine();
-      });
-    });
-    document.addEventListener('visibilitychange', function () {
-      if (document.hidden) {
-        if (shineTimer !== null) window.clearTimeout(shineTimer);
-        shineTimer = null;
-      } else {
-        scheduleShine();
-      }
-    });
-    scheduleShine();
-  }
-
-  renderDx(DX_CONFIG);
-
-  async function loadDashboard() {
-    let data;
-    try {
-      data = await fetchDashboardData();
-    } catch (e) {
-      return;
-    }
-
-    const rm = data.career_roadmap;
-    const cs = rm.current_stage;
-    document.getElementById('rm-stage').textContent = `Stage ${cs.order + 1}: ${cs.title}`;
-
-    const wo = data.workout;
-    const day = wo.today_day;
-    if (day) {
-      document.getElementById('wo-title').textContent = day.title;
-      const isRunDay = !day.exercises || day.exercises.length === 0;
-      const timeLabel = day.time_label || day.meta || '';
-      document.getElementById('wo-meta').textContent = isRunDay
-        ? timeLabel
-        : `${timeLabel} · ${wo.done_count}/${wo.total_count} done`;
-
-      const summaryEl = document.querySelector('[data-today-summary]');
-      if (summaryEl) {
-        const cleanTitle = day.title.replace(/^[^:]+:\s*/, '');
-        summaryEl.textContent = isRunDay
-          ? `${cleanTitle}${timeLabel ? ' · ' + timeLabel : ''}`
-          : `${cleanTitle} · ${wo.done_count}/${wo.total_count} done${timeLabel ? ' · ' + timeLabel : ''}`;
-      }
-
-      if (!isRunDay) {
-        document.getElementById('wo-stats').innerHTML =
-          `<div class="dx-tile orange"><small>Completed</small><b>${wo.done_count}/${wo.total_count}</b></div>` +
-          `<div class="dx-tile orange"><small>Exercises</small><b>${day.exercises.length}</b></div>`;
-        const statValues = document.querySelectorAll('#wo-stats .dx-tile b');
-        countUp(statValues[0], `${wo.done_count}/${wo.total_count}`);
-        countUp(statValues[1], day.exercises.length);
-      }
-    }
-
-    const sub = wo.subscription;
-    document.getElementById('wo-sub').textContent = sub && sub.days_left > 0
-      ? `Gym sub: ${sub.days_left} days left`
-      : 'No gym subscription';
-
-    const hm = data.half_marathon;
-    if (hm) {
-      const hmPhase = hm.current_phase;
-      const hmWeek = hm.current_week;
-      document.getElementById('hm-phase').textContent = hmPhase ? hmPhase.name : '20-week plan';
-      renderDx({
-        career: { done: rm.done_checkpoints, total: rm.total_checkpoints },
-        run: {
-          weeksDone: hm.completed_weeks,
-          totalWeeks: hm.total_weeks,
-          currentWeek: hmWeek ? hmWeek.week_number : 1,
-          weekKm: hmWeek ? hmWeek.total_km : 10,
-        },
-      });
-    } else {
-      renderDx({
-        career: { done: rm.done_checkpoints, total: rm.total_checkpoints },
-        run: DX_CONFIG.run,
-      });
-    }
-  }
-
-  loadDashboard();
-</script>
+<script src="hub.js"></script>
+</div>
 </body>
 </html>
