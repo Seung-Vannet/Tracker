@@ -70,7 +70,16 @@
       });
     }
     const sub = workout.subscription;
-    setText('[data-gym-sub]', sub?.days_left > 0 ? `Gym subscription · ${sub.days_left} days left` : 'No gym subscription · add in Billing');
+    const gym = by('[data-gym-sub]');
+    if (gym) {
+      gym.replaceChildren();
+      if (sub?.days_left > 0) gym.textContent = `Gym subscription · ${sub.days_left} days left`;
+      else {
+        gym.append(document.createTextNode('No gym subscription · '));
+        const billingLink = document.createElement('a'); billingLink.className = 'billing-link'; billingLink.href = 'subscriptions.html'; billingLink.textContent = 'add in Billing';
+        gym.append(billingLink);
+      }
+    }
   }
 
   const routePath = 'M14 128 C 60 50, 120 52, 168 100 S 250 124, 300 48';

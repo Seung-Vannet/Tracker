@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#141518">
+  <meta name="theme-color" content="#0B0E10">
   <title>Career Roadmap | Seung Vannet</title>
   <meta name="description"
     content="Six-stage checklist from IT student to data or ML engineer: track skills, projects, and checkpoints.">
@@ -41,118 +41,30 @@
 
     <header class="hero" id="top">
       <div class="hero-copy">
-        <h1>Six-stage checklist from IT student to data or ML engineer.</h1>
-        <p class="sub">A practical sequence of skills, projects, and checkpoints for moving from IT study into data or
-          machine learning engineering. Progress saves automatically.</p>
-        <div class="cta">
-          <a class="btn-primary" href="#route">Continue the roadmap</a>
+        <p class="career-eyebrow"><i></i> Career</p>
+        <h1>Career Roadmap</h1>
+        <p class="sub" id="hero-stage">A steady path from strong foundations to meaningful work.</p>
+        <a class="btn-primary" id="next-stage" href="#route">Next stage <span aria-hidden="true">↗</span></a>
+        <div class="hero-stats">
+          <div class="stat-tile"><span>Progress</span><b id="pct">0%</b></div>
+          <div class="stat-tile"><span>Checkpoints</span><b id="cnt">0 / 23</b></div>
         </div>
+        <div class="segmented-progress" id="segments" aria-label="Roadmap checkpoint progress"></div>
+        <div class="segment-markers"><span>01</span><span>12</span><span>23</span></div>
       </div>
-
-      <div class="hero-panel">
-        <div class="hero-panel-top">
-          <span class="hero-panel-label">Current stage</span>
-          <span id="rm-status">Loading…</span>
-        </div>
-        <div class="meter">
-          <div class="meter-row">
-            <b id="pct">0%</b>
-            <small id="cnt">0 of 0 checkpoints done</small>
-          </div>
-          <div class="bar"><i id="barfill"></i></div>
-        </div>
+      <div class="garden-scene" aria-label="A seed growing toward a golden sun across four garden stages">
+        <div class="stars" aria-hidden="true"></div><div class="sun" aria-hidden="true"><span></span></div>
+        <div class="hills" aria-hidden="true"><i></i><i></i><i></i></div><div class="garden-ground" aria-hidden="true"></div>
+        <div class="plant plant-seed" aria-hidden="true"><i></i></div><div class="plant plant-sprout" aria-hidden="true"><i></i><b></b><em></em></div>
+        <div class="plant plant-sapling" aria-hidden="true"><i></i><b></b><em></em></div><div class="plant plant-tree" aria-hidden="true"><i></i><b></b><em></em><strong></strong></div>
+        <div class="scene-timeline" aria-hidden="true"><span class="scene-point active">Seed</span><span class="scene-point">Sprout</span><span class="scene-point">Sapling</span><span class="scene-point reward">Fruit tree</span></div>
       </div>
     </header>
 
-    <section id="plan">
-      <div class="head">
-        <h2>How the transition works.</h2>
-        <p class="lead">Entry-level ML roles are scarce and usually ask for years of production work. This sequence uses
-          open junior doors to reach data and ML from inside an engineering team.</p>
-      </div>
-      <div class="rows">
-        <div><b>Target role</b><span>Work as a data engineer or ML engineer building reliable data pipelines, evaluation
-            scripts, and production model services.</span></div>
-        <div><b>Step-by-step path</b><span>Start in a junior developer or analyst seat, take on data-cleaning and SQL
-            ownership, move into AI-facing features, then specialize.</span></div>
-        <div><b>Current baseline</b><span>Hands-on vision and Khmer NLP projects paired with daily data-quality work at
-            DDD, documented line by line.</span></div>
-      </div>
-    </section>
-
     <section id="route">
-      <div class="head">
-        <h2>Six stages on one track.</h2>
-        <p class="lead">Open any unlocked stage and check off requirements as you finish them. Completing a stage
-          unlocks the next one.</p>
-      </div>
-      <div class="route" id="routebox">
-        <div class="fill" id="fill"></div>
-        <p class="loading-state" aria-live="polite">Loading stages…</p>
-      </div>
+      <div class="head"><p class="career-eyebrow"><i></i> The journey</p><h2>Four stages, one growing path.</h2><p class="lead">Every small step makes room for the next. Open your current stage to see its checkpoints.</p></div>
+      <div class="route" id="routebox"><div class="fill" id="fill"></div><p class="loading-state" aria-live="polite">Loading stages…</p></div>
     </section>
-
-    <section id="method">
-      <div class="head">
-        <h2>Study and build rules.</h2>
-        <p class="lead">Four habits that keep skill growth measurable instead of passive.</p>
-      </div>
-      <div class="grid4">
-        <div><b>Write code by hand</b><span>Type implementations yourself, hit the errors, and debug them without
-            auto-generated shortcuts.</span></div>
-        <div><b>Use AI for diagnosis</b><span>Ask why a stack trace happened or compare trade-offs; never copy-paste
-            solutions you cannot trace.</span></div>
-        <div><b>Explain every line</b><span>Only keep code in a project if you can walk through its inputs, edge cases,
-            and outputs out loud.</span></div>
-        <div><b>Publish finished work</b><span>End every topic with a runnable GitHub repository, sample data, and a
-            clear README.</span></div>
-      </div>
-    </section>
-
-    <section id="rules">
-      <div class="head">
-        <h2>Operating principles.</h2>
-      </div>
-      <div class="rows">
-        <div><b>Show up daily</b><span>Small consistent blocks on low-energy days beat irregular weekend
-            marathons.</span></div>
-        <div><b>Build more than you watch</b><span>Tutorials explain concepts; building and breaking things proves you
-            can ship.</span></div>
-        <div><b>Finish before starting</b><span>One deployed, documented project carries more weight than five
-            half-finished repos.</span></div>
-        <div><b>One resource per topic</b><span>Pick one solid book or course, finish it completely, and move straight
-            into practice.</span></div>
-        <div><b>Optimize jobs for learning</b><span>Evaluate early roles by code review quality and proximity to data,
-            not title alone.</span></div>
-        <div><b>Protect sleep and training</b><span>Consistent rest and exercise keep focus sharp over a multi-year
-            career build.</span></div>
-        <div><b>Audit monthly</b><span>Review what shipped, what stalled, and which single skill gap matters most next
-            month.</span></div>
-      </div>
-    </section>
-
-    <section id="pivot">
-      <div class="head">
-        <h2>Adjustment triggers.</h2>
-      </div>
-      <div class="rows">
-        <div><b>Prefer data over backend</b><span>Shift emphasis toward Data Analyst or Data Engineer roles; SQL and
-            Python carry over directly.</span></div>
-        <div><b>Low interview callbacks</b><span>After 30 applications with no replies, tighten your resume bullets,
-            project READMEs, and role targeting.</span></div>
-        <div><b>Data or AI opening appears</b><span>Prioritize real production exposure over job title if a team offers
-            hands-on pipeline or model work.</span></div>
-        <div><b>Formal study or bootcamp</b><span>Consider extra schooling only when it removes a concrete bottleneck in
-            this checklist.</span></div>
-      </div>
-    </section>
-
-    <div class="end">
-      <h2>Keep the sequence current.</h2>
-      <p>Update projects and checkpoints as job descriptions shift, while keeping the core order fixed: solid
-        foundations, first engineering role, data ownership, and production ML.</p>
-      <a class="text-link" href="#route">Review the stages</a>
-    </div>
 
     <footer>
       <span>© 2026 Seung Vannet</span>
@@ -176,13 +88,14 @@
 
       data.stages.forEach(function (p, i) {
         var locked = p.locked, done = p.done, now = p.now;
-        var badge = done ? 'Done' : (now ? 'Active' : (locked ? 'Locked' : 'Open'));
+        var badge = done ? 'Complete' : (now ? 'Growing now' : (locked ? 'Not yet' : 'Ready'));
+        var stageDescriptions = ['Start with the fundamentals and build confidence one small concept at a time.', 'Turn the first foundations into useful habits and working projects.', 'Grow your range through deeper systems, data, and applied work.', 'Bring the whole tree to life with production impact and a lasting body of work.'];
         var h = '<details class="ph' +
-          (locked ? ' locked' : '') + (done ? ' done' : '') + (now ? ' now' : '') +
+          (locked ? ' locked' : '') + (done ? ' done' : '') + (now ? ' now' : '') + (i === data.stages.length - 1 ? ' final-stage' : '') +
           '" data-n="' + i + '" id="p' + i + '">' +
           '<summary>' +
           '<div class="stage-top"><h3>' + p.title + '</h3><span class="stage-badge">' + badge + '</span></div>' +
-          '<span class="info"><em>' + p.subtitle + '</em>: ' + p.goal + '</span>' +
+          '<span class="info"><em>' + p.subtitle + '</em> · ' + (stageDescriptions[i] || p.goal) + '</span>' +
           (locked ? '<span class="lockmsg">Locked. Finish "' + (i ? data.stages[i - 1].title : '') + '" to unlock.</span>' : '') +
           '</summary><div class="body">';
         var learnItems = p.learn || [];
@@ -204,8 +117,8 @@
             h += '<article class="roadmap-step' + (isChecked ? ' is-done' : '') + '">';
             h += '<label class="roadmap-step-check"><input type="checkbox" data-id="' + completionItem.id + '"' + (isChecked ? ' checked' : '') +
               (locked ? ' disabled' : '') + '><span class="roadmap-step-title">Step ' + (stepIndex + 1) + '</span></label>';
-            h += '<div class="roadmap-step-flow">';
-            if (learnItem) h += '<p><b>Learn</b><span>' + learnItem.content + '</span></p>';
+            h += '<div class="roadmap-step-flow"><p class="checkpoint-description"><span>' + (expectedItem || buildItem || learnItem).content + '</span></p>';
+            if (learnItem && expectedItem !== learnItem) h += '<p><b>Learn</b><span>' + learnItem.content + '</span></p>';
             if (buildItem) h += '<p><b>Do</b><span>' + buildItem.content + '</span></p>';
             if (expectedItem) h += '<p><b>Expected</b><span>' + expectedItem.content + '</span></p>';
             h += '</div></article>';
@@ -237,7 +150,15 @@
 
     function updateMeter(data) {
       document.getElementById('pct').textContent = data.percent + '%';
-      document.getElementById('cnt').textContent = data.done_checkpoints + ' of ' + data.total_checkpoints + ' checkpoints done';
+      document.getElementById('cnt').textContent = data.done_checkpoints + ' / ' + data.total_checkpoints;
+      document.getElementById('hero-stage').textContent = 'Stage ' + (data.current_stage.order + 1) + ': ' + data.current_stage.subtitle;
+      var seg = document.getElementById('segments');
+      seg.innerHTML = '';
+      for (var n = 0; n < data.total_checkpoints; n++) { var block = document.createElement('i'); if (n < data.done_checkpoints) block.className = 'complete'; seg.appendChild(block); }
+      document.querySelectorAll('.scene-point').forEach(function (point, i) { point.classList.toggle('active', i === curI); point.classList.toggle('complete', i < curI); });
+      var next = data.stages[Math.min(curI + 1, data.stages.length - 1)];
+      document.getElementById('next-stage').href = '#p' + Math.min(curI + 1, data.stages.length - 1);
+      document.getElementById('next-stage').querySelector('span').textContent = next ? ' ' + next.title + ' ↗' : ' Complete ✓';
       document.getElementById('barfill').style.width = data.percent + '%';
       var cs = data.current_stage;
       document.getElementById('rm-status').textContent = 'Stage ' + (cs.order + 1) + ': ' + cs.subtitle;

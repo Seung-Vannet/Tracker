@@ -30,6 +30,13 @@ const CARD_MAP = {
       '#wo-title': 'hero-phase',
     },
   },
+  'subscriptions.html': {
+    card: '#card-billing',
+    parts: {
+      '.lbl': 'hero-eyebrow',
+      '.ttl': 'hero-title',
+    },
+  },
 };
 
 (function initCardMorphTransition() {
@@ -228,4 +235,45 @@ const CARD_MAP = {
     }
     if (details.open) animateContent(details, true);
   }, true);
+})();
+
+// ── Universal Expand-from-Card Fallback (for browsers without pageswap) ──────
+(function initExpandFallback() {
+  if ('onpageswap' in window) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href]');
+    if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || link.target === '_blank') return;
+    const href = link.getAttribute('href');
+    if (!href || href.startsWith('#') || href.startsWith('http')) return;
+
+    const card = link.closest('.dx-card, .sub-card, [id^="card-"]') || link;
+    const rect = card.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+
+    e.preventDefault();
+    const overlay = document.createElement('div');
+    overlay.className = 'vt-expand-overlay';
+    overlay.style.top = rect.top + 'px';
+    overlay.style.left = rect.left + 'px';
+    overlay.style.width = rect.width + 'px';
+    overlay.style.height = rect.height + 'px';
+    overlay.style.borderRadius = getComputedStyle(card).borderRadius || '24px';
+    document.body.appendChild(overlay);
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        overlay.style.top = '0px';
+        overlay.style.left = '0px';
+        overlay.style.width = '100vw';
+        overlay.style.height = '100vh';
+        overlay.style.borderRadius = '0px';
+      });
+    });
+
+    setTimeout(() => {
+      window.location.href = link.href;
+    }, 340);
+  });
 })();

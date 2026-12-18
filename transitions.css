@@ -6,17 +6,17 @@
    ============================================================================ */
 
 :root {
-  --vt-group-dur: 600ms;
-  --vt-root-out-dur: 250ms;
-  --vt-root-in-delay: 180ms;
-  --vt-root-in-dur: 340ms;
-  --vt-return-card-delay: 140ms;
-  --vt-return-card-dur: 460ms;
-  --vt-enter-delay: 220ms;
-  --vt-enter-dur: 480ms;
-  --vt-stagger: 65ms;
+  --vt-group-dur: 540ms;
+  --vt-root-out-dur: 220ms;
+  --vt-root-in-delay: 140ms;
+  --vt-root-in-dur: 320ms;
+  --vt-return-card-delay: 120ms;
+  --vt-return-card-dur: 420ms;
+  --vt-enter-delay: 180ms;
+  --vt-enter-dur: 440ms;
+  --vt-stagger: 55ms;
   --vt-card-radius: 24px;
-  --vt-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --vt-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @view-transition {
@@ -38,10 +38,10 @@
   view-transition-name: hero-card;
 }
 
+.hm-page .cr-eyebrow,
 .hm-page header.hero .kick,
 .cr-page header.hero .kick {
   width: fit-content;
-  margin-inline: auto;
   view-transition-name: hero-eyebrow;
 }
 
@@ -50,12 +50,14 @@
   view-transition-name: hero-eyebrow;
 }
 
+.hm-page .cr-title,
 .hm-page header.hero h1,
 .cr-page header.hero h1,
 .wo-page section.hero h1 {
   view-transition-name: hero-title;
 }
 
+.hm-page [data-cr="phase"],
 .hm-page #hm-cur-phase,
 .cr-page #rm-status,
 .wo-page #today-day {
@@ -63,9 +65,28 @@
   view-transition-name: hero-phase;
 }
 
+.hm-page .cr-meter,
 .hm-page header.hero .meter,
 .cr-page header.hero .meter {
   view-transition-name: hero-progress;
+}
+
+/* Universal expand-from-card overlay fallback */
+.vt-expand-overlay {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  background: #131317;
+  border: 1px solid rgba(255, 196, 143, 0.22);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+  will-change: top, left, width, height, border-radius, opacity;
+  transition:
+    top 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    left 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 240ms ease;
 }
 
 /* ── Layering ─────────────────────────────────────────────────────────────── */

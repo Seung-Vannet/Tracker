@@ -1,869 +1,272 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Workout Routine | Seung Vannet</title>
-    <meta name="theme-color" content="#141518" />
-    <style>html{background:#141518}</style>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="workout.css" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" />
-    <link rel="stylesheet" href="transitions.css" />
-    <link rel="stylesheet" href="shared.css" />
-  </head>
-  <body class="wo-page">
-    <div class="vt-bg" aria-hidden="true"></div>
-    <div class="bg-glows" aria-hidden="true">
-      <div class="bg-glow bg-glow--workout" data-speed="0.22" style="width:640px;height:640px;top:-100px;left:-120px;--parallax-y:160px"></div>
-      <div class="bg-glow bg-glow--gray" data-speed="0.32" style="width:580px;height:580px;top:26%;right:-140px;--parallax-y:240px"></div>
-      <div class="bg-glow bg-glow--workout" data-speed="0.42" style="width:620px;height:620px;top:56%;left:-120px;--parallax-y:300px"></div>
-      <div class="bg-glow bg-glow--gray" data-speed="0.28" style="width:600px;height:600px;top:82%;right:-100px;--parallax-y:200px"></div>
+<head>
+<meta charset="utf-8">
+<title>My Hybrid Training Routine</title>
+<meta name="claude:search" content="Personal training dashboard with a weekly hybrid schedule of running and gym days. Pick a day, tick off exercises with a progress ring, and run a gym session timer. Dark card design with coral accents, like a fitness tracker. The hero has an animated 3D rotating barbell with orbit rings and particles.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0d0f12; --card:#16191d; --card2:#1d2126; --line:#2a2f35;
+  --text:#f2f3f4; --mute:#9aa0a8; --coral:#ee7b6b; --coral-soft:#f8b4a8; --gold:#f2c14e;
+  --tint:rgba(238,123,107,.10);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:radial-gradient(900px 500px at 85% -10%,rgba(238,123,107,.12),transparent 60%),var(--bg);color:var(--text);font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.5}
+a{color:inherit;text-decoration:none}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:6px;padding:12px max(20px,calc((100% - 1040px)/2));background:rgba(13,15,18,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .logo{font-weight:700;margin-right:auto;font-size:18px}
+nav a:not(.logo){padding:6px 12px;border-radius:999px;font-size:14px;color:var(--mute)}
+nav a:not(.logo):hover{color:var(--text);background:var(--card2)}
+nav a.hub{border:1px solid var(--line)}
+main{max-width:1040px;margin:0 auto;padding:40px 20px 60px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--coral);margin-right:8px}
+.kicker{font:400 12px 'JetBrains Mono',monospace;letter-spacing:.14em;color:var(--mute);text-transform:uppercase}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.08;margin:10px 0 14px;max-width:14ch}
+.lead{color:var(--mute);max-width:56ch;margin:0}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:end;margin-bottom:40px}
+.card{background:linear-gradient(160deg,var(--card),#121417);border:1px solid var(--line);border-radius:24px;padding:22px}
+.today h2,.timer h2{margin:6px 0 0;font-size:24px}
+.today .sub{color:var(--mute);font-size:14px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pill{display:inline-block;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card2);font-size:13px}
+.pill b{color:var(--gold);font-weight:500;text-decoration:underline}
+.clock{font:500 40px 'JetBrains Mono',monospace;margin:10px 0}
+.btns{display:flex;gap:10px}
+button{font:inherit;cursor:pointer;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:var(--text);padding:9px 20px}
+button.go{background:var(--coral);border-color:var(--coral);color:#1a0f0d;font-weight:700}
+button:focus-visible,.day:focus-visible,.ex:focus-visible{outline:2px solid var(--coral-soft);outline-offset:2px}
+h3.sec{font-size:26px;margin:0 0 4px}
+.days{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 22px}
+.day{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card2);color:var(--mute);font:500 13px 'JetBrains Mono',monospace;cursor:pointer;padding:0}
+.day{transition:transform .28s cubic-bezier(.2,.8,.2,1),background-color .35s,border-color .35s,color .35s,box-shadow .35s}
+.day:hover{transform:translateY(-3px) scale(1.04)}
+.day:active{transform:translateY(0) scale(.96)}
+.day.on{background:var(--coral-soft);color:#2a120e;border-color:var(--coral-soft);box-shadow:0 0 22px rgba(238,123,107,.35)}
+.day.today{border-color:var(--coral)}
+.panel{display:grid;grid-template-columns:320px 1fr;gap:22px;transition:opacity .22s ease,transform .35s cubic-bezier(.2,.8,.2,1);transform-origin:top center}
+.panel.switching{opacity:0;transform:translateY(12px) scale(.99)}
+.ring{position:relative;width:84px;height:84px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring svg circle:last-child{transition:stroke-dashoffset .65s cubic-bezier(.22,.8,.25,1)}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font:500 16px 'JetBrains Mono',monospace}
+.head{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+.head h4{margin:0;font-size:22px}
+.head p{margin:0;color:var(--mute);font-size:14px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.stat{border:1px solid rgba(238,123,107,.4);background:linear-gradient(160deg,rgba(238,123,107,.18),rgba(238,123,107,.04));border-radius:16px;padding:14px}
+.stat small{color:var(--mute);font-size:13px}
+.stat div{font:500 28px 'JetBrains Mono',monospace}
+.focus{color:var(--mute);font-size:14px;margin:0}
+.list{display:flex;flex-direction:column;gap:10px}
+.ex{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border-radius:14px;border:1px dashed #3a4048;background:linear-gradient(160deg,var(--card2),var(--card));padding:14px 16px;transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .3s,background .3s,opacity .3s;animation:item-enter .42s both;animation-delay:calc(var(--i,0)*35ms)}
+.ex:hover{transform:translateX(4px);border-color:rgba(238,123,107,.45)}
+.ex:active{transform:scale(.99)}
+.ex .box{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #4a515a;display:grid;place-items:center;font-size:12px;color:transparent;transition:background .25s,border-color .25s,color .25s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.ex .name{font-size:15px}
+.ex .name small{display:block;color:var(--mute);font-size:12px}
+.ex .sets{margin-left:auto;font:400 13px 'JetBrains Mono',monospace;color:var(--mute);white-space:nowrap}
+.ex.done{border-style:solid;border-color:rgba(238,123,107,.5);background:var(--tint)}
+.ex.done .box{background:var(--coral);border-color:var(--coral);color:#1a0f0d;transform:scale(1.08)}
+.ex.done .name{text-decoration:line-through;color:var(--mute)}
+.run{padding:8px 4px}
+.run h5{margin:0 0 6px;font-size:20px}
+.run p{color:var(--mute);margin:0 0 10px;max-width:52ch}
+.week{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:50px}
+.week button{border-radius:16px;text-align:left;padding:12px 14px;transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .3s,background .3s,box-shadow .3s;animation:item-enter .5s both;animation-delay:calc(var(--i,0)*45ms)}
+.week button:hover{transform:translateY(-3px);border-color:rgba(238,123,107,.45);box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.week button.selected{border-color:rgba(238,123,107,.5);background:var(--tint)}
+.week button:active{transform:scale(.98)}
+.week small{display:block;color:var(--mute);font:400 12px 'JetBrains Mono',monospace}
+.week .t{margin-top:4px;font-size:14px}
+section{margin-top:56px}
+.about{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.about div{border:1px solid var(--line);border-radius:18px;padding:16px;background:var(--card)}
+.about b{display:block;margin-bottom:4px}
+.about span{color:var(--mute);font-size:14px}
+footer{max-width:1040px;margin:0 auto;padding:24px 20px 40px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--mute);font-size:14px}
+.hero{grid-template-columns:1fr 1.15fr;align-items:center}
+.side{display:flex;flex-direction:column;gap:14px;perspective:900px}
+.stage{position:relative;height:340px;border-radius:28px;border:1px solid var(--line);background:radial-gradient(circle at 50% 55%,rgba(238,123,107,.22),transparent 65%),linear-gradient(160deg,#1a1d22,#0f1114);overflow:hidden;animation:glow 4s ease-in-out infinite}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.today{animation:float 6s ease-in-out infinite}
+.dot{animation:pulse 1.8s infinite}
+.w{display:inline-block;opacity:0;transform:translateY(.7em) rotateX(-70deg);transform-origin:50% 100%;animation:wIn .9s cubic-bezier(.2,.8,.2,1) forwards}
+.hero .lead,.hero .kicker{opacity:0;animation:fade .9s .1s forwards}
+.hero .lead{animation-delay:.8s}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+.tick{overflow:hidden;margin:0 -20px 44px;border-block:1px solid var(--line);padding:12px 0;white-space:nowrap}
+.tick div{display:inline-block;animation:slide 28s linear infinite;font:400 14px 'JetBrains Mono',monospace;color:var(--mute)}
+.tick i{color:var(--coral);font-style:normal;margin:0 18px}
+@keyframes wIn{to{opacity:1;transform:none}}
+@keyframes fade{to{opacity:1}}
+@keyframes slide{to{transform:translateX(-50%)}}
+@keyframes float{50%{transform:translateY(-6px) rotateX(3deg)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(238,123,107,.7)}100%{box-shadow:0 0 0 10px rgba(238,123,107,0)}}
+@keyframes glow{50%{box-shadow:0 0 50px rgba(238,123,107,.22)}}
+@keyframes item-enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.w,.hero .lead,.hero .kicker{animation:none;opacity:1;transform:none}.rv{opacity:1;transform:none}.tick div,.today,.stage,.dot,.ex,.week button{animation:none}.day,.panel,.ex,.ex .box,.week button,.ring svg circle:last-child{transition:none}}
+@media(max-width:820px){.hero,.panel,.about{grid-template-columns:1fr}.stage{height:280px}nav a:not(.logo):not(.hub){display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="#top">SV.</a>
+  <a href="#about">About</a><a href="#schedule">Schedule</a><a href="#timers">Timers</a>
+  <a class="hub" href="index.html">Back to Hub</a>
+</nav>
+<main id="top">
+  <div class="hero">
+    <div>
+      <div class="kicker"><span class="dot"></span>Personal training dashboard</div>
+      <h1 id="h1">My Hybrid Training Routine</h1>
+      <p class="lead">Five focused training days, balanced with running and strength work. Follow the schedule, track each session, and keep your progress consistent.</p>
     </div>
-    <div class="page">
-      <header class="site-nav">
-        <a href="index.html" class="brand">SV<span>.</span></a>
-        <ul>
-          <li><a href="#about">About</a></li>
-          <li><a href="#week-overview">Schedule</a></li>
-          <li><a href="#timers">Timers</a></li>
-        </ul>
-        <a href="index.html" class="back-link">Back to Hub</a>
-      </header>
+    <div class="side"><div class="stage"><canvas id="gl" aria-hidden="true"></canvas></div>
+    <div class="card today">
+      <div class="kicker">Today</div>
+      <h2>Friday, December 18, 2026</h2>
+      <div class="row" style="margin-top:14px"><span class="sub">Gym subscription</span><span class="pill">No subscription · <b>add in Billing</b></span></div>
+    </div></div>
+  </div>
+  <div class="tick" aria-hidden="true"><div>Upper body<i>●</i>Easy run<i>●</i>Push<i>●</i>Pull<i>●</i>Lower body<i>●</i>Tempo run<i>●</i>Long run<i>●</i>Upper body<i>●</i>Easy run<i>●</i>Push<i>●</i>Pull<i>●</i>Lower body<i>●</i>Tempo run<i>●</i>Long run<i>●</i></div></div>
 
-      <section class="hero" id="about">
-        <p class="hero-eyebrow">Personal training dashboard</p>
-        <h1>My Hybrid Training Routine</h1>
-        <p>
-          I hid the button yet you still found it. Well since you're here, feel free to checkout my training routine. I train 5 days a week, with a mix of running and weightlifting. This is my personal dashboard to track and review my workout sessions.
-        </p>
-      </section>
+  <section id="schedule" style="margin-top:0">
+    <div class="kicker"><span class="dot"></span>Workout schedule</div>
+    <h3 class="sec">Sunday through Saturday</h3>
+    <div class="days" id="days" role="tablist" aria-label="Day of week"></div>
+    <div class="panel card" id="panel"></div>
+    <div class="week" id="week"></div>
+  </section>
 
-      <section class="info-grid">
-        <div class="info-card">
-          <div class="info-label">What day is it?</div>
-          <div class="info-value" id="today-date"></div>
-          <div class="info-subtext" id="today-day"></div>
-        </div>
-        <div class="info-card">
-          <div class="info-label">Gym subscription</div>
-          <div class="info-value" id="subscription-paid"></div>
-          <div class="info-subtext" id="subscription-countdown"></div>
-        </div>
-      </section>
-
-      <section class="dashboard-grid" id="timers">
-        <div class="dashboard-card" id="rest-card" style="display: none">
-          <div class="dashboard-card__head">
-            <div class="dashboard-card__title">Rest timer</div>
-            <div class="dashboard-card__badge" id="rest-duration-badge">2 min</div>
-          </div>
-          <div class="dashboard-card__value" id="rest-timer">02:00</div>
-          <div class="dashboard-card__actions">
-            <button class="btn btn-primary" id="rest-start">Start</button>
-            <button class="btn" id="rest-pause">Pause</button>
-            <button class="btn" id="rest-reset">Reset</button>
-          </div>
-          <div class="dashboard-card__meta" id="rest-status">
-            Ready for your next set.
-          </div>
-        </div>
-
-        <div class="dashboard-card">
-          <div class="dashboard-card__head">
-            <div class="dashboard-card__title">Gym duration</div>
-            <div class="dashboard-card__badge" id="stopwatch-status">Ready</div>
-          </div>
-          <div class="dashboard-card__value" id="stopwatch-display">
-            00:00:00
-          </div>
-          <div class="dashboard-card__actions">
-            <button class="btn btn-primary" id="stopwatch-toggle">Start</button>
-            <button class="btn" id="stopwatch-reset">Reset</button>
-          </div>
-          <div class="dashboard-card__meta" id="stopwatch-notes"></div>
-        </div>
-      </section>
-
-      <section class="day-card">
-        <div class="day-head" id="week-overview">
-          <div class="day-name">Weekly overview</div>
-          <div class="day-label">Workout Schedule</div>
-        </div>
-        <div class="overview-list" id="overview-list">
-          <a class="overview-item" href="#sunday">
-            <strong>Sunday</strong>
-            <span>Long run</span>
-          </a>
-          <a class="overview-item" href="#monday">
-            <strong>Monday</strong>
-            <span>Upper body</span>
-          </a>
-          <a class="overview-item" href="#tuesday">
-            <strong>Tuesday</strong>
-            <span>Easy run</span>
-          </a>
-          <a class="overview-item" href="#wednesday">
-            <strong>Wednesday</strong>
-            <span>Chest, shoulders, triceps</span>
-          </a>
-          <a class="overview-item" href="#thursday">
-            <strong>Thursday</strong>
-            <span>Back, biceps</span>
-          </a>
-          <a class="overview-item" href="#friday">
-            <strong>Friday</strong>
-            <span>Lower body</span>
-          </a>
-          <a class="overview-item" href="#saturday">
-            <strong>Saturday</strong>
-            <span>Tempo/interval run</span>
-          </a>
-        </div>
-      </section>
-
-      <section class="day-card" id="sunday"></section>
-      <section class="day-card" id="monday"></section>
-      <section class="day-card" id="tuesday"></section>
-      <section class="day-card" id="wednesday"></section>
-      <section class="day-card" id="thursday"></section>
-      <section class="day-card" id="friday"></section>
-      <section class="day-card" id="saturday"></section>
-
-      <footer>
-        <span>© 2026 Seung Vannet</span>
-        <span>Phnom Penh, Cambodia</span>
-        <a href="index.html">Back to Hub</a>
-      </footer>
+  <section id="timers">
+    <div class="card timer" style="max-width:420px">
+      <div class="kicker"><span class="dot"></span>Gym duration</div>
+      <div class="clock" id="clock">00:00:00</div>
+      <div class="sub mono" id="state" style="color:var(--mute);font-size:13px">Ready</div>
+      <div class="btns" style="margin-top:14px"><button class="go" id="start">Start</button><button id="reset">Reset</button></div>
     </div>
-
-    <script src="supabase-config.js"></script>
-    <script>
-      const TODAY_ISO = localDateISO();
-      let apiData = null;
-
-      const overviewLinks = document.querySelectorAll(".overview-item");
-      const dayCards = document.querySelectorAll(".day-card[id]");
-      let activeHighlightId = null;
-
-      const todayDateEl = document.getElementById("today-date");
-      const todayDayEl = document.getElementById("today-day");
-      const subscriptionPaidEl = document.getElementById("subscription-paid");
-      const subscriptionCountdownEl = document.getElementById(
-        "subscription-countdown",
-      );
-
-      const restTimerEl = document.getElementById("rest-timer");
-      const restStatusEl = document.getElementById("rest-status");
-      const restStartBtn = document.getElementById("rest-start");
-      const restPauseBtn = document.getElementById("rest-pause");
-      const restResetBtn = document.getElementById("rest-reset");
-      const restCardEl = document.getElementById("rest-card");
-
-      const stopwatchDisplayEl = document.getElementById("stopwatch-display");
-      const stopwatchStatusEl = document.getElementById("stopwatch-status");
-      const stopwatchNotesEl = document.getElementById("stopwatch-notes");
-      const stopwatchToggleBtn = document.getElementById("stopwatch-toggle");
-      const stopwatchResetBtn = document.getElementById("stopwatch-reset");
-
-      const weekGridEl = document.getElementById("week-grid");
-
-      const workoutState = {
-        restRemaining: 120,
-        restRunning: false,
-        restStartedAt: null,
-        restTargetAt: null,
-        restTimerId: null,
-        stopwatchRunning: false,
-        stopwatchStartedAt: null,
-        stopwatchElapsedMs: 0,
-        stopwatchTimerId: null,
-      };
-
-      const storageKeys = {
-        rest: "workout-rest-state",
-        stopwatch: "workout-stopwatch-state",
-      };
-
-      const renderSchedule = (schedule) => {
-        schedule.forEach((day) => {
-          const card = document.getElementById(day.slug);
-          if (!card) return;
-
-          const exercises = day.exercises || [];
-          const exerciseRows = exercises
-            .map(
-              (ex) => `
-                <tr data-eid="${ex.id}">
-                  <td>${ex.name}</td>
-                  <td>${ex.target_area}</td>
-                  <td>${ex.sets_reps}</td>
-                </tr>`,
-            )
-            .join("");
-          const mobileItems = exercises
-            .map(
-              (ex) => `
-                <div class="mobile-item${ex.is_done ? " is-complete" : ""}" data-eid="${ex.id}">
-                  <div>
-                    <strong>${ex.name}</strong>
-                    <span>Target: ${ex.target_area} · ${ex.sets_reps}</span>
-                  </div>
-                </div>`,
-            )
-            .join("");
-          const workoutTable = exercises.length
-            ? `
-              <table>
-                <thead>
-                  <tr><th>Exercise</th><th>Target Area</th><th>Sets x Reps</th></tr>
-                </thead>
-                <tbody>${exerciseRows}</tbody>
-              </table>
-              <div class="mobile-only">${mobileItems}</div>`
-            : `<p class="note">${day.note}</p>`;
-
-          card.innerHTML = `
-            <div class="day-head">
-              <div class="day-name">${day.title}</div>
-              <div class="day-label">${day.time_label}</div>
-            </div>
-            <div class="day-meta">${day.meta}</div>
-            ${workoutTable}`;
-        });
-      };
-
-      const clearHighlights = () => {
-        dayCards.forEach((card) => card.classList.remove("is-highlighted"));
-      };
-
-      const triggerHighlight = (targetId) => {
-        const targetCard = document.getElementById(targetId);
-        if (!targetCard) return;
-
-        clearHighlights();
-        targetCard.classList.add("is-highlighted");
-
-        window.setTimeout(() => {
-          targetCard.classList.remove("is-highlighted");
-        }, 3200);
-      };
-
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-
-            if (activeHighlightId && entry.target.id === activeHighlightId) {
-              triggerHighlight(entry.target.id);
-              activeHighlightId = null;
-            }
-          });
-        },
-        {
-          threshold: 0.2,
-          rootMargin: "-6% 0px -18% 0px",
-        },
-      );
-
-      dayCards.forEach((card) => observer.observe(card));
-
-      const moveRestTimerCard = (targetId) => {
-        if (!restCardEl) return;
-        const targetCard = document.getElementById(targetId);
-        if (!targetCard) return;
-
-        restCardEl.style.display = "block";
-        targetCard.insertAdjacentElement("afterend", restCardEl);
-        restCardEl.classList.add("rest-card--inserted");
-      };
-
-      overviewLinks.forEach((link) => {
-        link.addEventListener("click", (event) => {
-          const href = link.getAttribute("href");
-          if (!href || !href.startsWith("#")) return;
-
-          const targetId = href.slice(1);
-          event.preventDefault();
-          history.pushState(null, "", href);
-          clearHighlights();
-          activeHighlightId = targetId;
-          moveRestTimerCard(targetId);
-
-          document.getElementById(targetId)?.scrollIntoView({
-            behavior: "smooth",
-            block: "start",
-          });
-        });
-      });
-
-      const syncRestCardWithHash = () => {
-        const currentHash = window.location.hash.slice(1);
-        if (currentHash) {
-          moveRestTimerCard(currentHash);
-        } else {
-          restCardEl.style.display = "none";
-          restCardEl.classList.remove("rest-card--inserted");
-        }
-      };
-
-      window.addEventListener("popstate", syncRestCardWithHash);
-
-      const updateStatusInfo = (sub) => {
-        if (todayDateEl) {
-          const today = new Date();
-          todayDateEl.textContent = today.toLocaleDateString("en-US", {
-            weekday: "long",
-            month: "long",
-            day: "numeric",
-            year: "numeric",
-          });
-        }
-
-        if (todayDayEl) {
-          const today = new Date();
-          todayDayEl.textContent = today.toLocaleDateString("en-US", {
-            weekday: "short",
-          });
-        }
-
-        if (subscriptionPaidEl && subscriptionCountdownEl) {
-          if (sub && sub.days_left > 0) {
-            const paidDate = new Date(`${sub.paid_date}T00:00:00`);
-            const expiresAt = new Date(`${sub.expires_at}T00:00:00`);
-
-            subscriptionPaidEl.textContent = `Paid ${paidDate.toLocaleDateString(
-              "en-US",
-              {
-                month: "short",
-                day: "numeric",
-                year: "numeric",
-              },
-            )}`;
-            const expiryText = `Expires ${expiresAt.toLocaleDateString("en-US", {
-              month: "short",
-              day: "numeric",
-              year: "numeric",
-            })}`;
-
-            if (window.matchMedia("(max-width: 720px)").matches) {
-              subscriptionCountdownEl.innerHTML = `
-                <span class="countdown-line">${sub.days_passed} days passed</span>
-                <span class="countdown-line">${sub.days_left} days left • ${expiryText}</span>
-              `;
-            } else {
-              subscriptionCountdownEl.textContent = `${sub.days_passed} days passed • ${sub.days_left} days left • ${expiryText}`;
-            }
-          } else {
-            subscriptionPaidEl.textContent = "No subscription";
-            subscriptionCountdownEl.textContent = "No active gym membership";
-          }
-        }
-      };
-
-      const updateMobileExerciseText = () => {
-        const isMobile = window.matchMedia("(max-width: 720px)").matches;
-
-        document.querySelectorAll(".mobile-item span").forEach((span) => {
-          if (!span.dataset.originalText) {
-            span.dataset.originalText = span.textContent;
-          }
-
-          if (!isMobile) {
-            span.textContent = span.dataset.originalText;
-            return;
-          }
-
-          const separatorIndex = span.dataset.originalText.indexOf(" · ");
-          if (separatorIndex !== -1) {
-            span.textContent = span.dataset.originalText.slice(
-              0,
-              separatorIndex,
-            );
-          }
-        });
-      };
-
-      const syncExerciseCheckboxes = async (eid, checked) => {
-        document
-          .querySelectorAll(`.exercise-check[data-eid="${eid}"]`)
-          .forEach((el) => {
-            el.checked = checked;
-          });
-        document
-          .querySelectorAll(
-            `tr[data-eid="${eid}"], .mobile-item[data-eid="${eid}"]`,
-          )
-          .forEach((el) => {
-            el.classList.toggle("is-complete", checked);
-          });
-        try {
-          await logWorkoutExercise(eid, TODAY_ISO, checked ? 1 : 0);
-        } catch (err) {
-          console.error(err);
-        }
-      };
-
-      const addExerciseCheckboxes = (schedule) => {
-        const doneById = {};
-        schedule.forEach((day) => {
-          (day.exercises || []).forEach((ex) => {
-            doneById[String(ex.id)] = Boolean(ex.is_done);
-          });
-        });
-
-        document.querySelectorAll(".day-card table").forEach((table) => {
-          table.querySelectorAll("tbody tr").forEach((row) => {
-            const eid = row.getAttribute("data-eid");
-            const label = row.children[0]?.textContent?.trim() || "exercise";
-            const isDone = Boolean(doneById[eid]);
-            row.classList.add("has-checkline");
-            row.classList.toggle("is-complete", isDone);
-            row.style.position = "relative";
-
-            const lastCell = row.querySelector("td:last-child");
-            if (!lastCell) return;
-            lastCell.style.position = "relative";
-
-            const checkboxOverlay = document.createElement("div");
-            checkboxOverlay.className = "exercise-checkbox-overlay";
-            const checkbox = document.createElement("input");
-            checkbox.type = "checkbox";
-            checkbox.className = "exercise-check";
-            checkbox.setAttribute("data-eid", eid);
-            checkbox.checked = isDone;
-            checkbox.setAttribute("aria-label", `Mark ${label} as done`);
-            checkbox.addEventListener("change", () => {
-              syncExerciseCheckboxes(eid, checkbox.checked);
-            });
-            checkboxOverlay.appendChild(checkbox);
-            lastCell.appendChild(checkboxOverlay);
-          });
-        });
-
-        document
-          .querySelectorAll(".mobile-only .mobile-item")
-          .forEach((item) => {
-            if (item.querySelector(".mobile-item__check")) return;
-
-            const eid = item.getAttribute("data-eid");
-            const isDone = Boolean(doneById[eid]);
-            const label =
-              item.querySelector("strong")?.textContent?.trim() || "exercise";
-            const checkWrap = document.createElement("div");
-            checkWrap.className = "mobile-item__check";
-            const checkbox = document.createElement("input");
-            checkbox.type = "checkbox";
-            checkbox.className = "exercise-check";
-            checkbox.setAttribute("data-eid", eid);
-            checkbox.checked = isDone;
-            checkbox.setAttribute("aria-label", `Mark ${label} as done`);
-            checkbox.addEventListener("change", () => {
-              syncExerciseCheckboxes(eid, checkbox.checked);
-            });
-            checkWrap.appendChild(checkbox);
-            item.appendChild(checkWrap);
-          });
-      };
-
-      const formatTimeValue = (value) => String(value).padStart(2, "0");
-
-      const formatClock = (seconds) => {
-        const safeSeconds = Math.max(0, seconds);
-        const minutes = Math.floor(safeSeconds / 60);
-        const remainingSeconds = safeSeconds % 60;
-        return `${formatTimeValue(minutes)}:${formatTimeValue(remainingSeconds)}`;
-      };
-
-      const formatStopwatchTime = (milliseconds) => {
-        const totalSeconds = Math.max(0, Math.floor(milliseconds / 1000));
-        const hours = Math.floor(totalSeconds / 3600);
-        const minutes = Math.floor((totalSeconds % 3600) / 60);
-        const seconds = totalSeconds % 60;
-        return `${formatTimeValue(hours)}:${formatTimeValue(minutes)}:${formatTimeValue(seconds)}`;
-      };
-
-      const renderRestTimer = () => {
-        if (!workoutState.restRunning && workoutState.restTargetAt) {
-          const now = Date.now();
-          const remaining = Math.max(
-            0,
-            Math.ceil((workoutState.restTargetAt - now) / 1000),
-          );
-          workoutState.restRemaining = remaining;
-          workoutState.restTargetAt = null;
-        }
-
-        if (workoutState.restRunning && workoutState.restTargetAt) {
-          const now = Date.now();
-          const remaining = Math.max(
-            0,
-            Math.ceil((workoutState.restTargetAt - now) / 1000),
-          );
-          workoutState.restRemaining = remaining;
-        }
-
-        restTimerEl.textContent = formatClock(workoutState.restRemaining);
-        restStartBtn.textContent = workoutState.restRunning
-          ? "Running"
-          : "Start";
-      };
-
-      const startRestTimer = () => {
-        if (workoutState.restRunning) return;
-        workoutState.restRunning = true;
-        workoutState.restTargetAt =
-          Date.now() + workoutState.restRemaining * 1000;
-        restStatusEl.textContent = "Counting down...";
-        renderRestTimer();
-
-        if (workoutState.restTimerId) {
-          clearInterval(workoutState.restTimerId);
-        }
-
-        workoutState.restTimerId = setInterval(() => {
-          if (workoutState.restRunning && workoutState.restTargetAt) {
-            renderRestTimer();
-          }
-        }, 100);
-      };
-
-      const pauseRestTimer = () => {
-        if (!workoutState.restRunning) return;
-        workoutState.restRunning = false;
-        workoutState.restTargetAt = null;
-
-        if (workoutState.restTimerId) {
-          clearInterval(workoutState.restTimerId);
-          workoutState.restTimerId = null;
-        }
-
-        restStatusEl.textContent = "";
-        renderRestTimer();
-      };
-
-      const resetRestTimer = () => {
-        workoutState.restRemaining = parseInt(
-          apiData?.settings?.rest_duration_sec || "120",
-          10,
-        );
-        workoutState.restRunning = false;
-        workoutState.restTargetAt = null;
-
-        if (workoutState.restTimerId) {
-          clearInterval(workoutState.restTimerId);
-          workoutState.restTimerId = null;
-        }
-
-        restStatusEl.textContent = "Reset for the next round.";
-        renderRestTimer();
-      };
-
-      const startStopwatch = () => {
-        if (workoutState.stopwatchRunning) return;
-
-        workoutState.stopwatchRunning = true;
-        workoutState.stopwatchStartedAt = Date.now();
-        stopwatchStatusEl.textContent = "Live";
-        stopwatchNotesEl.textContent =
-          "Session started — you can stop it when you leave.";
-        stopwatchToggleBtn.textContent = "Stop";
-
-        if (workoutState.stopwatchTimerId) {
-          clearInterval(workoutState.stopwatchTimerId);
-        }
-
-        workoutState.stopwatchTimerId = setInterval(() => {
-          if (
-            workoutState.stopwatchRunning &&
-            workoutState.stopwatchStartedAt
-          ) {
-            const elapsed =
-              workoutState.stopwatchElapsedMs +
-              (Date.now() - workoutState.stopwatchStartedAt);
-            stopwatchDisplayEl.textContent = formatStopwatchTime(elapsed);
-          }
-        }, 100);
-      };
-
-      const stopStopwatch = async () => {
-        if (!workoutState.stopwatchRunning) return;
-
-        if (workoutState.stopwatchTimerId) {
-          clearInterval(workoutState.stopwatchTimerId);
-          workoutState.stopwatchTimerId = null;
-        }
-
-        const elapsedMs =
-          workoutState.stopwatchElapsedMs +
-          (Date.now() - workoutState.stopwatchStartedAt);
-        workoutState.stopwatchElapsedMs = elapsedMs;
-        workoutState.stopwatchRunning = false;
-        workoutState.stopwatchStartedAt = null;
-        stopwatchStatusEl.textContent = "Saved";
-        stopwatchDisplayEl.textContent = formatStopwatchTime(elapsedMs);
-        const startedAt = new Date(Date.now() - elapsedMs);
-        const endedAt = new Date();
-        stopwatchNotesEl.textContent = `Session saved • ${formatStopwatchTime(elapsedMs)} total.`;
-        stopwatchToggleBtn.textContent = "Start";
-
-        try {
-          await createWorkoutSession({
-            session_date: localDateISO(startedAt),
-            started_at: startedAt.toISOString(),
-            ended_at: endedAt.toISOString(),
-            duration_ms: elapsedMs,
-          });
-          apiData = await fetchWorkoutData(TODAY_ISO);
-          renderWeekDashboard(apiData.sessions);
-        } catch (err) {
-          console.error(err);
-        }
-      };
-
-      const resetStopwatch = () => {
-        if (workoutState.stopwatchRunning) {
-          clearInterval(workoutState.stopwatchTimerId);
-          workoutState.stopwatchTimerId = null;
-        }
-        workoutState.stopwatchRunning = false;
-        workoutState.stopwatchStartedAt = null;
-        workoutState.stopwatchElapsedMs = 0;
-        stopwatchDisplayEl.textContent = "00:00:00";
-        stopwatchStatusEl.textContent = "Ready";
-        stopwatchNotesEl.textContent = "";
-        stopwatchToggleBtn.textContent = "Start";
-      };
-
-      const formatHours = (milliseconds) => {
-        const totalMinutes = Math.round(milliseconds / 60000);
-        const hours = Math.floor(totalMinutes / 60);
-        const minutes = totalMinutes % 60;
-        if (hours === 0) return `${minutes}m`;
-        if (minutes === 0) return `${hours}h`;
-        return `${hours}h ${minutes}m`;
-      };
-
-      const formatDayNote = (dateTime) => {
-        return new Date(dateTime).toLocaleTimeString("en-US", {
-          hour: "numeric",
-          minute: "2-digit",
-        });
-      };
-
-      const renderWeekDashboard = (sessions = []) => {
-        if (!weekGridEl) return;
-        const now = new Date();
-        const weekStart = new Date(now);
-        weekStart.setDate(now.getDate() - ((now.getDay() + 6) % 7));
-        weekStart.setHours(0, 0, 0, 0);
-
-        const days = Array.from({ length: 7 }, (_, index) => {
-          const day = new Date(weekStart);
-          day.setDate(weekStart.getDate() + index);
-          return day;
-        });
-
-        weekGridEl.innerHTML = days
-          .map((day) => {
-            const key = localDateISO(day);
-            const daySessions = sessions.filter(
-              (session) => session.session_date === key,
-            );
-            const totalMs = daySessions.reduce(
-              (sum, session) => sum + (session.duration_ms || 0),
-              0,
-            );
-            const noteText = daySessions.length
-              ? daySessions
-                  .map(
-                    (session) =>
-                      `${formatDayNote(session.started_at)} → ${formatDayNote(session.endedAt || session.ended_at)}`,
-                  )
-                  .join(" • ")
-              : "No session yet";
-            const isToday = day.toDateString() === new Date().toDateString();
-
-            return `
-              <div class="week-day ${isToday ? "is-today" : ""}">
-                <div class="week-day__label">${day.toLocaleDateString("en-US", { weekday: "short" })}</div>
-                <div class="week-day__hours">${formatHours(totalMs)}</div>
-                <div class="week-day__notes">${noteText}</div>
-              </div>
-            `;
-          })
-          .join("");
-      };
-
-      restStartBtn.addEventListener("click", startRestTimer);
-      restPauseBtn.addEventListener("click", pauseRestTimer);
-      restResetBtn.addEventListener("click", resetRestTimer);
-      stopwatchToggleBtn.addEventListener("click", () => {
-        if (workoutState.stopwatchRunning) {
-          stopStopwatch();
-        } else {
-          startStopwatch();
-        }
-      });
-      stopwatchResetBtn.addEventListener("click", resetStopwatch);
-
-      const restoreSavedState = () => {
-        try {
-          const savedRest = JSON.parse(
-            localStorage.getItem(storageKeys.rest) || "null",
-          );
-          if (savedRest) {
-            workoutState.restRemaining = savedRest.restRemaining || 120;
-            workoutState.restRunning = Boolean(savedRest.restRunning);
-            workoutState.restTargetAt = savedRest.restTargetAt || null;
-          }
-          const savedStopwatch = JSON.parse(
-            localStorage.getItem(storageKeys.stopwatch) || "null",
-          );
-          if (savedStopwatch) {
-            workoutState.stopwatchRunning = Boolean(
-              savedStopwatch.stopwatchRunning,
-            );
-            workoutState.stopwatchStartedAt =
-              savedStopwatch.stopwatchStartedAt || null;
-            workoutState.stopwatchElapsedMs =
-              savedStopwatch.stopwatchElapsedMs || 0;
-          }
-        } catch (error) {
-          console.error(error);
-        }
-      };
-
-      const syncStateToStorage = () => {
-        localStorage.setItem(storageKeys.rest, JSON.stringify(workoutState));
-        localStorage.setItem(
-          storageKeys.stopwatch,
-          JSON.stringify(workoutState),
-        );
-      };
-
-      const refreshTimers = () => {
-        if (workoutState.restRunning && workoutState.restTargetAt) {
-          renderRestTimer();
-        }
-
-        if (workoutState.stopwatchRunning && workoutState.stopwatchStartedAt) {
-          const elapsed =
-            workoutState.stopwatchElapsedMs +
-            (Date.now() - workoutState.stopwatchStartedAt);
-          stopwatchDisplayEl.textContent = formatStopwatchTime(elapsed);
-        }
-      };
-
-      const initializeDashboard = () => {
-        restoreSavedState();
-        renderRestTimer();
-
-        if (workoutState.stopwatchTimerId) {
-          clearInterval(workoutState.stopwatchTimerId);
-          workoutState.stopwatchTimerId = null;
-        }
-        if (workoutState.restTimerId) {
-          clearInterval(workoutState.restTimerId);
-          workoutState.restTimerId = null;
-        }
-
-        if (workoutState.stopwatchRunning) {
-          stopwatchStatusEl.textContent = "Live";
-          stopwatchToggleBtn.textContent = "Stop";
-          stopwatchNotesEl.textContent =
-            "Session resumed from your last visit.";
-          const elapsedNow =
-            workoutState.stopwatchElapsedMs +
-            (Date.now() - workoutState.stopwatchStartedAt);
-          stopwatchDisplayEl.textContent = formatStopwatchTime(elapsedNow);
-          workoutState.stopwatchTimerId = window.setInterval(() => {
-            if (
-              workoutState.stopwatchRunning &&
-              workoutState.stopwatchStartedAt
-            ) {
-              const liveElapsed =
-                workoutState.stopwatchElapsedMs +
-                (Date.now() - workoutState.stopwatchStartedAt);
-              stopwatchDisplayEl.textContent = formatStopwatchTime(liveElapsed);
-            }
-          }, 100);
-        } else {
-          stopwatchDisplayEl.textContent = formatStopwatchTime(
-            workoutState.stopwatchElapsedMs,
-          );
-        }
-
-        if (workoutState.restRunning && workoutState.restTargetAt) {
-          workoutState.restTimerId = window.setInterval(() => {
-            if (workoutState.restRunning && workoutState.restTargetAt) {
-              renderRestTimer();
-            }
-          }, 100);
-        }
-
-        renderWeekDashboard(apiData?.sessions || []);
-      };
-
-      const bootstrap = async () => {
-        updateStatusInfo(null);
-        try {
-          apiData = await fetchWorkoutData(TODAY_ISO);
-        } catch (err) {
-          document.querySelector(".hero p").textContent =
-            err.message === "SUPABASE_NOT_CONFIGURED"
-              ? "Setup needed: add your Supabase URL & key in supabase-config.js."
-              : "Could not load workout data.";
-          return;
-        }
-
-        const restSec = parseInt(
-          apiData.settings?.rest_duration_sec || "120",
-          10,
-        );
-        if (!localStorage.getItem(storageKeys.rest)) {
-          workoutState.restRemaining = restSec;
-        }
-        const badge = document.getElementById("rest-duration-badge");
-        if (badge) {
-          badge.textContent =
-            restSec >= 60 ? `${Math.round(restSec / 60)} min` : `${restSec}s`;
-        }
-
-        renderSchedule(apiData.schedule);
-        addExerciseCheckboxes(apiData.schedule);
-        updateStatusInfo(apiData.subscription);
-        updateMobileExerciseText();
-        initializeDashboard();
-
-        setInterval(() => updateStatusInfo(apiData?.subscription), 60000);
-        setInterval(syncStateToStorage, 1000);
-        setInterval(refreshTimers, 1000);
-        window.addEventListener("resize", () => {
-          updateMobileExerciseText();
-          updateStatusInfo(apiData?.subscription);
-        });
-
-        if (window.location.hash) {
-          const initialId = window.location.hash.slice(1);
-          activeHighlightId = initialId;
-          moveRestTimerCard(initialId);
-          window.setTimeout(() => {
-            document.getElementById(initialId)?.scrollIntoView({
-              behavior: "smooth",
-              block: "start",
-            });
-          }, 80);
-        }
-      };
-
-      bootstrap();
-    </script>
-    <script src="transitions.js"></script>
-  </body>
+  </section>
+
+  <section id="about">
+    <div class="kicker"><span class="dot"></span>About</div>
+    <h3 class="sec">How the week works</h3>
+    <div class="about">
+      <div><b>3 runs</b><span>Easy, tempo or interval, and one long run to build endurance.</span></div>
+      <div><b>4 gym days</b><span>Upper body, push, pull and lower body, 3:00–5:00 PM.</span></div>
+      <div><b>Track it</b><span>Tick each exercise as you finish it and watch the ring fill.</span></div>
+    </div>
+  </section>
+</main>
+<footer><span>© 2026 Seung Vannet</span><span>Phnom Penh, Cambodia</span><a href="index.html">Back to Hub</a></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const W=[
+{n:'Sunday',t:'Long run',time:'Anytime, full free day',run:'6 km at the same easy pace as an easy run, just longer. Builds endurance and stamina over time rather than speed.',tag:'Easy pace, longest run of the week.'},
+{n:'Monday',t:'Upper Body',time:'3:00-5:00 PM',f:'Upper chest, shoulders, back, rear delts, biceps',ex:[['Incline Dumbbell Press','Upper chest','3 x 10-12'],['Dumbbell Lateral Raise','Shoulders','3 x 12-15'],['Cable Row or Dumbbell Row','Back thickness','3 x 10-12'],['Face Pull','Rear delts','3 x 15'],['Barbell or Dumbbell Curl','Biceps','3 x 10-12']]},
+{n:'Tuesday',t:'Easy run',time:'3:00-4:00 PM',run:'4 km, slow, conversational pace. You should be able to talk in full sentences. Builds aerobic base and aids recovery.',tag:'Conversational pace.'},
+{n:'Wednesday',t:'Push',time:'3:00-5:00 PM',f:'Chest, shoulders, triceps',ex:[['Barbell or Dumbbell Bench Press','Mid/overall chest','4 x 8-10'],['Incline Dumbbell Press','Upper chest','3 x 10-12'],['Seated Dumbbell Shoulder Press','Front/side shoulders','3 x 8-10'],['Dumbbell Lateral Raise','Side shoulders','3 x 12-15'],['Cable Chest Fly','Inner/mid chest','3 x 12-15'],['Triceps Rope Pushdown','Triceps','3 x 12-15'],['Overhead Dumbbell Triceps Extension','Triceps','2 x 12-15']]},
+{n:'Thursday',t:'Pull',time:'3:00-5:00 PM',f:'Back, rear delts, biceps',ex:[['Lat Pulldown or Pull-ups','Back width','4 x 8-10'],['Barbell or Dumbbell Row','Back thickness','4 x 8-10'],['Seated Cable Row','Mid-back','3 x 10-12'],['Face Pull','Rear delts','3 x 12-15'],['Barbell Curl','Biceps','3 x 10-12'],['Hammer Curl','Biceps + forearm','2 x 12-15']]},
+{n:'Friday',t:'Lower Body',time:'3:00-5:00 PM',f:'Glutes, quads, hamstrings',ex:[['Barbell Hip Thrust','Glutes (primary)','4 x 10-12'],['Bulgarian Split Squat','Glutes, quads','3 x 10-12 each leg'],['Romanian Deadlift','Hamstrings, glutes','3 x 8-10'],['Cable Kickback','Glutes isolated','3 x 12-15']]},
+{n:'Saturday',t:'Tempo / Interval run',time:'Morning, before 12:15 (e.g. 8-9 AM)',run:'5 km. Tempo: comfortably hard, a sustained pace you can hold for 20-40 min. Interval: 6 x 400 m hard with a 90 s easy jog.',tag:'Tempo or interval training.'}
+];
+const done=W.map(d=>d.ex?d.ex.map(()=>false):[]);
+let sel=5;
+const $=id=>document.getElementById(id);
+const L=['S','M','T','W','T','F','S'];
+function ring(p){const r=36,c=2*Math.PI*r;return `<svg width="84" height="84"><circle cx="42" cy="42" r="${r}" fill="none" stroke="#2a2f35" stroke-width="7"/><circle cx="42" cy="42" r="${r}" fill="none" stroke="#ee7b6b" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p)}"/></svg>`}
+function render(){
+  $('days').innerHTML=W.map((d,i)=>`<button class="day${i===sel?' on':''}${i===5?' today':''}" role="tab" aria-selected="${i===sel}" aria-label="${d.n}" data-i="${i}">${L[i]}</button>`).join('');
+  const d=W[sel],p=$('panel');
+  if(d.ex){
+    const n=done[sel].filter(Boolean).length,t=d.ex.length;
+    p.innerHTML=`<div><div class="head"><div class="ring">${ring(n/t)}<span>${n}/${t}</span></div><div><h4>${d.n}: ${d.t}</h4><p>${d.time}</p></div></div>
+    <div class="stats"><div class="stat"><small>Completed</small><div>${n}/${t}</div></div><div class="stat"><small>Exercises</small><div>${t}</div></div></div><p class="focus">${d.f}</p></div>
+    <div class="list">${d.ex.map((e,i)=>`<button class="ex${done[sel][i]?' done':''}" style="--i:${i}" data-e="${i}" aria-pressed="${done[sel][i]}"><span class="box">✓</span><span class="name">${e[0]}<small>${e[1]}</small></span><span class="sets">${e[2]}</span></button>`).join('')}</div>`;
+  } else {
+    p.innerHTML=`<div><div class="head"><div><h4>${d.n}: ${d.t}</h4><p>${d.time}</p></div></div><span class="pill">${d.tag}</span></div><div class="run"><h5>Run plan</h5><p>${d.run}</p></div>`;
+  }
+  $('week').innerHTML=W.map((d,i)=>`<button class="${i===sel?'selected':''}" style="--i:${i}" data-i="${i}"><small>${d.n}</small><div class="t">${d.t}</div></button>`).join('');
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-i]');if(b){const next=+b.dataset.i;if(next===sel){if(b.closest('#week'))$('schedule').scrollIntoView({behavior:RM?'auto':'smooth'});return}const fromWeek=Boolean(b.closest('#week'));if(RM){sel=next;render()}else{const panel=$('panel');panel.classList.add('switching');window.setTimeout(()=>{sel=next;render();panel.classList.remove('switching')},160)}if(fromWeek)$('schedule').scrollIntoView({behavior:RM?'auto':'smooth'});return}
+  const x=e.target.closest('[data-e]');if(x){const ix=+x.dataset.e;done[sel][ix]=!done[sel][ix];render()}
+});
+let s=0,iv=null;
+const fmt=n=>[n/3600|0,(n%3600)/60|0,n%60].map(v=>String(v).padStart(2,'0')).join(':');
+$('start').onclick=()=>{
+  if(iv){clearInterval(iv);iv=null;$('start').textContent='Resume';$('state').textContent='Paused';return}
+  iv=setInterval(()=>{s++;$('clock').textContent=fmt(s)},1000);$('start').textContent='Pause';$('state').textContent='Session running';
+};
+$('reset').onclick=()=>{clearInterval(iv);iv=null;s=0;$('clock').textContent=fmt(0);$('start').textContent='Start';$('state').textContent='Ready'};
+render();
+
+/* hero text + scroll reveal */
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const h1=$('h1');h1.innerHTML=h1.textContent.split(' ').map((w,i)=>`<span class="w" style="animation-delay:${.15+i*.12}s">${w}</span>`).join(' ');
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+ document.querySelectorAll('#schedule,#timers,#about').forEach(el=>{el.classList.add('rv');io.observe(el)})}
+
+/* 3D hero: barbell, orbit rings, particles */
+(function(){
+ if(!window.THREE)return;
+ const cv=$('gl'),box=cv.parentElement;let r;
+ try{r=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true})}catch(e){return}
+ r.setPixelRatio(Math.min(devicePixelRatio,2));
+ const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,.1,100);cam.position.set(0,1,10.5);
+ sc.add(new THREE.AmbientLight(0xffffff,.5));
+ const l1=new THREE.PointLight(0xee7b6b,2.4,50);l1.position.set(5,4,6);sc.add(l1);
+ const l2=new THREE.PointLight(0x6fa8ff,1.8,50);l2.position.set(-6,-2,4);sc.add(l2);
+ const mM=(c,m,ro)=>new THREE.MeshStandardMaterial({color:c,metalness:m,roughness:ro});
+ const metal=mM(0xb4bdc8,.9,.25),coral=mM(0xee7b6b,.35,.4),dark=mM(0x2a2f35,.6,.5);
+ const g=new THREE.Group();sc.add(g);
+ const bar=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,7.2,24),metal);bar.rotation.z=Math.PI/2;g.add(bar);
+ [[1.9,1.5,.3,coral],[2.28,1.2,.24,dark],[2.6,.9,.2,coral]].forEach(([x,rad,th,m])=>[-1,1].forEach(s=>{
+  const p=new THREE.Mesh(new THREE.CylinderGeometry(rad,rad,th,56),m);p.rotation.z=Math.PI/2;p.position.x=s*x;g.add(p);
+  const rim=new THREE.Mesh(new THREE.TorusGeometry(rad*.97,.035,12,72),metal);rim.rotation.y=Math.PI/2;rim.position.set(s*(x+th/2),0,0);g.add(rim);
+ }));
+ [-1,1].forEach(s=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.18,24),dark);c.rotation.z=Math.PI/2;c.position.x=s*3.0;g.add(c)});
+ const halo=new THREE.Mesh(new THREE.IcosahedronGeometry(4.4,1),new THREE.MeshBasicMaterial({color:0xee7b6b,wireframe:true,transparent:true,opacity:.12}));sc.add(halo);
+ const rings=[[3.9,0xee7b6b,1.1,.2],[4.5,0x6fa8ff,-.8,1.2],[3.3,0xf2c14e,.6,2.1]].map(([rad,col,sp,tilt])=>{
+  const m=new THREE.Mesh(new THREE.TorusGeometry(rad,.014,8,160),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.7}));
+  const orb=new THREE.Mesh(new THREE.SphereGeometry(.09,16,16),new THREE.MeshBasicMaterial({color:col}));orb.position.x=rad;m.add(orb);
+  m.rotation.x=tilt;m.userData={sp};sc.add(m);return m});
+ const N=500,pos=new Float32Array(N*3);
+ for(let i=0;i<N;i++){const a=Math.random()*6.283,b=Math.acos(2*Math.random()-1),d=3.5+Math.random()*4;pos[i*3]=d*Math.sin(b)*Math.cos(a);pos[i*3+1]=d*Math.cos(b)*.7;pos[i*3+2]=d*Math.sin(b)*Math.sin(a)}
+ const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+ const pts=new THREE.Points(pg,new THREE.PointsMaterial({color:0xf8b4a8,size:.05,transparent:true,opacity:.8}));sc.add(pts);
+ const floor=new THREE.Mesh(new THREE.RingGeometry(1.6,1.75,64),new THREE.MeshBasicMaterial({color:0xee7b6b,transparent:true,opacity:.5,side:THREE.DoubleSide}));
+ floor.rotation.x=Math.PI/2;floor.position.y=-2.5;sc.add(floor);
+ let mx=0,my=0,vis=true;
+ addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1});
+ function size(){const w=box.clientWidth,h=box.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w/h<1.2?13:10.5;cam.updateProjectionMatrix()}
+ new ResizeObserver(size).observe(box);size();
+ if('IntersectionObserver' in window)new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(box);
+ const clk=new THREE.Clock();
+ function frame(){
+  const t=RM?0:clk.getElapsedTime();
+  g.rotation.y=t*.4+mx*.6;g.rotation.x=.28+my*.25;g.rotation.z=Math.sin(t*.8)*.06;
+  g.position.y=Math.sin(t*1.6)*.28;
+  halo.rotation.y=t*.15;halo.rotation.x=t*.1;
+  rings.forEach(m=>{m.rotation.z=t*m.userData.sp});
+  pts.rotation.y=t*.05;
+  const s=1+Math.sin(t*1.6)*.12;floor.scale.set(s,s,1);floor.material.opacity=.35+Math.sin(t*1.6)*.15;
+  l1.position.x=Math.cos(t*.7)*6;l2.position.y=Math.sin(t*.5)*4;
+  if(vis)r.render(sc,cam);
+  if(!RM)requestAnimationFrame(frame);
+ }
+ frame();
+})();
+</script>
+</body>
 </html>
