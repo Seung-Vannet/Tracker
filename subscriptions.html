@@ -156,16 +156,22 @@ function save(){
   try{localStorage.setItem("tracker-subs-tokens",JSON.stringify(S))}catch(e){}
   if(typeof saveSubsState==="function"){saveSubsState(S.subs,S.accts).catch(function(err){console.error(err);});}
 }
-if(typeof fetchSubsState==="function"){
+function syncFromSupabase(){
+  if(typeof fetchSubsState!=="function")return;
   fetchSubsState().then(function(data){
-    if(data&&(data.subs.length||data.accts.length)){
+    if(!data)return;
+    if(data.subs.length||data.accts.length){
       S.subs=data.subs;S.accts=data.accts;
       try{localStorage.setItem("tracker-subs-tokens",JSON.stringify(S))}catch(e){}
       if(typeof renderSubs==="function")renderSubs();
       if(typeof renderAccts==="function")renderAccts();
+    }else if(S.subs.length||S.accts.length){
+      save();
     }
   }).catch(function(err){console.error(err);});
 }
+syncFromSupabase();
+document.addEventListener("visibilitychange",function(){if(!document.hidden)syncFromSupabase();});
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
 function $(id){return document.getElementById(id)}
