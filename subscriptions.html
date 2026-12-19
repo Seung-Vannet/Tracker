@@ -147,11 +147,25 @@ input, select, textarea { width: 100%; border: 1px solid var(--line); border-rad
   </footer>
 </div>
 
+<script src="supabase-config.js"></script>
 <script>
 var CATS=[{id:"claude",name:"Claude",label:"5 hours",ms:5*3600000},{id:"codex",name:"Codex",label:"24 hours",ms:24*3600000},{id:"antigravity",name:"Antigravity",label:"7 days",ms:7*86400000}];
 var S={subs:[],accts:[],tab:"claude"};
 try{var raw=localStorage.getItem("tracker-subs-tokens");if(raw){var p=JSON.parse(raw);if(p&&p.subs&&p.accts){S=p}}}catch(e){}
-function save(){try{localStorage.setItem("tracker-subs-tokens",JSON.stringify(S))}catch(e){}}
+function save(){
+  try{localStorage.setItem("tracker-subs-tokens",JSON.stringify(S))}catch(e){}
+  if(typeof saveSubsState==="function"){saveSubsState(S.subs,S.accts).catch(function(err){console.error(err);});}
+}
+if(typeof fetchSubsState==="function"){
+  fetchSubsState().then(function(data){
+    if(data&&(data.subs.length||data.accts.length)){
+      S.subs=data.subs;S.accts=data.accts;
+      try{localStorage.setItem("tracker-subs-tokens",JSON.stringify(S))}catch(e){}
+      if(typeof renderSubs==="function")renderSubs();
+      if(typeof renderAccts==="function")renderAccts();
+    }
+  }).catch(function(err){console.error(err);});
+}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
 function $(id){return document.getElementById(id)}

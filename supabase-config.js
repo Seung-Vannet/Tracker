@@ -329,3 +329,27 @@ async function fetchDashboardData() {
       : null,
   };
 }
+
+// ── Subscriptions & Token Timers ─────────────────────────────────────────────
+
+async function fetchSubsState() {
+  const rows = await sbFetch('subs_state?id=eq.default');
+  if (!rows || !rows.length) return { subs: [], accts: [] };
+  return {
+    subs: Array.isArray(rows[0].subs) ? rows[0].subs : [],
+    accts: Array.isArray(rows[0].accts) ? rows[0].accts : [],
+  };
+}
+
+async function saveSubsState(subs, accts) {
+  await sbFetch('subs_state?on_conflict=id', {
+    method: 'POST',
+    headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+    body: JSON.stringify({
+      id: 'default',
+      subs: subs || [],
+      accts: accts || [],
+      updated_at: new Date().toISOString(),
+    }),
+  });
+}
