@@ -308,7 +308,7 @@ body.hm-page .pill:hover {
   }
   body.hm-page nav > ul { display: flex; }
   body.hm-page nav { top: 8px; }
-  body.hm-page > .blk.dark:not(.sheet) { padding-top: 96px; }
+  body.hm-page > .blk.dark:not(.sheet) { padding-top: 120px; }
   body nav > ul::-webkit-scrollbar { display: none; }
   body nav > :is(.nav-back, a:last-child:not(.logo)) { grid-column: 2;grid-row: 1; }
   body nav > .nav-label { grid-column: 2;grid-row: 1; }
