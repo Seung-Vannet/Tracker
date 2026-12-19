@@ -130,7 +130,8 @@ input, select, textarea { width: 100%; border: 1px solid var(--line); border-rad
     <div class="stats"><div class="stat"><span>Ready</span><b id="stReady">0</b></div><div class="stat"><span>Waiting</span><b id="stWait">0</b></div></div>
     <div class="expand" id="gForm"><div class="inner">
       <form id="gF">
-        <label>GMAIL<input type="email" name="email" required placeholder="name@gmail.com"></label>
+        <label>ACCOUNT<select name="existing" id="gExisting"><option value="">Create a new Gmail account</option></select></label>
+        <label id="gEmailLabel">GMAIL<input type="email" name="email" required placeholder="name@gmail.com"></label>
         <label>CATEGORY<select name="cat"><option value="claude">Claude (5 hours)</option><option value="codex">Codex (24 hours)</option><option value="antigravity">Antigravity (7 days)</option></select></label>
         <div class="actions"><button type="button" data-close="g">Cancel</button><button class="primary" type="submit">Save</button></div>
       </form>
@@ -214,9 +215,25 @@ function updateTabs(){
   });
 }
 
+/* Reuse an account already added in another token category. */
+function updateAccountChoices(){
+  var select=$("gExisting"),label=$("gEmailLabel"),email=$("gF").email;
+  var current=select.value,seen={};
+  select.innerHTML='<option value="">Create a new Gmail account</option>';
+  S.accts.forEach(function(a){
+    var key=a.email.trim().toLowerCase();
+    if(!key||seen[key])return;seen[key]=true;
+    var option=document.createElement("option");option.value=key;option.textContent=a.email.trim();select.appendChild(option);
+  });
+  if(current&&seen[current])select.value=current;
+  var reuse=!!select.value;
+  label.hidden=reuse;email.required=!reuse;
+}
+$("gExisting").onchange=function(){updateAccountChoices()};
+
 /* accounts */
 function renderAccts(o){
-  o=o||{};updateTabs();
+  o=o||{};updateTabs();updateAccountChoices();
   var el=$("gList"),list=S.accts.filter(function(a){return a.cat===S.tab}),now=Date.now();
   if(o.dir)retrigger(el,o.dir);
   if(!list.length){el.innerHTML='<div class="empty">No Gmail accounts in '+catOf(S.tab).name+' yet. Press Add Gmail.</div>';updateStats();updateChips();return}
@@ -270,7 +287,9 @@ $("subF").onsubmit=function(e){
 $("gF").onsubmit=function(e){
   e.preventDefault();var f=e.target,id=uid(),cat=f.cat.value,dir=null;
   if(cat!==S.tab){dir=catIdx(cat)>catIdx(S.tab)?"fromR":"fromL";S.tab=cat;placeInd()}
-  S.accts.push({id:id,email:f.email.value.trim(),cat:cat,end:null});
+  var email=f.existing.value||f.email.value.trim(),existing=S.accts.filter(function(a){return a.email.trim().toLowerCase()===email.toLowerCase()&&a.cat===cat})[0];
+  if(existing){alert("This Gmail is already added to "+catOf(cat).name+".");return}
+  S.accts.push({id:id,email:email,cat:cat,end:null});
   save();toggle("g",false);f.reset();
   setTimeout(function(){renderAccts({enterId:id,dir:dir})},200);
 };
