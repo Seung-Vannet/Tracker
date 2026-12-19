@@ -151,23 +151,16 @@ input, select, textarea { width: 100%; border: 1px solid var(--line); border-rad
 <script>
 var CATS=[{id:"claude",name:"Claude",label:"5 hours",ms:5*3600000},{id:"codex",name:"Codex",label:"24 hours",ms:24*3600000},{id:"antigravity",name:"Antigravity",label:"7 days",ms:7*86400000}];
 var S={subs:[],accts:[],tab:"claude"};
-try{var raw=localStorage.getItem("tracker-subs-tokens");if(raw){var p=JSON.parse(raw);if(p&&p.subs&&p.accts){S=p}}}catch(e){}
 function save(){
-  try{localStorage.setItem("tracker-subs-tokens",JSON.stringify(S))}catch(e){}
   if(typeof saveSubsState==="function"){saveSubsState(S.subs,S.accts).catch(function(err){console.error(err);});}
 }
 function syncFromSupabase(){
   if(typeof fetchSubsState!=="function")return;
   fetchSubsState().then(function(data){
     if(!data)return;
-    if(data.subs.length||data.accts.length){
-      S.subs=data.subs;S.accts=data.accts;
-      try{localStorage.setItem("tracker-subs-tokens",JSON.stringify(S))}catch(e){}
-      if(typeof renderSubs==="function")renderSubs();
-      if(typeof renderAccts==="function")renderAccts();
-    }else if(S.subs.length||S.accts.length){
-      save();
-    }
+    S.subs=data.subs||[];S.accts=data.accts||[];
+    if(typeof renderSubs==="function")renderSubs();
+    if(typeof renderAccts==="function")renderAccts();
   }).catch(function(err){console.error(err);});
 }
 syncFromSupabase();
@@ -293,8 +286,8 @@ document.addEventListener("click",function(e){
   if(d.tab&&d.tab!==S.tab){var dir=catIdx(d.tab)>catIdx(S.tab)?"fromR":"fromL";S.tab=d.tab;save();placeInd();renderAccts({dir:dir})}
   else if(d.start){var a=S.accts.filter(function(x){return x.id===d.start})[0];a.end=Date.now()+catOf(a.cat).ms;save();renderAccts({popId:a.id})}
   else if(d.stop){var b=S.accts.filter(function(x){return x.id===d.stop})[0];b.end=null;save();renderAccts({popId:b.id})}
-  else if(d.delacct){removeAnimated(d.delacct,function(){S.accts=S.accts.filter(function(x){return x.id!==d.delacct});save();renderAccts()})}
-  else if(d.delsub){removeAnimated(d.delsub,function(){S.subs=S.subs.filter(function(x){return x.id!==d.delsub});save();renderSubs()})}
+  else if(d.delacct){S.accts=S.accts.filter(function(x){return x.id!==d.delacct});save();removeAnimated(d.delacct,function(){renderAccts()})}
+  else if(d.delsub){S.subs=S.subs.filter(function(x){return x.id!==d.delsub});save();removeAnimated(d.delsub,function(){renderSubs()})}
 });
 
 $("subF").onsubmit=function(e){
