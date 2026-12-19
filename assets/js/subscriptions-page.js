@@ -13,6 +13,7 @@ const ui = { addAccount: false, addSubscription: false, custom: null };
 let isSaving = false;
 let isAnimatingRemoval = false;
 let isLoaded = false;
+let isSwitchingProvider = false;
 
 function escapeHtml(value) {
   return String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -55,6 +56,17 @@ function say(text, type = 'error') {
 }
 function clearMessage() { say(''); }
 function cloneState() { return { subs: structuredClone(state.subs), accts: structuredClone(state.accts), tab: state.tab }; }
+function updateWithoutReplay(elements, update) {
+  elements.forEach(element => { if (element) element.dataset.motionIgnore = 'true'; });
+  update();
+}
+function settleBillingMotion() {
+  const hosts = [
+    $('#tokenSummary'), $('#accountList'), $('#accountFormHost'),
+    $('#subscriptionSummary'), $('#subscriptionList'), $('#subscriptionFormHost'),
+  ].filter(Boolean);
+  setTimeout(() => hosts.forEach(element => { element.dataset.motionIgnore = 'true'; }), 700);
+}
 function collapseCustom(key) {
   const shell = $$('.custom-expand').find(el => el.dataset.key === key);
   if (!shell) return;
@@ -98,13 +110,27 @@ function setExpandable(host, content, open) {
 async function commit(next) {
   if (isSaving) return false;
   isSaving = true;
-  page.setAttribute('aria-busy', 'true');
   try {
     await saveSubsState(next.subs, next.accts);
+    const accountsChanged = JSON.stringify(state.accts) !== JSON.stringify(next.accts);
+    const subscriptionsChanged = JSON.stringify(state.subs) !== JSON.stringify(next.subs);
     state.subs = next.subs;
     state.accts = next.accts;
     state.tab = next.tab;
-    render();
+    if (accountsChanged) {
+      updateWithoutReplay([$('#tokenSummary'), $('#providerTabs'), $('#accountList'), $('#accountFormHost')], () => {
+        renderTokenSummary();
+        updateTabCounts();
+        if (ui.addAccount) renderAccountForm();
+        renderAccounts();
+      });
+    }
+    if (subscriptionsChanged) {
+      updateWithoutReplay([$('#subscriptionSummary'), $('#subscriptionList')], () => {
+        renderSubscriptionSummary();
+        renderSubscriptions();
+      });
+    }
     clearMessage();
     return true;
   } catch (error) {
@@ -113,7 +139,6 @@ async function commit(next) {
     return false;
   } finally {
     isSaving = false;
-    page.setAttribute('aria-busy', String(!isLoaded));
   }
 }
 
@@ -152,12 +177,87 @@ function renderTokenSummary() {
 function renderTabs() {
   const counts = providerCounts();
   $('#providerTabs').innerHTML = counts.map(p => `<button type="button" class="provider-tab" role="tab" aria-selected="${p.id === state.tab}" data-action="select-provider" data-provider="${p.id}">${escapeHtml(p.name)}<small>${p.ready} ready</small></button>`).join('');
+  updateTabIndicator();
+}
+
+function updateTabCounts() {
+  const counts = providerCounts();
+  counts.forEach(item => {
+    const button = $(`.provider-tab[data-provider="${item.id}"]`);
+    if (!button) return;
+    const ready = $('small', button);
+    if (ready) ready.textContent = `${item.ready} ready`;
+  });
+}
+
+function updateTabIndicator() {
+  const tabs = $('#providerTabs');
+  if (!tabs) return;
+  requestAnimationFrame(() => {
+    const active = $('.provider-tab[aria-selected="true"]', tabs);
+    if (!active) return;
+    const tabsRect = tabs.getBoundingClientRect();
+    const activeRect = active.getBoundingClientRect();
+    tabs.style.setProperty('--tab-indicator-x', `${activeRect.left - tabsRect.left}px`);
+    tabs.style.setProperty('--tab-indicator-y', `${activeRect.top - tabsRect.top}px`);
+    tabs.style.setProperty('--tab-indicator-width', `${activeRect.width}px`);
+    tabs.style.setProperty('--tab-indicator-height', `${activeRect.height}px`);
+    tabs.classList.add('has-indicator');
+  });
+}
+
+async function switchProvider(nextTab) {
+  if (nextTab === state.tab || isSwitchingProvider) return;
+  isSwitchingProvider = true;
+
+  const tabs = $('#providerTabs');
+  const list = $('#accountList');
+  const formHost = $('#accountFormHost');
+  const currentIndex = PROVIDERS.findIndex(item => item.id === state.tab);
+  const nextIndex = PROVIDERS.findIndex(item => item.id === nextTab);
+  const direction = nextIndex > currentIndex ? 1 : -1;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  try {
+    if (!reduceMotion && list.animate) {
+      const exitAnimation = list.animate(
+        [{ opacity: 1, transform: 'translateX(0)' }, { opacity: 0, transform: `translateX(${-direction * 14}px)` }],
+        { duration: 110, easing: 'ease-in', fill: 'forwards' }
+      );
+      try { await exitAnimation.finished; } catch (_) {}
+      // Clear the exit's forwards fill before animating the replacement list in.
+      exitAnimation.cancel();
+    }
+
+    state.tab = nextTab;
+    ui.custom = null;
+    $$('.provider-tab', tabs).forEach(button => {
+      button.setAttribute('aria-selected', String(button.dataset.provider === nextTab));
+    });
+    updateTabIndicator();
+    updateWithoutReplay([list, formHost], () => {
+      if (ui.addAccount) renderAccountForm();
+      renderAccounts();
+    });
+
+    if (!reduceMotion && list.animate) {
+      try {
+        await list.animate(
+          [{ opacity: 0, transform: `translateX(${direction * 18}px)` }, { opacity: 1, transform: 'translateX(0)' }],
+          { duration: 240, easing: 'cubic-bezier(.22,1,.36,1)' }
+        ).finished;
+      } catch (_) {}
+    }
+  } finally {
+    isSwitchingProvider = false;
+  }
 }
 
 function renderAccountForm() {
   const host = $('#accountFormHost');
   const btn = $('[data-action="toggle-add-account"]');
-  btn?.setAttribute('aria-expanded', String(ui.addAccount));
+  const expanded = String(ui.addAccount);
+  if (btn?.getAttribute('aria-expanded') !== expanded) btn?.setAttribute('aria-expanded', expanded);
   if (!ui.addAccount) { setExpandable(host, '', false); return; }
   const used = new Set(accountsForTab().map(a => String(a.email).trim().toLowerCase()));
   const missing = allKnownEmails().filter(([email]) => !used.has(email));
@@ -185,7 +285,7 @@ function renderAccounts() {
     const startedAt = Number(account.started) || (resetAt - provider(account.cat).duration);
     const customKey = `${account.cat}|${String(account.email).toLowerCase()}`;
     const customOpen = ui.custom === customKey;
-    const customForm = customOpen ? `<form class="custom-timer-form" data-custom-form="${escapeHtml(customKey)}"><label>Hours<input name="hours" type="number" min="0" step="1" inputmode="numeric" placeholder="Hours"></label><label>Minutes<input name="minutes" type="number" min="0" max="59" step="1" inputmode="numeric" placeholder="Minutes"></label><button class="billing-button billing-button-primary" type="submit">Set timer</button><button class="billing-button" type="button" data-action="close-custom">Cancel</button></form>` : '';
+    const customForm = customOpen ? `<form class="custom-timer-form" data-custom-form="${escapeHtml(customKey)}"><label>Days<input name="days" type="number" min="0" step="1" inputmode="numeric" placeholder="Days"></label><label>Hours<input name="hours" type="number" min="0" step="1" inputmode="numeric" placeholder="Hours"></label><label>Minutes<input name="minutes" type="number" min="0" max="59" step="1" inputmode="numeric" placeholder="Minutes"></label><button class="billing-button billing-button-primary" type="submit">Set timer</button><button class="billing-button" type="button" data-action="close-custom">Cancel</button></form>` : '';
     const timerAction = waiting
       ? `<button class="billing-button" type="button" data-action="start-timer" data-email="${email}" data-provider="${category}">Reset timer</button><button class="billing-button billing-button-stop" type="button" data-action="stop-timer" data-email="${email}" data-provider="${category}">Stop timer</button>`
       : `<button class="billing-button billing-button-primary" type="button" data-action="start-timer" data-email="${email}" data-provider="${category}">Start countdown</button>`;
@@ -209,7 +309,8 @@ function renderSubscriptionSummary() {
 function renderSubscriptionForm() {
   const host = $('#subscriptionFormHost');
   const btn = $('[data-action="toggle-sub-form"]');
-  btn?.setAttribute('aria-expanded', String(ui.addSubscription));
+  const expanded = String(ui.addSubscription);
+  if (btn?.getAttribute('aria-expanded') !== expanded) btn?.setAttribute('aria-expanded', expanded);
   if (!ui.addSubscription) { setExpandable(host, '', false); return; }
   const today = new Date();
   const localToday = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
@@ -264,7 +365,13 @@ function updateCountdowns() {
     const pct = end > start ? Math.max(0, Math.min(100, ((now - start) / (end - start)) * 100)) : 0;
     el.style.width = `${pct}%`;
   });
-  if (becameReady && isLoaded) render();
+  if (becameReady && isLoaded) {
+    updateWithoutReplay([$('#tokenSummary'), $('#providerTabs'), $('#accountList')], () => {
+      renderTokenSummary();
+      updateTabCounts();
+      renderAccounts();
+    });
+  }
 }
 
 async function addEmailToProvider(email, targetProvider = state.tab) {
@@ -287,11 +394,11 @@ document.addEventListener('click', async event => {
   if (!button || isSaving || isAnimatingRemoval) return;
   const action = button.dataset.action;
   clearMessage();
-  if (action === 'toggle-add-account') { ui.addAccount = !ui.addAccount; renderAccountForm(); $('[data-action="toggle-add-account"]').setAttribute('aria-expanded', String(ui.addAccount)); }
+  if (action === 'toggle-add-account') { ui.addAccount = !ui.addAccount; renderAccountForm(); }
   else if (action === 'close-account-form') { ui.addAccount = false; renderAccountForm(); }
-  else if (action === 'toggle-sub-form') { ui.addSubscription = !ui.addSubscription; renderSubscriptionForm(); $('[data-action="toggle-sub-form"]').setAttribute('aria-expanded', String(ui.addSubscription)); }
+  else if (action === 'toggle-sub-form') { ui.addSubscription = !ui.addSubscription; renderSubscriptionForm(); }
   else if (action === 'close-sub-form') { ui.addSubscription = false; renderSubscriptionForm(); }
-  else if (action === 'select-provider') { state.tab = button.dataset.provider; ui.custom = null; render(); }
+  else if (action === 'select-provider') await switchProvider(button.dataset.provider);
   else if (action === 'add-existing-email') await addEmailToProvider(button.dataset.email);
   else if (action === 'add-all-emails') {
     const next = cloneState();
@@ -310,10 +417,11 @@ document.addEventListener('click', async event => {
     const account = next.accts.find(a => a.cat === button.dataset.provider && String(a.email).toLowerCase() === button.dataset.email.toLowerCase());
     if (account) {
       account.started = Date.now(); account.end = account.started + provider(account.cat).duration;
+      const entryId = button.closest('.account-entry')?.id;
       button.disabled = true;
-      button.closest('.account-entry')?.classList.add('timer-starting');
       const saved = await commit(next);
-      if (!saved) { button.disabled = false; button.closest('.account-entry')?.classList.remove('timer-starting'); }
+      if (saved) document.getElementById(entryId)?.classList.add('timer-starting');
+      else button.disabled = false;
     }
   }
   else if (action === 'stop-timer') {
@@ -365,10 +473,14 @@ document.addEventListener('submit', async event => {
   } else if (form.matches('[data-custom-form]')) {
     event.preventDefault();
     const data = new FormData(form);
+    const days = Number(data.get('days')) || 0;
     const hours = Number(data.get('hours')) || 0;
     const minutes = Number(data.get('minutes')) || 0;
-    const duration = (hours * 60 + minutes) * 60000;
-    if (duration <= 0 || minutes > 59) { say('Enter a timer duration greater than zero, with minutes from 0 to 59.'); return; }
+    const duration = ((days * 24 + hours) * 60 + minutes) * 60000;
+    if (![days, hours, minutes].every(Number.isInteger) || days < 0 || hours < 0 || minutes < 0 || minutes > 59 || duration <= 0) {
+      say('Enter a duration greater than zero, with whole days and hours and minutes from 0 to 59.');
+      return;
+    }
     const [cat, email] = form.dataset.customForm.split('|');
     const next = cloneState();
     const account = next.accts.find(a => a.cat === cat && String(a.email).toLowerCase() === email);
@@ -388,7 +500,7 @@ async function loadData() {
     state.accts = Array.isArray(data.accts) ? data.accts : [];
     isLoaded = true;
     page.setAttribute('aria-busy', 'false');
-    render(); clearMessage();
+    render(); clearMessage(); settleBillingMotion();
   } catch (error) {
     console.error('Could not load billing data from Supabase:', error);
     isLoaded = false;

@@ -48,12 +48,14 @@ body.sub-page :is(button,a,input,textarea):focus-visible { outline: 2px solid #B
 .provider-summary-row > span { color:var(--text); }
 .provider-summary-row b { color:var(--mut); font-size:11px; font-weight:500; }
 .provider-summary-row small { grid-column:1/-1; color:var(--mut); font:11px var(--font-mono); font-variant-numeric:tabular-nums; }
-.provider-tabs { display:flex; flex-wrap:wrap; gap:7px; margin:0 0 8px; }
-.provider-tab { min-height:44px; padding:8px 13px; border:1px solid var(--line); border-radius:999px; background:transparent; color:var(--mut); font:500 13px var(--font-body); cursor:pointer; transition:background .22s ease,color .22s ease,border-color .22s ease,transform .22s ease; }
+.provider-tabs { position:relative; isolation:isolate; display:flex; flex-wrap:wrap; gap:7px; margin:0 0 8px; }
+.provider-tabs::before { position:absolute; z-index:0; top:0; left:0; width:var(--tab-indicator-width,0); height:var(--tab-indicator-height,0); border:1px solid rgba(186,164,107,.7); border-radius:999px; background:rgba(255,255,255,.09); box-shadow:inset 0 0 0 1px rgba(186,164,107,.12); content:""; opacity:0; pointer-events:none; transform:translate3d(var(--tab-indicator-x,0),var(--tab-indicator-y,0),0); transition:transform .34s cubic-bezier(.22,1,.36,1),width .34s cubic-bezier(.22,1,.36,1),height .22s ease,opacity .16s ease; }
+.provider-tabs.has-indicator::before { opacity:1; }
+.provider-tab { position:relative; z-index:1; min-height:44px; padding:8px 13px; border:1px solid var(--line); border-radius:999px; background:transparent; color:var(--mut); font:600 13px var(--font-body); cursor:pointer; transition:background .22s ease,color .22s ease,border-color .22s ease,transform .22s ease; }
 .provider-tab:hover { border-color:#BAA46B; color:var(--text); }
-.provider-tab[aria-selected="true"] { border-color:rgba(186,164,107,.7); background:rgba(255,255,255,.09); color:#D8CBA8; font-weight:700; box-shadow:inset 0 0 0 1px rgba(186,164,107,.12); }
-.provider-tab:active { transform:scale(.97); }
-.provider-tab small { margin-left:4px; opacity:.8; font-size:11px; }
+.provider-tab[aria-selected="true"] { border-color:transparent; background:transparent; color:#D8CBA8; box-shadow:none; }
+.provider-tab:active { transform:none; }
+.provider-tab small { display:inline-block; width:52px; margin-left:4px; opacity:.8; font-size:11px; text-align:left; }
 .provider-note { padding:10px 0 12px; color:var(--mut); font-size:13px; }
 .provider-note strong { color:#BAA46B; }
 .account-entry { border-top:1px solid var(--line); }

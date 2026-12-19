@@ -76,14 +76,15 @@
       setTimeout(function () { runningText.delete(textNode); animateTextNode(textNode, '', value); }, Math.min(220, i * 12));
     });
   }
-  function markInteractive(root) {
+  function markInteractive(root, quiet) {
     if (!root || root.nodeType !== 1) return;
     var selector = 'button, a, [role="button"], input[type="checkbox"], input[type="radio"], summary';
     if (root.matches(selector)) root.classList.add('motion-target');
     root.querySelectorAll(selector).forEach(function (el) { el.classList.add('motion-target'); });
+    if (quiet) return;
     if (root.matches('.loading-state,.billing-loading')) root.classList.add('motion-shimmer');
     root.querySelectorAll('.loading-state,.billing-loading').forEach(function (el) { el.classList.add('motion-shimmer'); });
-    root.querySelectorAll('.row-actions,.btns,.actions,.days,.week,.provider-tabs,.gmail-picker,.billing-form-grid,.sf,.tabs,.chk').forEach(function (group) {
+    root.querySelectorAll('.row-actions,.btns,.actions,.days,.week,.gmail-picker,.billing-form-grid,.sf,.tabs,.chk').forEach(function (group) {
       group.classList.add('motion-stagger');
       Array.from(group.children).forEach(function (child, i) { child.style.setProperty('--motion-index', Math.min(i, 8)); });
     });
@@ -119,6 +120,7 @@
           target.classList.toggle('motion-busy', target.getAttribute('aria-busy') === 'true');
           target.querySelectorAll('.loading-state,.billing-loading').forEach(function (el) { el.classList.add('motion-shimmer'); });
         }
+        if (record.attributeName === 'aria-selected' && target.matches('.provider-tab')) return;
         if (['aria-selected', 'aria-pressed', 'aria-expanded', 'checked'].includes(record.attributeName)) animateIcon(target);
         return;
       }
@@ -126,13 +128,14 @@
       if (record.addedNodes.length && targetEl) {
         Array.from(record.addedNodes).forEach(function (added) {
           if (added.nodeType === 1) {
-            markInteractive(added);
-            if (!added.matches('.bg-glow,.vt-bg,script,style')) {
+            var quiet = Boolean(closest(targetEl, '[data-motion-ignore]') || closest(added, '[data-motion-ignore]'));
+            markInteractive(added, quiet);
+            if (!quiet && !added.matches('.bg-glow,.vt-bg,script,style')) {
               added.classList.add('motion-focus-stage');
               setTimeout(function () { added.classList.remove('motion-focus-stage'); }, 680);
               animateAddedText(added);
             }
-          } else if (added.nodeType === 3 && added.nodeValue.trim() && targetEl.childElementCount === 0) {
+          } else if (added.nodeType === 3 && added.nodeValue.trim() && targetEl.childElementCount === 0 && !closest(targetEl, '[data-motion-ignore]')) {
             var removed = Array.from(record.removedNodes).filter(function (n) { return n.nodeType === 3; }).map(function (n) { return n.nodeValue; }).join('');
             animateTextNode(added, removed, added.nodeValue);
           }
@@ -157,6 +160,7 @@
     document.addEventListener('click', function (event) {
       var control = closest(event.target, 'button, a[href], [role="button"], summary');
       if (!control || closest(control, 'nav') || reduce || control.disabled) return;
+      if (closest(control, '.provider-tab')) return;
       pulse(control);
       if (control.matches('button,a[href],[role="button"]') && control.animate) control.animate([
         { transform:'scale(1)' }, { transform:'scale(1.075,.94)', offset:.38 }, { transform:'scale(.96,1.04)', offset:.67 }, { transform:'scale(1)' }
