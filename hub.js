@@ -106,9 +106,11 @@
     }
   }
 
-  function renderBilling() {
-    let saved = {};
-    try { saved = JSON.parse(localStorage.getItem('tracker-subs-tokens') || '{}') || {}; } catch (_) {}
+  async function renderBilling() {
+    let saved = { subs: [], accts: [] };
+    if (typeof fetchSubsState === 'function') {
+      try { saved = await fetchSubsState(); } catch (_) {}
+    }
     const subscriptions = Array.isArray(saved.subs) ? saved.subs : [];
     const accounts = Array.isArray(saved.accts) ? saved.accts : [];
     const now = new Date(); now.setHours(0, 0, 0, 0);

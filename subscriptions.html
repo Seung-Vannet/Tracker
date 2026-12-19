@@ -110,10 +110,10 @@ input, select, textarea { width: 100%; border: 1px solid var(--line); border-rad
       <div><div class="label">Billing</div><h2>Subscriptions</h2></div>
       <button class="primary addbtn" id="subBtn" aria-expanded="false"><span class="plus">+</span> Add</button>
     </div>
-    <div class="stats"><div class="stat"><span>Active</span><b id="stActive">0</b></div><div class="stat"><span>Ending soon</span><b id="stSoon">0</b></div></div>
+    <div class="stats"><div class="stat"><span>Active</span><b id="stActive">0</b></div><div class="stat"><span>Ending soon</span><b id="stSoon">0</b></div><div class="stat"><span>Monthly total</span><b id="stTotal">$0</b></div></div>
     <div class="expand" id="subForm"><div class="inner">
       <form id="subF">
-        <label>TITLE<input name="title" required maxlength="60"></label>
+        <div class="row2"><label>TITLE<input name="title" required maxlength="60"></label><label>PRICE ($/MO)<input type="number" name="price" min="0" step="0.01" placeholder="20.00"></label></div>
         <div class="row2"><label>START DATE<input type="date" name="start" required></label><label>END DATE<input type="date" name="end" required></label></div>
         <label>DESCRIPTION<textarea name="desc" rows="2" maxlength="160"></textarea></label>
         <div class="actions"><button type="button" data-close="sub">Cancel</button><button class="primary" type="submit">Save</button></div>
@@ -190,17 +190,18 @@ document.querySelectorAll("[data-close]").forEach(function(b){b.onclick=function
 /* subscriptions */
 function subLeft(s){return Math.round((parseD(s.end).getTime()-today().getTime())/86400000)}
 function renderSubs(enterId){
-  var el=$("subList"),act=0,soon=0;
-  S.subs.forEach(function(s){var l=subLeft(s);if(l>=0)act++;if(l>=0&&l<=7)soon++});
-  $("stActive").textContent=act;$("stSoon").textContent=soon;
+  var el=$("subList"),act=0,soon=0,sum=0;
+  S.subs.forEach(function(s){var l=subLeft(s);if(l>=0){act++;sum+=(Number(s.price)||0)}if(l>=0&&l<=7)soon++});
+  $("stActive").textContent=act;$("stSoon").textContent=soon;$("stTotal").textContent="$"+sum.toFixed(2).replace(/\.00$/,"");
   if(!S.subs.length){el.innerHTML='<div class="empty">No subscriptions yet. Press Add to create one.</div>';updateChips();return}
   var t=today().getTime();
   el.innerHTML=S.subs.map(function(s){
     var a=parseD(s.start).getTime(),b=parseD(s.end).getTime(),left=subLeft(s);
     var total=Math.max(1,Math.round((b-a)/86400000)),pct=Math.min(100,Math.max(0,Math.round((t-a)/((b-a)||1)*100)));
     var cls=left<0?"bad":left<=7?"wait":"ok",txt=left<0?"Expired":left===0?"Ends today":left<=7?"Ending soon":"Active";
+    var priceTxt=(Number(s.price)>0)?" · $"+Number(s.price).toFixed(2).replace(/\.00$/,"")+"/mo":"";
     return '<div class="item'+(s.id===enterId?' enter':'')+'" data-item="'+s.id+'"><div class="info"><div class="name">'+esc(s.title)+'</div>'
-      +'<div class="meta">'+fmt(s.start)+' to '+fmt(s.end)+' · '+total+' days</div>'
+      +'<div class="meta">'+fmt(s.start)+' to '+fmt(s.end)+' · '+total+' days'+priceTxt+'</div>'
       +(s.desc?'<div class="desc">'+esc(s.desc)+'</div>':'')
       +'<span class="badge '+cls+'">'+txt+'</span><div class="bar"><i style="width:'+pct+'%"></i></div></div>'
       +'<div class="days"><b>'+(left<0?0:left)+'</b><span>DAYS LEFT</span></div>'
@@ -293,7 +294,7 @@ document.addEventListener("click",function(e){
 $("subF").onsubmit=function(e){
   e.preventDefault();var f=e.target;
   if(f.end.value<f.start.value){f.end.setCustomValidity("End date must be after start date");f.end.reportValidity();f.end.setCustomValidity("");return}
-  var id=uid();S.subs.push({id:id,title:f.title.value.trim(),start:f.start.value,end:f.end.value,desc:f.desc.value.trim()});
+  var id=uid();S.subs.push({id:id,title:f.title.value.trim(),price:parseFloat(f.price.value)||0,start:f.start.value,end:f.end.value,desc:f.desc.value.trim()});
   S.subs.sort(function(a,b){return a.end<b.end?-1:1});
   save();toggle("sub",false);f.reset();setTimeout(function(){renderSubs(id)},200);
 };
