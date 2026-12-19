@@ -36,7 +36,7 @@
       setText('[data-workout-done]', '0/0');
       setText('[data-workout-exercises]', '0');
       const list = by('[data-exercise-list]');
-      if (list) list.innerHTML = '<div class="row" style="padding:8px 12px"><u></u>Rest day<em>Recovery</em></div>';
+      if (list) list.innerHTML = '<div class="row row-compact"><u></u>Rest day<em>Recovery</em></div>';
       const ring = by('[data-workout-ring]');
       if (ring) ring.setAttribute('stroke-dasharray', '0 176');
       return;
@@ -58,10 +58,10 @@
     if (list) {
       list.replaceChildren();
       if (!exercises.length) {
-        const rest = document.createElement('div'); rest.className = 'row'; rest.style.padding = '8px 12px';
+        const rest = document.createElement('div'); rest.className = 'row row-compact';
         rest.innerHTML = '<u></u>Run day<em>Half Marathon</em>'; list.append(rest);
       } else exercises.slice(0, 5).forEach((exercise) => {
-        const row = document.createElement('div'); row.className = 'row'; row.style.padding = '8px 12px';
+        const row = document.createElement('div'); row.className = 'row row-compact';
         if (exercise.is_done) row.classList.add('done');
         const marker = document.createElement('u');
         const name = document.createElement('span'); name.textContent = exercise.name || 'Exercise';
@@ -75,9 +75,7 @@
       gym.replaceChildren();
       if (sub?.days_left > 0) gym.textContent = `Gym subscription · ${sub.days_left} days left`;
       else {
-        gym.append(document.createTextNode('No gym subscription · '));
-        const billingLink = document.createElement('a'); billingLink.className = 'billing-link'; billingLink.href = 'subscriptions.html'; billingLink.textContent = 'add in Billing';
-        gym.append(billingLink);
+        gym.textContent = 'No gym subscription';
       }
     }
   }

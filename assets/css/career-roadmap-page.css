@@ -1,0 +1,33 @@
+
+/* Extracted presentation rules from inline HTML attributes. */
+body.cr-page .career-roadmap-page-inline-01 {
+  width: 640px;
+  height: 640px;
+  top: -100px;
+  left: -120px;
+  --parallax-y: 160px;
+}
+
+body.cr-page .career-roadmap-page-inline-02 {
+  width: 580px;
+  height: 580px;
+  top: 28%;
+  right: -140px;
+  --parallax-y: 240px;
+}
+
+body.cr-page .career-roadmap-page-inline-03 {
+  width: 620px;
+  height: 620px;
+  top: 58%;
+  left: -120px;
+  --parallax-y: 300px;
+}
+
+body.cr-page .career-roadmap-page-inline-04 {
+  width: 600px;
+  height: 600px;
+  top: 82%;
+  right: -100px;
+  --parallax-y: 200px;
+}

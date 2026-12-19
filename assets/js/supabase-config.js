@@ -2,7 +2,7 @@
 // Supabase Configuration & Client Helpers (100% static, GitHub Pages ready)
 // ============================================================================
 // 1. Create a free project at https://supabase.com
-// 2. Run supabase.sql in the Supabase SQL Editor
+// 2. Run database/supabase.sql in the Supabase SQL Editor
 // 3. Paste your Project URL and anon public key below:
 
 const SUPABASE_URL = 'https://eddaprevjzykrbjhfcua.supabase.co';      // e.g. https://abcdefgh.supabase.co

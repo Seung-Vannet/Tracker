@@ -1,6 +1,6 @@
 """
 FastAPI backend — serves /api/* and static files.
-Run: uvicorn app:app --reload --port 8000
+Run: uvicorn backend.app:app --reload --port 8000
 """
 from __future__ import annotations
 
@@ -14,15 +14,16 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from db import get_con, init_db
-from seed import seed
+from .db import get_con, init_db
+from .seed import seed
 
 # ── Bootstrap ────────────────────────────────────────────────────────────────
 seed()
 
 app = FastAPI(title="Personal Tracker Hub")
 
-STATIC_DIR = Path(__file__).parent
+PROJECT_DIR = Path(__file__).resolve().parent.parent
+STATIC_DIR = PROJECT_DIR
 
 
 # ── Helpers ──────────────────────────────────────────────────────────────────

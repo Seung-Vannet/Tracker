@@ -1,0 +1,42 @@
+/* Shared motion language for every tracker page. */
+:root {
+  --motion-ease: cubic-bezier(.2,.8,.2,1);
+  --motion-duration: 420ms;
+}
+body :is(button,[role="button"],input[type="checkbox"],input[type="radio"],summary) { -webkit-tap-highlight-color:transparent; }
+body :is(button,[role="button"],input[type="checkbox"],input[type="radio"]) { scroll-margin-block:18px; }
+.motion-target:not(nav *):not(input[type="checkbox"]):not(input[type="radio"]) { min-width:44px; min-height:44px; }
+.motion-target { transition: color .2s ease,background-color .22s ease,border-color .22s ease,box-shadow .22s ease,filter .22s ease; }
+.motion-target:focus-visible,.motion-focused { position:relative; z-index:2; outline:2px solid var(--a,#d97745); outline-offset:3px; box-shadow:0 0 0 6px color-mix(in srgb,var(--a,#d97745) 16%,transparent); }
+.motion-mask { clip-path:inset(0 0 12% 0 round 18px); filter:blur(4px); opacity:0; translate:0 16px; transition:clip-path 720ms var(--motion-ease),filter 620ms ease,opacity 620ms ease,translate 720ms var(--motion-ease); }
+.motion-mask.motion-visible { clip-path:inset(0 round 18px); filter:blur(0); opacity:1; translate:0 0; }
+.motion-stagger > * { animation:motion-stage-in 420ms var(--motion-ease) both; animation-delay:calc(var(--motion-index,0) * 42ms); }
+@keyframes motion-stage-in { from { opacity:0; filter:blur(3px); translate:0 9px; } to { opacity:1; filter:blur(0); translate:0 0; } }
+.motion-pulse { animation:motion-confirm 520ms var(--motion-ease); }
+@keyframes motion-confirm { 0% { box-shadow:0 0 0 0 color-mix(in srgb,var(--a,#d97745) 38%,transparent); } 54% { box-shadow:0 0 0 7px color-mix(in srgb,var(--a,#d97745) 0%,transparent); } 100% { box-shadow:0 0 0 0 transparent; } }
+.motion-icon-in { animation:motion-icon-crossfade 320ms var(--motion-ease) both; }
+@keyframes motion-icon-crossfade { from { opacity:0; filter:blur(5px); transform:scale(.78) rotate(-8deg); } to { opacity:1; filter:blur(0); transform:scale(1) rotate(0); } }
+.motion-typewriting { will-change:contents; }
+.motion-counting { font-variant-numeric:tabular-nums; }
+.motion-busy { cursor:progress; }
+.motion-shimmer { position:relative; overflow:hidden; isolation:isolate; }
+.motion-shimmer::after { position:absolute; z-index:3; inset:0; background:linear-gradient(105deg,transparent 20%,rgba(255,255,255,.13) 45%,rgba(255,255,255,.03) 55%,transparent 78%); transform:translateX(-120%); animation:motion-shimmer 1.35s ease-in-out infinite; pointer-events:none; content:""; }
+@keyframes motion-shimmer { to { transform:translateX(120%); } }
+.motion-focus-stage { animation:motion-focus-stage 520ms var(--motion-ease) both; }
+@keyframes motion-focus-stage { from { filter:blur(3px); opacity:.55; translate:0 8px; scale:.99; } to { filter:blur(0); opacity:1; translate:0 0; scale:1; } }
+body .site-footer { display:flex; justify-content:space-between; align-items:center; gap:14px; width:min(calc(100% - 40px),var(--content-max,1120px)); max-width:var(--content-max,1120px); margin:42px auto 24px; padding:16px 0 8px; border:0; border-top:1px solid var(--line-soft,rgba(255,255,255,.1)); border-radius:0; background:transparent; box-shadow:none; color:var(--mut,#9AA6B6); text-align:left; font:400 12px var(--font-body,inherit); }
+body.hm-page .site-footer { border-top:1px solid var(--line-soft,rgba(255,255,255,.1))!important; }
+.site-footer .footer-brand { color:var(--text,#EAF0F7); font-weight:600; letter-spacing:.08em; text-transform:uppercase; }
+.site-footer .footer-note { color:var(--mut,#9AA6B6); }
+@supports selector(details::details-content) {
+  details { interpolate-size:allow-keywords; }
+  details::details-content { block-size:0; overflow:clip; opacity:0; filter:blur(2px); transition:block-size 420ms var(--motion-ease),opacity 260ms ease,filter 260ms ease,content-visibility 420ms allow-discrete; }
+  details[open]::details-content { block-size:auto; opacity:1; filter:blur(0); }
+}
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto!important; }
+  .motion-mask,.motion-mask.motion-visible { clip-path:none!important; filter:none!important; opacity:1!important; translate:none!important; transition:none!important; }
+  .motion-stagger > *, .motion-pulse, .motion-icon-in, .motion-focus-stage, .motion-shimmer::after { animation:none!important; }
+  .motion-target { transition:none!important; }
+}
+@media(max-width:560px) { body .site-footer { width:calc(100% - 36px); flex-direction:column; align-items:flex-start; gap:5px; margin-top:32px; } }

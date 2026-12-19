@@ -6,109 +6,34 @@
 <meta name="theme-color" content="#0A0E14">
 <title>Seung Vannet — Personal Hub</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="transitions.css">
-<style>
-body{margin:0;background:#0A0E14}
-.hub{position:relative;min-height:1200px;box-sizing:border-box;color:#EAF0F7;font-family:Inter,system-ui,sans-serif;padding:28px 48px 64px;background:radial-gradient(900px 520px at 0% 0%,rgba(94,234,212,.12),transparent 60%),radial-gradient(800px 520px at 100% 30%,rgba(167,139,250,.12),transparent 60%),radial-gradient(700px 400px at 40% 100%,rgba(255,122,107,.08),transparent 60%),#0A0E14;overflow:hidden}
-.hub:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:linear-gradient(#000,transparent 70%);mask-image:linear-gradient(#000,transparent 70%)}
-.wrap{position:relative;max-width:1240px;margin:0 auto}
-.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
-.card{position:relative;overflow:hidden;box-sizing:border-box;border-radius:24px;padding:28px;border:1px solid rgba(255,255,255,.12);border-top-color:rgba(255,244,236,.28);background:linear-gradient(135deg,rgba(255,255,255,.085),rgba(255,255,255,.025));backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);box-shadow:0 16px 40px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,248,242,.22),inset 0 -1px 0 rgba(217,119,69,.12);display:flex;flex-direction:column;gap:16px;color:inherit;text-decoration:none}
-.card:before{content:"";position:absolute;left:28px;right:28px;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--ac),transparent);opacity:.7}
-.career{--ac:#5EEAD4;grid-column:span 8}
-.billing{--ac:#F5C451;grid-column:span 4;grid-row:span 2}
-.work{--ac:#FF7A6B;grid-column:span 4}
-.run{--ac:#A78BFA;grid-column:span 4}
-.lbl{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#9AA6B6;display:flex;align-items:center;gap:8px}
-.lbl i{width:8px;height:8px;border-radius:50%;background:var(--ac)}
-.ttl{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:26px;margin:6px 0 0;line-height:1.15}
-.sub{font-size:14px;color:#9AA6B6;margin:4px 0 0}
-.chips{display:flex;gap:12px;flex-wrap:wrap}
-.chip{border-radius:16px;padding:12px 16px;min-width:104px;box-sizing:border-box;background:linear-gradient(160deg,rgba(255,255,255,.085),rgba(255,255,255,.025)),rgba(14,19,27,.2);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);border:1px solid rgba(255,255,255,.12);border-top-color:rgba(255,244,236,.22);box-shadow:inset 0 1px 0 rgba(255,248,242,.08)}
-.chip small{display:block;font-size:12px;color:#A9B4C3}
-.chip b{display:block;margin-top:6px;font-family:'JetBrains Mono',monospace;font-weight:500;font-size:24px}
-.pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:500;border:1px solid rgba(255,255,255,.16);border-top-color:rgba(255,244,236,.24);background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.025)),rgba(14,19,27,.2);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,248,242,.08);color:#EAF0F7}
-.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.btn{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(245,196,81,.55);background:linear-gradient(160deg,rgba(245,196,81,.25),rgba(245,196,81,.1)),rgba(14,19,27,.35);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 8px 24px rgba(0,0,0,.18);color:#FFDD8A;font:500 14px Inter,sans-serif;cursor:pointer}
-.btn{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
-.btn:hover{transform:translateY(-2px);border-color:rgba(255,221,138,.78);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 12px 28px rgba(0,0,0,.24)}
-.day{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:500 12px 'JetBrains Mono',monospace;background:linear-gradient(160deg,rgba(255,255,255,.085),rgba(255,255,255,.025)),rgba(14,19,27,.22);backdrop-filter:blur(12px) saturate(140%);-webkit-backdrop-filter:blur(12px) saturate(140%);color:#A9B4C3;border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,248,242,.07)}
-.day.on{background:linear-gradient(180deg,#FFD2CC,#FF9D92);color:#2A1210;border-color:#FFD2CC}
-.seg{height:8px;border-radius:4px}
-.row{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;border:1px dashed rgba(255,255,255,.16);border-top-color:rgba(255,244,236,.22);background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.015)),rgba(14,19,27,.2);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,248,242,.05);font-size:13px;color:#A9B4C3}
-.row em{margin-left:auto;font-style:normal;font-family:'JetBrains Mono',monospace;font-size:12px;color:#8793A5}
-.row u{width:16px;height:16px;border-radius:50%;border:1.5px solid #5B6778;flex:none}
-.tree-plant{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transform-box:fill-box;transform-origin:50% 100%}
-.tree-plant.is-locked{opacity:.35}
-.tree-plant.is-current{opacity:1;animation:rise .8s ease-out both}
-.tree-plant.is-reached{opacity:1}
-.tree-plant.is-reached[data-tree-stage="3"] :is(path,ellipse),.tree-plant.is-reached[data-tree-stage="4"] :is(path,circle){stroke:#5EEAD4;stroke-dasharray:none}
-.tree-plant.is-reached[data-tree-stage="4"] g:last-child{fill:#F5C451}
-.day{flex:none}
-.row.done u{border-color:#FF7A6B;background:#FF7A6B;box-shadow:inset 0 0 0 3px #211a20}
-.btn{text-decoration:none}
-.billing .row{min-width:0}.billing .row span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.billing .row em{white-space:nowrap}
-.work .card-link-overlay{position:absolute;inset:0;z-index:1}
-.work>:not(.card-link-overlay){position:relative;z-index:2;pointer-events:none}
-.work .billing-link{position:relative;z-index:3;pointer-events:auto;color:#F5C451;text-decoration:underline;text-underline-offset:2px}
-.card-link-overlay:focus-visible{outline:2px solid #5EEAD4;outline-offset:4px}
-.run svg:last-child{display:block;overflow:visible;flex:none}
-.run svg:last-child text{font-size:13px;fill:#A9B4C3;paint-order:stroke;stroke:#0A0E14;stroke-width:2px;stroke-linejoin:round}
-.hub-date{white-space:nowrap}
-@media(max-width:560px){.hub{padding:20px 18px 40px}.hero{font-size:34px!important}.card{padding:22px;border-radius:24px}.career{flex-direction:column!important}.career>div:last-child{width:100%;min-height:220px!important}.career>div:last-child svg{position:absolute;inset:0;width:100%;height:100%}.day{width:30px;height:30px}.work>svg.float{width:112px!important;right:14px!important;top:18px!important}.run>svg.float{width:100px!important;right:12px!important;top:14px!important}.billing .row{gap:7px;padding:9px 10px}}
-@media(max-width:380px){.hub{padding-inline:14px}.card{padding:18px}.chips{gap:7px}.chip{min-width:92px;padding:10px 12px}.chip b{font-size:21px}}
-@media(prefers-reduced-motion:reduce){.tree-plant{transition:none!important}.tree-plant.is-current{animation:none!important}}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}}
-@keyframes grow{from{transform:scaleX(0)}}
-@keyframes float{50%{transform:translateY(-6px)}}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes flow{to{stroke-dashoffset:-40}}
-@keyframes drift{50%{transform:translateX(12px)}}
-@keyframes pulse{50%{transform:scale(1.35)}}
-@keyframes breathe{50%{opacity:.45}}
-header{animation:rise .6s ease-out backwards}
-.card{animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards;transition:transform .3s ease,border-color .3s ease}
-.career{animation-delay:.1s}.billing{animation-delay:.2s}.work{animation-delay:.3s}.run{animation-delay:.4s}
-.card:hover{transform:translateY(-4px);border-color:rgba(255,244,236,.24)}
-.card:focus-visible,.btn:focus-visible{outline:2px solid #5EEAD4;outline-offset:4px}
-.chip{transition:transform .2s ease}.chip:hover{transform:translateY(-2px)}
-.fillbar{transform-origin:left;animation:grow 1.2s .7s cubic-bezier(.2,.7,.2,1) backwards;transition:width .8s cubic-bezier(.2,.7,.2,1)}
-.billing [data-token-arc],.work [data-workout-ring]{transition:stroke-dasharray .8s cubic-bezier(.2,.7,.2,1)}
-.flow{animation:flow 5s linear infinite}
-.spin{transform-box:fill-box;transform-origin:center;animation:spin 40s linear infinite}
-.drift{animation:drift 8s ease-in-out infinite}
-.float{animation:float 4.5s ease-in-out infinite}
-.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-in-out infinite}
-.breathe{animation:breathe 5s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}}
-.big{position:absolute;right:0;top:64px;font:700 280px/1 'Space Grotesk',sans-serif;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.1);pointer-events:none}@media (max-width:900px){.big{display:none}.career,.billing,.work,.run{grid-column:span 12;grid-row:auto}.hub{padding:20px 18px 40px}.hero{font-size:34px!important}}
-</style>
+<link rel="stylesheet" href="assets/css/transitions.css">
+<link rel="stylesheet" href="assets/css/hub-page.css">
+<link rel="stylesheet" href="assets/css/motion-system.css?v=1">
 </head>
 <body>
 <div class="hub">
 <div class="wrap">
 
-<header style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:24px;margin-bottom:32px;border-bottom:1px solid rgba(255,255,255,.08)">
-<div style="display:flex;align-items:center;gap:16px"><span style="width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:700 16px 'Space Grotesk',sans-serif;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)">SV</span><h1 class="hero" style="margin:0;font:700 48px/1.05 'Space Grotesk',sans-serif;letter-spacing:-.02em">Personal Hub</h1></div>
+<header class="hub-page-inline-01">
+<div class="hub-page-inline-02"><span class="hub-page-inline-03">SV</span><h1 class="hero hub-page-inline-04">Personal Hub</h1></div>
 <span class="lbl hub-date" data-hub-date></span>
 </header>
 
 <div class="grid">
 
 <!-- CAREER -->
-<a class="card career" id="card-career-roadmap" href="career-roadmap.html" style="min-height:350px;flex-direction:row;gap:24px;flex-wrap:wrap">
-<div style="flex:1 1 260px;display:flex;flex-direction:column;gap:16px;justify-content:center;position:relative">
+<a class="card career hub-page-inline-05" id="card-career-roadmap" href="career-roadmap.html">
+<div class="hub-page-inline-06">
 <div><div class="lbl"><i></i>Career</div><h2 class="ttl">Career Roadmap</h2><p class="sub" data-career-stage>Stage 1: Learn by hand and apply</p></div>
-<span class="pill" style="align-self:flex-start;color:#9AF3E4;border-color:rgba(94,234,212,.5);background:rgba(94,234,212,.12)">Next stage</span>
+<span class="pill hub-page-inline-07">Next stage</span>
 <div class="chips"><div class="chip"><small>Progress</small><b data-career-percent>0%</b></div><div class="chip"><small>Checkpoints</small><b data-career-count>0 / 23</b></div></div>
 <div>
-<div style="height:8px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.13) 0 calc(100%/23 - 3px),transparent calc(100%/23 - 3px) calc(100%/23));border-radius:4px;position:relative"><div class="fillbar" data-career-fill style="position:absolute;left:0;top:0;bottom:0;width:0%;box-sizing:border-box;padding-right:3px;background:#5EEAD4;background-clip:content-box;border-radius:4px"></div></div>
-<div style="display:flex;justify-content:space-between;margin-top:8px;font:12px 'JetBrains Mono',monospace;color:#8793A5"><span>01</span><span>12</span><span>23</span></div>
+<div class="hub-page-inline-08" data-career-meter><div class="fillbar hub-page-inline-09" data-career-fill></div></div>
+<div class="hub-page-inline-10"><span>01</span><span>12</span><span>23</span></div>
 </div>
 </div>
-<div style="flex:1.5 1 340px;position:relative;min-height:260px">
-<svg viewBox="0 0 640 270" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true">
+<div class="hub-page-inline-11">
+<svg class="hub-page-inline-12" viewBox="0 0 640 270" aria-hidden="true">
 <defs>
 <radialGradient id="cSun"><stop offset="0" stop-color="#FFE9A8"/><stop offset="1" stop-color="#F5C451"/></radialGradient>
 <linearGradient id="cGround" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2FA896"/><stop offset="1" stop-color="#0E2A2A"/></linearGradient>
@@ -152,10 +77,10 @@ header{animation:rise .6s ease-out backwards}
 
 <!-- BILLING -->
 <section class="card billing" id="card-billing">
-<div style="position:absolute;right:-70px;bottom:-70px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(245,196,81,.2),transparent 65%)"></div>
-<div style="position:relative"><div class="lbl"><i></i>Billing</div><h2 class="ttl">Subscriptions &amp; Tokens</h2><p class="sub">Know what renews, before it renews</p></div>
-<div style="position:relative;height:150px">
-<svg viewBox="0 0 300 150" style="width:100%;height:100%" aria-hidden="true">
+<div class="hub-page-inline-13"></div>
+<div class="hub-page-inline-14"><div class="lbl"><i></i>Billing</div><h2 class="ttl">Subscriptions &amp; Tokens</h2><p class="sub">Know what renews, before it renews</p></div>
+<div class="hub-page-inline-15">
+<svg class="hub-page-inline-16" viewBox="0 0 300 150" aria-hidden="true">
 <defs><linearGradient id="bArc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F5C451"/><stop offset="1" stop-color="#FF7A6B"/></linearGradient></defs>
 <path d="M40 130 A110 110 0 0 1 260 130" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="14" stroke-linecap="round"/>
 <path data-token-arc d="M40 130 A110 110 0 0 1 260 130" fill="none" stroke="url(#bArc)" stroke-width="14" stroke-linecap="round" stroke-dasharray="1 400" opacity=".9"/>
@@ -165,15 +90,15 @@ header{animation:rise .6s ease-out backwards}
 <circle class="pulse" cx="40" cy="130" r="7" fill="#F5C451"/>
 </svg>
 </div>
-<div class="chips" style="position:relative">
-<div class="chip" style="flex:1"><small>Active subscriptions</small><b data-sub-active>0</b></div>
-<div class="chip" style="flex:1"><small>Waiting for reset</small><b data-sub-waiting>0</b></div>
+<div class="chips hub-page-inline-14">
+<div class="chip hub-page-inline-17"><small>Active subscriptions</small><b data-sub-active>0</b></div>
+<div class="chip hub-page-inline-17"><small>Waiting for reset</small><b data-sub-waiting>0</b></div>
 </div>
-<div class="chip" style="position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px">
-<span style="font-size:13px;color:#A9B4C3">Monthly total</span><span data-sub-total style="font-family:'JetBrains Mono',monospace;font-size:20px">$0.00</span>
+<div class="chip hub-page-inline-18">
+<span class="hub-page-inline-19">Monthly total</span><span class="hub-page-inline-20" data-sub-total>$0.00</span>
 </div>
-<div style="position:relative;height:200px">
-<svg viewBox="0 0 300 200" style="width:100%;height:100%" aria-hidden="true">
+<div class="hub-page-inline-21">
+<svg class="hub-page-inline-16" viewBox="0 0 300 200" aria-hidden="true">
 <defs><linearGradient id="bCoin" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9C6A12"/><stop offset=".5" stop-color="#F5C451"/><stop offset="1" stop-color="#B8820F"/></linearGradient><radialGradient id="bTop"><stop offset="0" stop-color="#FFEBB0"/><stop offset="1" stop-color="#F5C451"/></radialGradient></defs>
 <g class="flow" stroke="#5B6778" stroke-width="2" stroke-dasharray="4 4" fill="none"><ellipse cx="60" cy="66" rx="34" ry="10"/><ellipse cx="60" cy="52" rx="34" ry="10"/><ellipse cx="60" cy="38" rx="34" ry="10"/><ellipse cx="140" cy="66" rx="34" ry="10"/><ellipse cx="140" cy="52" rx="34" ry="10"/><ellipse cx="220" cy="66" rx="34" ry="10"/></g>
 <path d="M26 72 V80 A34 10 0 0 0 94 80 V72Z" fill="url(#bCoin)"/><ellipse cx="60" cy="72" rx="34" ry="10" fill="url(#bTop)"/><ellipse cx="60" cy="72" rx="22" ry="5.5" fill="none" stroke="#C98F1F" stroke-width="2"/>
@@ -184,15 +109,15 @@ header{animation:rise .6s ease-out backwards}
 <path d="M18 128 H282" stroke="#5B6778" stroke-dasharray="3 5"/>
 </svg>
 </div>
-<div data-sub-list style="position:relative;display:flex;flex-direction:column;gap:8px"><div class="row"><u></u>No subscriptions yet<em>—</em></div></div>
-<a class="btn" data-sub-cta href="subscriptions.html" style="position:relative">+ Add first subscription</a>
+<div class="hub-page-inline-22" data-sub-list><div class="row"><u></u>No subscriptions yet<em>—</em></div></div>
+<a class="btn hub-page-inline-14" data-sub-cta href="subscriptions.html">+ Add first subscription</a>
 </section>
 
 <!-- WORKOUT -->
-<section class="card work" id="card-workout" style="min-height:430px">
+<section class="card work hub-page-inline-23" id="card-workout">
 <a class="card-link-overlay" href="workout.html" aria-label="Open Workout page"></a>
-<div style="position:relative"><div class="lbl"><i></i>Fitness</div><h2 class="ttl">Workout</h2></div>
-<svg class="float" viewBox="0 0 220 90" style="position:absolute;right:24px;top:20px;width:150px" aria-hidden="true">
+<div class="hub-page-inline-14"><div class="lbl"><i></i>Fitness</div><h2 class="ttl">Workout</h2></div>
+<svg class="float hub-page-inline-24" viewBox="0 0 220 90" aria-hidden="true">
 <defs><linearGradient id="wPlate" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C9544A"/><stop offset=".45" stop-color="#FF8A7C"/><stop offset="1" stop-color="#C9544A"/></linearGradient><linearGradient id="wBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E7ECF3"/><stop offset=".5" stop-color="#8793A5"/><stop offset="1" stop-color="#4A5565"/></linearGradient></defs>
 <ellipse cx="110" cy="84" rx="90" ry="4" fill="#FF7A6B" opacity=".18"/>
 <rect x="50" y="42" width="120" height="7" rx="3.5" fill="url(#wBar)"/><g stroke="#4A5565" stroke-width="1" opacity=".7"><path d="M78 42 v7 M82 42 v7 M138 42 v7 M142 42 v7"/></g>
@@ -201,32 +126,32 @@ header{animation:rise .6s ease-out backwards}
 <rect x="176" y="14" width="16" height="63" rx="6" fill="url(#wPlate)"/><rect x="194" y="24" width="14" height="43" rx="5" fill="url(#wPlate)" opacity=".85"/>
 <path d="M33 20 V70 M181 20 V70" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>
 </svg>
-<div data-workout-days style="display:flex;gap:8px;position:relative"><span class="day">M</span><span class="day">T</span><span class="day">W</span><span class="day">T</span><span class="day">F</span><span class="day">S</span><span class="day">S</span></div>
-<div style="display:flex;align-items:center;gap:16px;position:relative">
-<svg viewBox="0 0 72 72" style="width:72px;height:72px;flex:none" aria-hidden="true"><circle cx="36" cy="36" r="28" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="7"/><circle data-workout-ring cx="36" cy="36" r="28" fill="none" stroke="#FF7A6B" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 176" transform="rotate(-90 36 36)"/><text data-workout-count x="36" y="41" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="15" fill="#EAF0F7">0/0</text></svg>
-<div><div data-workout-title style="font:600 18px 'Space Grotesk',sans-serif">Friday — Lower Body</div><p data-workout-meta class="sub">3:00–5:00 PM · 0/4 done</p></div>
+<div class="hub-page-inline-25" data-workout-days><span class="day">M</span><span class="day">T</span><span class="day">W</span><span class="day">T</span><span class="day">F</span><span class="day">S</span><span class="day">S</span></div>
+<div class="hub-page-inline-26">
+<svg class="hub-page-inline-27" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="28" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="7"/><circle data-workout-ring cx="36" cy="36" r="28" fill="none" stroke="#FF7A6B" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 176" transform="rotate(-90 36 36)"/><text data-workout-count x="36" y="41" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="15" fill="#EAF0F7">0/0</text></svg>
+<div><div class="hub-page-inline-28" data-workout-title>Friday — Lower Body</div><p data-workout-meta class="sub">3:00–5:00 PM · 0/4 done</p></div>
 </div>
-<div class="chips" style="position:relative"><div class="chip" style="background:linear-gradient(180deg,rgba(255,122,107,.2),rgba(255,122,107,.06));border-color:rgba(255,122,107,.35)"><small>Completed</small><b data-workout-done>0/0</b></div><div class="chip" style="background:linear-gradient(180deg,rgba(255,122,107,.2),rgba(255,122,107,.06));border-color:rgba(255,122,107,.35)"><small>Exercises</small><b data-workout-exercises>0</b></div></div>
-<div data-exercise-list style="display:flex;flex-direction:column;gap:6px;position:relative"><div class="row" style="padding:8px 12px"><u></u>Rest day<em>Recovery</em></div></div>
-<span class="pill" data-gym-sub style="align-self:flex-start;position:relative">No gym subscription · <a class="billing-link" href="subscriptions.html">add in Billing</a></span>
+<div class="chips hub-page-inline-14"><div class="chip hub-page-inline-29"><small>Completed</small><b data-workout-done>0/0</b></div><div class="chip hub-page-inline-29"><small>Exercises</small><b data-workout-exercises>0</b></div></div>
+<div class="hub-page-inline-30" data-exercise-list><div class="row hub-page-inline-31"><u></u>Rest day<em>Recovery</em></div></div>
+<span class="pill hub-page-inline-32" data-gym-sub>No gym subscription</span>
 </section>
 
 <!-- RUNNING -->
-<a class="card run" id="card-half-marathon" href="half-marathon.html" style="min-height:430px">
-<svg class="float" viewBox="0 0 160 90" style="position:absolute;right:20px;top:18px;width:130px;opacity:.9" aria-hidden="true">
+<a class="card run hub-page-inline-23" id="card-half-marathon" href="half-marathon.html">
+<svg class="float hub-page-inline-33" viewBox="0 0 160 90" aria-hidden="true">
 <defs><linearGradient id="rShoe" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CDBFFD"/><stop offset="1" stop-color="#6D4FD6"/></linearGradient></defs>
 <path d="M8 66 C 8 40 24 36 42 40 L 66 28 C 88 20 112 38 122 50 C 142 54 152 60 152 70 Z" fill="url(#rShoe)"/>
 <path d="M8 66 H152 V76 C152 80 148 82 144 82 H16 C11 82 8 79 8 76Z" fill="#EAF0F7" opacity=".9"/>
 <g stroke="#0A0E14" stroke-width="3" stroke-linecap="round" opacity=".6"><path d="M62 34 l10 8"/><path d="M76 30 l10 8"/><path d="M90 30 l10 8"/></g>
 <path d="M20 60 C40 52 80 56 120 62" stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none"/>
 </svg>
-<div style="position:relative"><div class="lbl"><i></i>Running</div><h2 class="ttl">Half Marathon</h2><p class="sub" data-run-phase>Phase 1: Habit Mode</p></div>
-<div class="chips" style="position:relative"><div class="chip" style="background:linear-gradient(180deg,rgba(167,139,250,.22),rgba(167,139,250,.06));border-color:rgba(167,139,250,.38)"><small>Progress</small><b data-run-percent>5%</b></div><div class="chip" style="background:linear-gradient(180deg,rgba(167,139,250,.22),rgba(167,139,250,.06));border-color:rgba(167,139,250,.38)"><small>Weeks</small><b data-run-weeks>1 / 20</b></div></div>
-<div style="position:relative">
-<div style="height:8px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.13) 0 calc(100%/20 - 4px),transparent calc(100%/20 - 4px) calc(100%/20));border-radius:4px;position:relative"><div class="fillbar" data-run-fill style="position:absolute;left:0;top:0;bottom:0;width:5%;box-sizing:border-box;padding-right:4px;background:#A78BFA;background-clip:content-box;border-radius:4px"></div></div>
-<div style="display:flex;justify-content:space-between;margin-top:8px;font:12px 'JetBrains Mono',monospace;color:#8793A5"><span data-run-week-start>wk 1</span><span data-run-week-mid>wk 10</span><span data-run-week-end>wk 20</span></div>
+<div class="hub-page-inline-14"><div class="lbl"><i></i>Running</div><h2 class="ttl">Half Marathon</h2><p class="sub" data-run-phase>Phase 1: Habit Mode</p></div>
+<div class="chips hub-page-inline-14"><div class="chip hub-page-inline-34"><small>Progress</small><b data-run-percent>5%</b></div><div class="chip hub-page-inline-34"><small>Weeks</small><b data-run-weeks>1 / 20</b></div></div>
+<div class="hub-page-inline-14">
+<div class="hub-page-inline-35" data-run-meter><div class="fillbar hub-page-inline-36" data-run-fill></div></div>
+<div class="hub-page-inline-10"><span data-run-week-start>wk 1</span><span data-run-week-mid>wk 10</span><span data-run-week-end>wk 20</span></div>
 </div>
-<svg viewBox="0 0 340 170" style="width:100%;margin-top:auto" aria-hidden="true">
+<svg class="hub-page-inline-37" viewBox="0 0 340 170" aria-hidden="true">
 <defs><linearGradient id="rArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A78BFA" stop-opacity=".35"/><stop offset="1" stop-color="#A78BFA" stop-opacity="0"/></linearGradient><linearGradient id="rLine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#CDBFFD"/><stop offset="1" stop-color="#7C889A"/></linearGradient></defs>
 <g stroke="rgba(255,255,255,.07)"><path d="M10 30 H330"/><path d="M10 70 H330"/><path d="M10 110 H330"/><path d="M10 150 H330"/><path d="M90 20 V150"/><path d="M170 20 V150"/><path d="M250 20 V150"/></g>
 <path d="M14 128 C 60 50, 120 52, 168 100 S 250 124, 300 48 V150 H14Z" fill="url(#rArea)"/>
@@ -240,10 +165,12 @@ header{animation:rise .6s ease-out backwards}
 </a>
 
 </div>
+<footer class="site-footer"><span class="footer-brand">Personal Tracker</span><span class="footer-note">Small steps. Steady progress.</span></footer>
 </div>
-<script src="supabase-config.js"></script>
-<script src="transitions.js"></script>
-<script src="hub.js"></script>
+<script src="assets/js/supabase-config.js"></script>
+<script src="assets/js/transitions.js"></script>
+<script src="assets/js/hub.js"></script>
+<script src="assets/js/motion-system.js?v=1"></script>
 </div>
 </body>
 </html>

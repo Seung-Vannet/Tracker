@@ -2,8 +2,9 @@
 import sqlite3, os
 from pathlib import Path
 
-DB_PATH  = Path(__file__).parent / "tracker.db"
-SQL_PATH = Path(__file__).parent / "schema.sql"
+PROJECT_DIR = Path(__file__).resolve().parent.parent
+DB_PATH  = PROJECT_DIR / "tracker.db"
+SQL_PATH = PROJECT_DIR / "database" / "schema.sql"
 
 
 def _connect() -> sqlite3.Connection:

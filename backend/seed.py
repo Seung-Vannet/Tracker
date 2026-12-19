@@ -1,5 +1,5 @@
 """Idempotent seed — runs only when tables are empty."""
-from db import get_con, init_db
+from .db import get_con, init_db
 
 # ─── Data ────────────────────────────────────────────────────────────────────
 

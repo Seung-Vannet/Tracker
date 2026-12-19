@@ -38,14 +38,21 @@
   view-transition-name: hero-card;
 }
 
+.wo-page main > .hero,
+.sub-page .billing-header {
+  view-transition-name: hero-card;
+}
+
 .hm-page .cr-eyebrow,
 .hm-page header.hero .kick,
-.cr-page header.hero .kick {
+.cr-page header.hero .kick,
+.cr-page .career-eyebrow {
   width: fit-content;
   view-transition-name: hero-eyebrow;
 }
 
-.wo-page section.hero .hero-eyebrow {
+.wo-page main > .hero > div:first-child > .kicker,
+.sub-page .billing-eyebrow {
   width: fit-content;
   view-transition-name: hero-eyebrow;
 }
@@ -53,21 +60,25 @@
 .hm-page .cr-title,
 .hm-page header.hero h1,
 .cr-page header.hero h1,
-.wo-page section.hero h1 {
+.wo-page main > .hero h1,
+.sub-page .billing-header h1 {
   view-transition-name: hero-title;
 }
 
 .hm-page [data-cr="phase"],
 .hm-page #hm-cur-phase,
 .cr-page #rm-status,
-.wo-page #today-day {
+.cr-page #hero-stage,
+.wo-page #today-day,
+.wo-page main > .hero .today h2 {
   display: inline-block;
   view-transition-name: hero-phase;
 }
 
 .hm-page .cr-meter,
 .hm-page header.hero .meter,
-.cr-page header.hero .meter {
+.cr-page header.hero .meter,
+.cr-page .segmented-progress {
   view-transition-name: hero-progress;
 }
 
@@ -205,10 +216,14 @@ html.entering .cr-page section#pivot,
 html.entering .cr-page .end,
 /* Workout */
 html.entering .wo-page header,
-html.entering .wo-page section.hero > p,
-html.entering .wo-page section.info-grid,
-html.entering .wo-page section.dashboard-grid,
-html.entering .wo-page section.day-card {
+html.entering .wo-page main > .hero,
+html.entering .wo-page #schedule,
+html.entering .wo-page #timers,
+html.entering .wo-page #about,
+html.entering .sub-page nav,
+html.entering .sub-page .billing-header,
+html.entering .sub-page .token-section,
+html.entering .sub-page .subscriptions-section {
   animation: vt-enter-down var(--vt-enter-dur) var(--vt-ease) backwards;
 }
 
@@ -235,15 +250,16 @@ html.entering .cr-page section#pivot         { animation-delay: calc(var(--vt-en
 html.entering .hm-page .end,
 html.entering .cr-page .end                  { animation-delay: calc(var(--vt-enter-delay) + var(--vt-stagger) * 9); }
 
-/* Stagger delays: Workout */
-html.entering .wo-page header                { animation-delay: calc(var(--vt-enter-delay) + var(--vt-stagger) * 0); }
-html.entering .wo-page section.hero > p      { animation-delay: calc(var(--vt-enter-delay) + var(--vt-stagger) * 1); }
-html.entering .wo-page section.info-grid     { animation-delay: calc(var(--vt-enter-delay) + var(--vt-stagger) * 2); }
-html.entering .wo-page section.dashboard-grid { animation-delay: calc(var(--vt-enter-delay) + var(--vt-stagger) * 3); }
-html.entering .wo-page section.day-card:nth-of-type(4) { animation-delay: calc(var(--vt-enter-delay) + var(--vt-stagger) * 4); }
-html.entering .wo-page section.day-card:nth-of-type(5) { animation-delay: calc(var(--vt-enter-delay) + var(--vt-stagger) * 5); }
-html.entering .wo-page section.day-card:nth-of-type(6) { animation-delay: calc(var(--vt-enter-delay) + var(--vt-stagger) * 6); }
-html.entering .wo-page section.day-card:nth-of-type(n+7) { animation-delay: calc(var(--vt-enter-delay) + var(--vt-stagger) * 7); }
+/* Stagger delays: Workout + Subscriptions */
+html.entering .wo-page nav,
+html.entering .sub-page nav                 { animation-delay: calc(var(--vt-enter-delay) + var(--vt-stagger) * 0); }
+html.entering .wo-page main > .hero,
+html.entering .sub-page .billing-header      { animation-delay: calc(var(--vt-enter-delay) + var(--vt-stagger) * 1); }
+html.entering .wo-page #schedule,
+html.entering .sub-page .token-section       { animation-delay: calc(var(--vt-enter-delay) + var(--vt-stagger) * 2); }
+html.entering .wo-page #timers,
+html.entering .sub-page .subscriptions-section { animation-delay: calc(var(--vt-enter-delay) + var(--vt-stagger) * 3); }
+html.entering .wo-page #about                { animation-delay: calc(var(--vt-enter-delay) + var(--vt-stagger) * 4); }
 
 @keyframes vt-enter-down {
   from {
