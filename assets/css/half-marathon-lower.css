@@ -1,0 +1,73 @@
+body.hm-page #chart h2,body.hm-page #types h2,body.hm-page #weeks h2{margin:0;color:#EAF0F7;font-size:clamp(1.6rem,3vw,2.3rem)}
+.x-note,.x-head p{margin:8px 0 0;color:#A9B4C3}
+.x-climb{display:flex;gap:6px;overflow-x:auto;margin-top:24px;padding:4px}
+.x-col{flex:1 0 34px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 2px;background:none;border:1px solid transparent;border-radius:8px;color:#A9B4C3;font:12px 'IBM Plex Mono',monospace;cursor:pointer}
+.x-col[aria-pressed=true]{border-color:#A78BFA;background:rgba(167,139,250,.12);color:#EAF0F7}
+.x-head{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:center}
+.x-head em{letter-spacing:normal;margin-left:8px;font:normal 14px 'IBM Plex Sans',sans-serif;color:#CDBFFD}
+.x-head button{flex:0 0 44px;height:44px;border-radius:50%;border:1px solid rgba(190,174,255,.35);background:none;color:#EAF0F7;font-size:24px;cursor:pointer}
+.x-head button:disabled{opacity:.25;cursor:default}
+.x-type{display:grid;grid-template-columns:140px 1fr;gap:16px;margin-top:16px;padding-left:16px;border-left:4px solid #64748b}
+.x-type.tempo{border-left-color:#A78BFA}
+.x-type.long{border-left-color:#6f5bb5}
+.x-type h3{margin:0;color:#EAF0F7;font-size:1rem}
+.x-type p{margin:0;color:#A9B4C3}
+#routebox .hm-error-message{color:#A9B4C3}
+@media(max-width:600px){.x-type{grid-template-columns:1fr;gap:4px}.x-track{height:160px}}
+#routebox{overflow:hidden}
+.x-meter{height:10px;margin-top:20px;background:rgba(255,255,255,.08);border-radius:9px;overflow:hidden}
+.x-meter i{display:block;height:100%;background:linear-gradient(90deg,#A78BFA,#FCD34D);transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.x-cheer{margin:12px 0 0;text-align:center;color:#EAF0F7;font-size:1.1rem}
+.x-cheer b{color:#FCD34D;margin-left:6px}
+.x-bit{position:fixed;width:8px;height:12px;pointer-events:none;z-index:999}
+#routebox.won h2{color:#FCD34D;animation:x-pop .7s}
+@keyframes x-pop{40%{transform:scale(1.07)}}
+@media(prefers-reduced-motion:reduce){.x-meter i{transition:none}.x-run.pop,#routebox.won h2{animation:none}}
+.x-climb{gap:5px;padding:4px 10px 4px 4px}
+.x-track{display:flex;align-items:flex-end;width:100%;height:240px;padding:12px 9px 0 0;box-sizing:border-box}
+.x-total{--f:#4b3f7a;--t:#7d6cc0;--s:#2f2751;--l:#7c63d6;position:relative;display:flex;align-items:flex-end;width:100%;background:var(--f);transform-origin:bottom;transition:transform .25s}
+.x-total::before,.x-total::after{content:"";position:absolute}
+.x-total::before{left:0;bottom:100%;width:100%;height:8px;background:var(--t);transform-origin:bottom left;transform:skewX(-45deg)}
+.x-total::after{left:100%;top:0;width:8px;height:100%;background:var(--s);transform-origin:top left;transform:skewY(-45deg)}
+.x-long{width:100%;background:var(--l)}
+.x-col.done .x-total{--f:#b7791f;--t:#fde68a;--s:#7c4a0c;--l:#fbbf24}
+.x-col[data-now=true] .x-total{--t:#e9e2ff;--l:#b9a2ff;filter:drop-shadow(0 0 10px #a78bfa)}
+.x-col:hover .x-total,.x-col[aria-pressed=true] .x-total{transform:translateY(-6px)}
+.x-runs{padding-top:6px}
+.x-run{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 14px 16px;border-radius:14px;overflow:hidden;background:#f4f1ff;color:#1b1630;text-align:center;box-shadow:0 8px 0 #4b3f7a;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.x-run:hover{transform:translateY(-4px);box-shadow:0 12px 0 #4b3f7a}
+.x-day{align-self:stretch;margin:0 -14px;padding:10px;background:#5b47a8;color:#fff;font-weight:700}
+.x-run.hard .x-day{background:#c2410c}
+.x-dist{font-weight:700;color:#5d5678}
+.x-dist strong{font:italic 700 4rem/1 'IBM Plex Sans',sans-serif;color:#1b1630}
+.x-text{flex:1;color:#4a4463}
+.x-run input{position:absolute;opacity:0;width:1px;height:1px}
+.x-btn{align-self:stretch;padding:11px;border-radius:9px;background:#1b1630;color:#fff;font-weight:700}
+.x-run input:focus-visible~.x-btn{outline:3px solid #a78bfa;outline-offset:2px}
+.x-run.is-done{background:#fde68a;box-shadow:0 8px 0 #b7791f}
+.x-run.is-done .x-btn{background:#92580d}
+.x-run.pop{animation:x-pop .5s}
+@media(max-width:600px){.x-track{height:180px}}
+@media(prefers-reduced-motion:reduce){.x-run,.x-total{transition:none}.x-run.pop{animation:none}}
+.x-runs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px 14px;margin-top:18px;padding-bottom:12px}
+.x-type.tempo{border-left-color:#c2410c}
+.x-climb{display:block;overflow:visible;padding:0}
+.x-climb canvas{display:block;width:100%;touch-action:pan-y;cursor:grab}
+.x-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(40px,1fr));gap:6px}
+.x-strip button{height:40px;border-radius:8px;border:1px solid rgba(190,174,255,.3);background:none;color:#EAF0F7;cursor:pointer;transition:transform .2s,background .2s}
+.x-strip button:hover{transform:translateY(-4px)}
+.x-strip .done{background:#b7791f;border-color:#fde68a}
+.x-strip [aria-pressed=true]{background:#A78BFA;color:#14102a;font-weight:700}
+.x-run::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.75) 50%,transparent 60%);transform:translateX(-120%);pointer-events:none}
+.x-run:hover::after{transform:translateX(120%);transition:transform .7s}
+.x-run.pop .x-btn{animation:x-stamp .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes x-stamp{0%{transform:scale(2.2) rotate(-14deg);opacity:0}100%{transform:none}}
+.x-meter i{background-size:200% 100%;animation:x-flow 2s linear infinite}
+.x-meter i{background-image:linear-gradient(90deg,#A78BFA,#FCD34D,#A78BFA)}
+@keyframes x-flow{to{background-position:-200% 0}}
+.x-type{position:relative;padding-bottom:16px}
+.x-type::after{content:"";position:absolute;bottom:0;left:0;width:12px;height:6px;border-radius:6px;background:#CDBFFD;box-shadow:-14px 0 10px #A78BFA;animation:x-lane 5s linear infinite}
+.x-type.tempo::after{background:#fb923c;box-shadow:-18px 0 12px #c2410c;animation-duration:2s}
+.x-type.long::after{animation-duration:7s}
+@keyframes x-lane{to{left:calc(100% - 12px)}}
+@media(prefers-reduced-motion:reduce){.x-meter i,.x-type::after,.x-run.pop .x-btn{animation:none}.x-run::after{display:none}}

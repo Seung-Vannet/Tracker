@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="assets/css/half-marathon-overrides.css?v=4">
   <link rel="stylesheet" href="assets/css/tracker-nav.css?v=5">
 <link rel="stylesheet" href="assets/css/motion-system.css?v=1">
+<link rel="stylesheet" href="assets/css/half-marathon-lower.css?v=1">
 </head>
 <body class="hm-page">
 <div class="vt-bg" aria-hidden="true"></div>
@@ -151,43 +152,16 @@
 
 <div class="blk light alt">
 <section id="chart" class="hm-section">
-<div class="wrap">
-  <div class="head">
-    <h2>Mileage progression.</h2>
-  </div>
-  <div class="hm-chart-card">
-    <div class="hm-chart-head">
-      <b>Weekly long run (km)</b>
-    <span>Completed weeks · 21.1 km target</span>
-    </div>
-    <div class="hm-bars" id="hm-bars">
-      <div class="hm-target-line"><span>21.1 km</span></div>
-    </div>
-    <div class="hm-bar-labels" id="hm-bar-labels"></div>
-  </div>
-</div>
+  <h2>Mileage progression</h2>
+  <p class="x-note">Drag to turn the course. Tap a block or a number to open that week.</p>
+  <div class="x-climb" id="climb"></div>
 </section>
-</div>
-
-<div class="blk light">
 <section id="weeks" class="hm-section">
-<div class="wrap">
-  <div class="head">
-    <h2>20 weeks · 21.1 km.</h2>
-  </div>
-  <div class="route" id="routebox"><div class="fill" id="fill"></div></div>
-</div>
+  <div id="routebox" aria-live="polite"></div>
 </section>
-</div>
-
-<div class="blk light alt">
 <section id="types" class="hm-section">
-<div class="wrap">
-  <div class="head">
-    <h2>Run types.</h2>
-  </div>
-  <div class="hm-types" id="types-list"></div>
-</div>
+  <h2>How hard to run</h2>
+  <div id="types-list"></div>
 </section>
 </div>
 
@@ -200,7 +174,7 @@
 <script src="assets/js/supabase-config.js"></script>
 <script src="assets/js/transitions.js"></script>
 <script src="assets/js/mobile-nav.js"></script>
-<script src="assets/js/half-marathon-page.js?v=2"></script>
+<script src="assets/js/half-marathon-page.js?v=3"></script>
 <script src="assets/js/motion-system.js?v=1"></script>
 </body>
 </html>
