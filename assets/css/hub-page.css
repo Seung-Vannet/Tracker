@@ -39,10 +39,11 @@ body{margin:0;background:#0A0E14}
 .btn{text-decoration:none}
 .billing .row{min-width:0}.billing .row span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .billing .row em{white-space:nowrap}
-.work .card-link-overlay{position:absolute;inset:0;z-index:1}
-.work>:not(.card-link-overlay){position:relative;z-index:2;pointer-events:none}
+.work .card-link-overlay,.billing .card-link-overlay{position:absolute;inset:0;z-index:1}
+.work>:not(.card-link-overlay),.billing>:not(.card-link-overlay){position:relative;z-index:2;pointer-events:none}
 .card-link-overlay:focus-visible{outline:2px solid #5EEAD4;outline-offset:4px}
 .run svg:last-child{display:block;overflow:visible;flex:none}
+.run [data-route-runner]{transform-box:fill-box;transform-origin:center}
 .run svg:last-child text{font-size:13px;fill:#A9B4C3;paint-order:stroke;stroke:#0A0E14;stroke-width:2px;stroke-linejoin:round}
 .hub-date{white-space:nowrap}
 .row-compact { padding: 8px 12px; }

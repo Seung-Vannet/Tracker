@@ -101,6 +101,17 @@
       const point = done.getPointAtLength(length * progress);
       runner.setAttribute('cx', point.x);
       runner.setAttribute('cy', point.y);
+      done.ownerSVGElement.querySelectorAll('[data-route-mile]').forEach((marker) => {
+        const milestone = Number(marker.getAttribute('data-route-mile'));
+        const milestonePoint = done.getPointAtLength(length * Math.min(milestone / total, 1));
+        marker.setAttribute('cx', milestonePoint.x);
+        marker.setAttribute('cy', milestonePoint.y);
+        const label = done.ownerSVGElement.querySelector(`[data-route-label="${milestone}"]`);
+        if (label) {
+          label.setAttribute('x', milestonePoint.x);
+          label.setAttribute('y', milestonePoint.y + (milestone === 10 ? -16 : 24));
+        }
+      });
     }
   }
 

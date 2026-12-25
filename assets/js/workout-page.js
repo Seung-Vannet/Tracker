@@ -90,7 +90,11 @@ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.fo
   const s=1+Math.sin(t*1.6)*.12;floor.scale.set(s,s,1);floor.material.opacity=.35+Math.sin(t*1.6)*.15;
   l1.position.x=Math.cos(t*.7)*6;l2.position.y=Math.sin(t*.5)*4;
   if(vis)r.render(sc,cam);
-  if(!RM)requestAnimationFrame(frame);
+  if(!RM && motionOn)motionFrame=requestAnimationFrame(frame);else motionFrame=0;
  }
  frame();
+ document.addEventListener('tracker-motion-change',event=>{
+  if(event.detail.enabled){if(!motionFrame&&!RM)frame();}
+  else{cancelAnimationFrame(motionFrame);motionFrame=0;frame();}
+ });
 })();

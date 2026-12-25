@@ -70,6 +70,7 @@ let selected = null;
 
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const currentNum = () => hm.current_week ? hm.current_week.week_number : 1;
+const motionEnabled = () => !document.documentElement.classList.contains('motion-effects-off');
 
 let cv, ctx, strip, hits = [], yaw = 0.35, born = 0, drag = null, seen = false, raf = 0;
 
@@ -99,14 +100,22 @@ function initClimb() {
     drag = null;
   };
   cv.onpointercancel = () => { drag = null; };
+  const loop = t => { draw(t); if (seen && !calm.matches && motionEnabled()) raf = requestAnimationFrame(loop); };
+  const startMotion = () => {
+    cancelAnimationFrame(raf);
+    if (seen && !calm.matches && motionEnabled()) {
+      born = born || performance.now();
+      raf = requestAnimationFrame(loop);
+    }
+  };
   new IntersectionObserver(([en]) => {
     seen = en.isIntersecting;
-    cancelAnimationFrame(raf);
-    if (!seen) return;
-    born = born || performance.now();
-    const loop = t => { draw(t); if (seen && !calm.matches) raf = requestAnimationFrame(loop); };
-    raf = requestAnimationFrame(loop);
+    if (seen) startMotion(); else cancelAnimationFrame(raf);
   }).observe(cv);
+  document.addEventListener('tracker-motion-change', event => {
+    if (event.detail.enabled) startMotion();
+    else { cancelAnimationFrame(raf); draw(performance.now()); }
+  });
   window.addEventListener('resize', () => draw(performance.now()));
 }
 
@@ -202,7 +211,7 @@ function renderWeek() {
   bar.style.width = lastWidth;
   bar.offsetWidth; // force layout so the width change animates
   bar.style.width = lastWidth = to;
-  if (calm.matches) return;
+  if (calm.matches || !motionEnabled()) return;
   R.querySelectorAll('.x-dist strong').forEach(el => {
     const goal = Number(el.textContent), start = performance.now();
     const step = t => { const f = Math.min(1, (t - start) / 600); el.textContent = f < 1 ? Math.round(goal * f * 10) / 10 : goal; if (f < 1) requestAnimationFrame(step); };
@@ -221,7 +230,7 @@ function cheer(w) {
 }
 
 function burst(el, count) {
-  if (calm.matches || !el) return;
+  if (calm.matches || !motionEnabled() || !el) return;
   const box = el.getBoundingClientRect();
   for (let n = 0; n < count; n++) {
     const bit = document.createElement('span');
@@ -271,7 +280,7 @@ function pick(e) {
   renderClimb();
   climb.scrollLeft = scroll;
   renderWeek();
-  if (calm.matches) return;
+  if (calm.matches || !motionEnabled()) return;
   const dir = selected > from ? 1 : -1;
   R.querySelector('.x-head h2').animate([{ opacity: 0, transform: `translateX(${dir * 40}px)` }, { opacity: 1, transform: 'none' }], { duration: 350, easing: 'ease-out' });
   R.querySelectorAll('.x-run').forEach((c, i) => c.animate([{ opacity: 0, transform: `translateX(${dir * 70}px)` }, { opacity: 1, transform: 'none' }], { duration: 420, delay: i * 70, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }));
@@ -280,7 +289,7 @@ climb.addEventListener('click', pick);
 // cards tilt toward the pointer
 R.addEventListener('pointermove', e => {
   const c = e.target.closest('.x-run');
-  if (!c || calm.matches || e.pointerType === 'touch') return;
+  if (!c || !motionEnabled() || calm.matches || e.pointerType === 'touch') return;
   const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
   c.style.transform = `perspective(600px) rotateY(${x * 18}deg) rotateX(${-y * 18}deg) translateY(-6px)`;
 });
@@ -289,7 +298,7 @@ R.addEventListener('pointerout', e => { const c = e.target.closest('.x-run'); if
 const rise = new IntersectionObserver(list => list.forEach(en => {
   if (!en.isIntersecting) return;
   rise.unobserve(en.target);
-  if (!calm.matches) en.target.animate([{ opacity: 0, transform: 'perspective(900px) translateY(70px) rotateX(8deg)' }, { opacity: 1, transform: 'none' }], { duration: 800, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  if (motionEnabled() && !calm.matches) en.target.animate([{ opacity: 0, transform: 'perspective(900px) translateY(70px) rotateX(8deg)' }, { opacity: 1, transform: 'none' }], { duration: 800, easing: 'cubic-bezier(.2,.8,.2,1)' });
 }), { threshold: .12 });
 document.querySelectorAll('#chart, #weeks, #types').forEach(s => rise.observe(s));
 R.addEventListener('click', pick);

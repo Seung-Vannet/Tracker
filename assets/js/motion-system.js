@@ -2,8 +2,11 @@
 (function () {
   'use strict';
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var motionEnabled = function () { return !document.documentElement.classList.contains('motion-effects-off'); };
   var runningText = new WeakSet();
   var activeText = new WeakMap();
+  var activeFinal = new WeakMap();
+  var activeNodes = new Set();
   var revealObserver = null;
   var scope = document.body;
 
@@ -21,6 +24,7 @@
     var target = numericTokens(to);
     var origin = numericTokens(from);
     if (!target.length || isClock(to, node)) return false;
+    if (!motionEnabled() || reduce) { node.nodeValue = to; return true; }
     var startValues = target.map(function (_, i) { return Number(origin[i] || 0); });
     var endValues = target.map(Number);
     var precision = target.map(function (n) { return (n.split('.')[1] || '').length; });
@@ -37,36 +41,30 @@
         return precision[index] ? value.toFixed(precision[index]) : String(Math.round(value));
       });
       if (p < 1) activeText.set(node, requestAnimationFrame(tick));
-      else { node.nodeValue = to; owner.classList.remove('motion-counting'); activeText.delete(node); runningText.delete(node); }
+      else { node.nodeValue = to; owner.classList.remove('motion-counting'); activeText.delete(node); activeFinal.delete(node); activeNodes.delete(node); runningText.delete(node); }
     }
     runningText.add(node);
+    activeFinal.set(node, to);
+    activeNodes.add(node);
     activeText.set(node, requestAnimationFrame(tick));
     return true;
   }
   function animateTextNode(node, from, to) {
-    if (!node || !node.parentElement || runningText.has(node) || isLiveOrDecorative(node) || from === to) return;
+    if (!motionEnabled() || !node || !node.parentElement || runningText.has(node) || isLiveOrDecorative(node) || from === to) return;
     if (isClock(to, node)) { node.nodeValue = to; return; }
-    if (reduce) { node.nodeValue = to; return; }
     var owner = node.parentElement;
     var oldFrame = activeText.get(node);
     if (oldFrame) cancelAnimationFrame(oldFrame);
-    runningText.add(node);
     if (animateNumberNode(node, from, to, owner)) return;
-    owner.classList.add('motion-typewriting');
-    var text = String(to);
-    var started = performance.now();
-    var duration = Math.min(900, Math.max(170, text.length * 15));
-    function tick(now) {
-      var p = Math.min(1, (now - started) / duration);
-      node.nodeValue = text.slice(0, Math.ceil(text.length * p));
-      if (p < 1) activeText.set(node, requestAnimationFrame(tick));
-      else { node.nodeValue = text; owner.classList.remove('motion-typewriting'); activeText.delete(node); runningText.delete(node); }
-    }
-    node.nodeValue = '';
-    activeText.set(node, requestAnimationFrame(tick));
+    node.nodeValue = to;
+    if (reduce) return;
+    owner.classList.remove('motion-text-fade');
+    void owner.offsetWidth;
+    owner.classList.add('motion-text-fade');
+    setTimeout(function () { owner.classList.remove('motion-text-fade'); }, 460);
   }
   function animateAddedText(root) {
-    if (reduce || !root || root.nodeType !== 1 || isLiveOrDecorative({ parentElement: root })) return;
+    if (!motionEnabled() || reduce || !root || root.nodeType !== 1 || isLiveOrDecorative({ parentElement: root })) return;
     var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     var nodes = [], node;
     while ((node = walker.nextNode()) && nodes.length < 180) if (node.nodeValue.trim()) nodes.push(node);
@@ -96,7 +94,7 @@
     else revealObserver.observe(el);
   }
   function animateIcon(control) {
-    if (!control || !control.querySelector) return;
+    if (!motionEnabled() || !control || !control.querySelector) return;
     var icon = control.querySelector('.box, svg, .icon, .dot, i');
     if (!icon) { icon = control; }
     icon.classList.remove('motion-icon-in');
@@ -159,7 +157,7 @@
 
     document.addEventListener('click', function (event) {
       var control = closest(event.target, 'button, a[href], [role="button"], summary');
-      if (!control || closest(control, 'nav') || reduce || control.disabled) return;
+      if (!control || closest(control, 'nav') || !motionEnabled() || reduce || control.disabled) return;
       if (closest(control, '.provider-tab')) return;
       pulse(control);
       if (control.matches('button,a[href],[role="button"]') && control.animate) control.animate([
@@ -176,18 +174,31 @@
     });
     document.addEventListener('change', function (event) {
       var input = event.target;
-      if (!input.matches('input[type="checkbox"],input[type="radio"]')) return;
+      if (!input.matches('input[type="checkbox"],input[type="radio"]') || !motionEnabled()) return;
       var owner = closest(input, '.roadmap-step,.hm-run-label,.ex,.account-entry,.card,.day') || input;
       pulse(owner);
       animateIcon(owner);
     });
     document.addEventListener('focusin', function (event) {
       var target = closest(event.target, '.card,.ph,.roadmap-step,.account-entry,.subscription-row,.day,.ex');
-      if (target) { target.classList.add('motion-focused'); target.classList.add('motion-focus-stage'); }
+      if (target) { target.classList.add('motion-focused'); if (motionEnabled()) target.classList.add('motion-focus-stage'); }
     });
     document.addEventListener('focusout', function (event) {
       var target = closest(event.target, '.card,.ph,.roadmap-step,.account-entry,.subscription-row,.day,.ex');
       if (target) { target.classList.remove('motion-focused','motion-focus-stage'); }
+    });
+    document.addEventListener('tracker-motion-change', function (event) {
+      if (event.detail.enabled) return;
+      activeNodes.forEach(function (node) {
+        var frame = activeText.get(node);
+        if (frame) cancelAnimationFrame(frame);
+        if (node.isConnected && activeFinal.has(node)) node.nodeValue = activeFinal.get(node);
+        if (node.parentElement) node.parentElement.classList.remove('motion-typewriting','motion-text-fade','motion-counting');
+        runningText.delete(node);
+        activeText.delete(node);
+        activeFinal.delete(node);
+      });
+      activeNodes.clear();
     });
     document.documentElement.classList.add('motion-system-ready');
   }

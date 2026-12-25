@@ -16,7 +16,8 @@ body :is(button,[role="button"],input[type="checkbox"],input[type="radio"]) { sc
 @keyframes motion-confirm { 0% { box-shadow:0 0 0 0 color-mix(in srgb,var(--a,#d97745) 38%,transparent); } 54% { box-shadow:0 0 0 7px color-mix(in srgb,var(--a,#d97745) 0%,transparent); } 100% { box-shadow:0 0 0 0 transparent; } }
 .motion-icon-in { animation:motion-icon-crossfade 320ms var(--motion-ease) both; }
 @keyframes motion-icon-crossfade { from { opacity:0; filter:blur(5px); transform:scale(.78) rotate(-8deg); } to { opacity:1; filter:blur(0); transform:scale(1) rotate(0); } }
-.motion-typewriting { will-change:contents; }
+.motion-text-fade { animation:motion-text-fade 420ms ease-out both; }
+@keyframes motion-text-fade { from { opacity:0; } to { opacity:1; } }
 .motion-counting { font-variant-numeric:tabular-nums; }
 .motion-busy { cursor:progress; }
 .motion-shimmer { position:relative; overflow:hidden; isolation:isolate; }
@@ -40,3 +41,52 @@ body.hm-page .site-footer { border-top:1px solid var(--line-soft,rgba(255,255,25
   .motion-target { transition:none!important; }
 }
 @media(max-width:560px) { body .site-footer { width:calc(100% - 36px); flex-direction:column; align-items:flex-start; gap:5px; margin-top:32px; } }
+
+/* The persistent Motion switch disables keyframe and Web Animations only. */
+.motion-toggle {
+  position:fixed; right:18px; bottom:max(18px,env(safe-area-inset-bottom)); z-index:1100;
+  display:inline-flex; align-items:center; gap:9px; min-height:42px; padding:7px 11px;
+  border:1px solid rgba(255,255,255,.17); border-radius:999px;
+  background:rgba(20,23,28,.94); color:#EAF0F7; font:500 12px var(--font-body,system-ui,sans-serif);
+  box-shadow:0 5px 20px rgba(0,0,0,.25); cursor:pointer;
+}
+.motion-toggle-label { color:var(--mut,#A9B4C3); }
+.motion-toggle-state { min-width:22px; text-align:right; }
+.motion-toggle-track { box-sizing:border-box; display:flex; align-items:center; width:36px; height:22px; padding:3px; border-radius:999px; background:#454b55; transition:background-color 180ms ease; }
+.motion-toggle-track i { display:block; flex:0 0 16px; width:16px; height:16px; border-radius:50%; background:#EAF0F7; transition:transform 180ms ease; }
+.motion-toggle[aria-checked="true"] .motion-toggle-track { background:var(--a,#A78BFA); }
+.motion-toggle[aria-checked="true"] .motion-toggle-track i { transform:translateX(14px); }
+.motion-toggle:focus-visible { outline:2px solid var(--a,#A78BFA); outline-offset:3px; }
+html.motion-effects-off * { animation:none!important; }
+html.motion-effects-off .w,
+html.motion-effects-off .hero .lead,
+html.motion-effects-off .hero .kicker,
+html.motion-effects-off .rv { opacity:1!important; transform:none!important; translate:none!important; }
+html.motion-effects-off .motion-mask { opacity:0; }
+html.motion-effects-off .motion-mask.motion-visible { opacity:1; }
+@media(max-width:560px) {
+  .motion-toggle { right:12px; bottom:max(12px,env(safe-area-inset-bottom)); }
+}
+
+/* Shared narrow-screen safeguards for every tracker page. */
+@media (max-width: 720px) {
+  body { overflow-x: clip; }
+  body :is(.wrap, main, .billing-page) { min-width: 0; }
+  body :is(img, video, canvas, svg) { max-width: 100%; }
+  body :is(h1, h2, h3, p, .sub, .account-name, .subscription-name) { overflow-wrap: anywhere; }
+  body :is(input, select, textarea, button) { max-width: 100%; }
+  body :is(.billing-columns, .billing-section, .account-list, .account-row, .subscription-row, .roadmap-step, .checkpoint-container, .hm-hero, .panel, .about) { min-width: 0; }
+  body.sub-page .account-row { grid-template-columns: minmax(0, 1fr) auto; }
+  body.sub-page .account-timer { min-width: 0; overflow-wrap: anywhere; }
+  body.sub-page .row-actions { align-items: stretch; }
+  body.cr-page .roadmap-step { grid-template-columns: minmax(0, 1fr); }
+  body.wo-page .week { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.hm-page .hm-hero .facts > * { min-width: 0; }
+}
+@media (max-width: 380px) {
+  .motion-toggle { right: 10px; bottom: max(10px, env(safe-area-inset-bottom)); }
+  body.sub-page .account-row { grid-template-columns: minmax(0, 1fr); }
+  body.sub-page .row-actions { grid-column: 1; grid-row: auto; flex-direction: row; flex-wrap: wrap; }
+  body.wo-page .week { grid-template-columns: 1fr 1fr; }
+  body.cr-page .checkpoint-container { padding-inline: 10px; }
+}

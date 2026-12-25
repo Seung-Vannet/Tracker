@@ -219,7 +219,7 @@ async function switchProvider(nextTab) {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   try {
-    if (!reduceMotion && list.animate) {
+    if (!reduceMotion && !document.documentElement.classList.contains('motion-effects-off') && list.animate) {
       const exitAnimation = list.animate(
         [{ opacity: 1, transform: 'translateX(0)' }, { opacity: 0, transform: `translateX(${-direction * 14}px)` }],
         { duration: 110, easing: 'ease-in', fill: 'forwards' }
@@ -240,7 +240,7 @@ async function switchProvider(nextTab) {
       renderAccounts();
     });
 
-    if (!reduceMotion && list.animate) {
+    if (!reduceMotion && !document.documentElement.classList.contains('motion-effects-off') && list.animate) {
       try {
         await list.animate(
           [{ opacity: 0, transform: `translateX(${direction * 18}px)` }, { opacity: 1, transform: 'translateX(0)' }],
